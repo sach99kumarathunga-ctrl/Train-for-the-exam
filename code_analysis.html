@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Analysis & Exam Solutions — IGCSE Past Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e14;--surface:#13161f;--card:#181c28;--border:#252b40;--border2:#2e3555;--red:#e84040;--orange:#f97316;--green:#22c55e;--blue:#3b82f6;--cyan:#06b6d4;--purple:#a78bfa;--yellow:#eab308;--pink:#ec4899;--text:#e2e6f3;--muted:#7a85a3;--code-bg:#090b11;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;font-size:14.5px;line-height:1.6;}
+header{background:linear-gradient(135deg,#0a1020 0%,#0c0e14 50%,#100820 100%);border-bottom:2px solid var(--cyan);padding:40px 40px 28px;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(6,182,212,.1) 0%,transparent 70%);border-radius:50%;}
+header h1{font-size:1.75rem;font-weight:700;color:#fff;letter-spacing:-.5px;}
+header h1 span{color:var(--cyan);}
+header p{color:var(--muted);font-size:.82rem;margin-top:6px;font-family:'JetBrains Mono',monospace;}
+.hb{display:inline-block;font-size:.68rem;font-family:'JetBrains Mono',monospace;padding:2px 10px;border-radius:20px;margin:10px 5px 0 0;letter-spacing:.5px;}
+.hb-c{background:rgba(6,182,212,.12);border:1px solid var(--cyan);color:var(--cyan);}
+.hb-g{background:rgba(34,197,94,.12);border:1px solid var(--green);color:var(--green);}
+.hb-y{background:rgba(234,179,8,.12);border:1px solid var(--yellow);color:var(--yellow);}
+.hb-o{background:rgba(249,115,22,.12);border:1px solid var(--orange);color:var(--orange);}
+.container{max-width:940px;margin:0 auto;padding:0 20px;}
+.yr-section{margin-top:50px;}
+.yr-label{font-size:1.05rem;font-weight:700;color:var(--orange);font-family:'JetBrains Mono',monospace;border-left:4px solid var(--orange);padding-left:12px;margin-bottom:22px;letter-spacing:1px;}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color .2s;}
+.qcard:hover{border-color:var(--border2);}
+.qcard.ident{border-left:3px solid var(--cyan);}
+.qcard.trace{border-left:3px solid var(--yellow);}
+.qcard.coding{border-left:3px solid var(--green);}
+.qcard.theory{border-left:3px solid var(--purple);}
+.qh{padding:16px 22px 13px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;}
+.qnum{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap;font-family:'JetBrains Mono',monospace;margin-top:1px;flex-shrink:0;}
+.qnum.red{background:var(--red);color:#fff;}
+.qnum.blue{background:var(--blue);color:#fff;}
+.qnum.green{background:var(--green);color:#000;}
+.qnum.cyan{background:var(--cyan);color:#000;}
+.qnum.yellow{background:var(--yellow);color:#000;}
+.qtitle{font-size:.97rem;font-weight:600;color:#fff;line-height:1.4;flex:1;}
+.marks{margin-left:auto;white-space:nowrap;flex-shrink:0;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:var(--blue);font-size:.7rem;padding:3px 10px;border-radius:20px;font-family:'JetBrains Mono',monospace;}
+.ttag{font-size:.65rem;font-family:'JetBrains Mono',monospace;padding:2px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;}
+.tt-i{background:rgba(6,182,212,.12);border:1px solid var(--cyan);color:var(--cyan);}
+.tt-t{background:rgba(234,179,8,.12);border:1px solid var(--yellow);color:var(--yellow);}
+.tt-c{background:rgba(34,197,94,.12);border:1px solid var(--green);color:var(--green);}
+.tt-th{background:rgba(167,139,250,.12);border:1px solid var(--purple);color:var(--purple);}
+.qbody{padding:20px 22px;}
+.qbody p{color:var(--text);line-height:1.7;margin-bottom:10px;font-size:.9rem;}
+.qbody p.mu{color:var(--muted);font-size:.83rem;}
+.cblock{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:12px 0;overflow-x:auto;}
+.cblock pre{font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.8;color:#c8d0e8;}
+.ck{color:#bd93f9;}.cs{color:#f1fa8c;}.cn{color:#ff79c6;}.cv{color:#8be9fd;}.cc{color:#4e5a7a;font-style:italic;}.co{color:#e8b070;}.cf{color:#50fa7b;}
+.id-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem;}
+.id-table th{background:#1e2438;color:var(--blue);padding:9px 14px;text-align:left;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-weight:600;}
+.id-table td{padding:8px 14px;border:1px solid var(--border);color:var(--text);}
+.id-table td.q{color:var(--muted);font-size:.83rem;}
+.id-table td.a{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--green);font-weight:600;}
+.id-table td.blank{background:rgba(59,130,246,.05);border:1px dashed rgba(59,130,246,.3);color:var(--blue);font-style:italic;font-size:.78rem;}
+.id-table tr:nth-child(even) td{background:rgba(255,255,255,.015);}
+.tr-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.8rem;font-family:'JetBrains Mono',monospace;}
+.tr-table th{background:#1e2438;color:var(--cyan);padding:8px 12px;text-align:center;border:1px solid var(--border);font-weight:600;}
+.tr-table td{padding:7px 12px;border:1px solid var(--border);color:var(--text);text-align:center;}
+.tr-table tr:nth-child(even) td{background:rgba(255,255,255,.015);}
+.brow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.tbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--green);color:var(--green);background:linear-gradient(135deg,#0d1f0d,#0a1a0a);padding:8px 16px;border-radius:7px;cursor:pointer;font-size:.8rem;font-family:'JetBrains Mono',monospace;font-weight:600;transition:all .2s;letter-spacing:.2px;}
+.tbtn:hover{box-shadow:0 0 12px rgba(34,197,94,.2);}
+.tbtn.open{border-color:#86efac;color:#86efac;}
+.tbtn svg{transition:transform .2s;}
+.tbtn.open svg{transform:rotate(90deg);}
+.tbtn.eb{border-color:var(--cyan);color:var(--cyan);background:linear-gradient(135deg,#0a1a20,#081318);}
+.tbtn.eb:hover{box-shadow:0 0 12px rgba(6,182,212,.2);}
+.tbtn.eb.open{border-color:#67e8f9;color:#67e8f9;}
+.tbtn.mb{border-color:var(--yellow);color:var(--yellow);background:linear-gradient(135deg,#1a1a08,#111108);}
+.tbtn.mb:hover{box-shadow:0 0 12px rgba(234,179,8,.2);}
+.tbtn.mb.open{border-color:#fde047;color:#fde047;}
+.ablock{display:none;margin-top:16px;border-top:1px dashed var(--border);padding-top:16px;animation:fi .25s ease;}
+.ablock.visible{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+.albl{display:flex;align-items:center;gap:7px;font-size:.75rem;font-family:'JetBrains Mono',monospace;font-weight:600;margin-bottom:10px;letter-spacing:.8px;}
+.albl.g{color:var(--green);}
+.albl.g::before{content:'✓';background:var(--green);color:#000;padding:1px 5px;border-radius:4px;font-size:.68rem;}
+.albl.c{color:var(--cyan);}
+.albl.c::before{content:'★';background:var(--cyan);color:#000;padding:1px 5px;border-radius:4px;font-size:.68rem;}
+.albl.y{color:var(--yellow);}
+.albl.y::before{content:'✎';background:var(--yellow);color:#000;padding:1px 5px;border-radius:4px;font-size:.68rem;}
+.acode{background:var(--code-bg);border:1px solid #1a3a1a;border-radius:8px;padding:16px 18px;overflow-x:auto;position:relative;}
+.acode pre{font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.8;color:#c8d0e8;}
+.cpb{position:absolute;top:9px;right:9px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);padding:3px 9px;border-radius:4px;font-size:.68rem;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .2s;}
+.cpb:hover{background:rgba(255,255,255,.1);color:var(--text);}
+.cpb.ok{color:var(--green);border-color:var(--green);}
+.nbox{background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.25);border-radius:8px;padding:12px 15px;margin-top:11px;font-size:.83rem;color:#fdba74;line-height:1.65;}
+.nbox strong{color:var(--orange);}
+.nbox.c{background:rgba(6,182,212,.07);border-color:rgba(6,182,212,.25);color:#a5f3fc;}
+.nbox.c strong{color:var(--cyan);}
+.nbox.y{background:rgba(234,179,8,.07);border-color:rgba(234,179,8,.25);color:#fde68a;}
+.nbox.y strong{color:var(--yellow);}
+.outbox{background:#080d08;border:1px solid #1a3020;border-radius:6px;padding:11px 15px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:.77rem;color:#86efac;line-height:1.7;}
+.outlbl{font-size:.68rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:5px;letter-spacing:.8px;}
+.msbox{background:#131820;border:1px solid rgba(234,179,8,.3);border-radius:8px;padding:14px 16px;margin-top:12px;}
+.mstitle{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--yellow);font-weight:600;letter-spacing:.8px;margin-bottom:10px;}
+.msp{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;color:var(--text);margin-bottom:6px;line-height:1.5;}
+.msp:last-child{margin-bottom:0;}
+.tick{color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px;}
+.msp.alt{color:var(--muted);}
+.msp.alt .tick{color:var(--yellow);}
+code{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:#1a1f30;border:1px solid var(--border);border-radius:3px;padding:1px 5px;color:var(--cyan);}
+hr.dv{border:none;border-top:1px solid var(--border);margin:10px 0 14px;}
+footer{text-align:center;color:var(--muted);font-size:.73rem;margin-top:70px;font-family:'JetBrains Mono',monospace;padding-bottom:30px;}
+@media(max-width:600px){header{padding:28px 16px 20px;}header h1{font-size:1.35rem;}.qbody,.qh{padding-left:16px;padding-right:16px;}}
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+<header>
+  <div class="container">
+    <h1>Code Analysis <span>&amp;</span> Exam Solutions</h1>
+    <p>Edexcel IGCSE Computer Science &#8212; Paper 1 Code Reading &middot; Identify &middot; Trace &middot; Explain &middot; 2019&#8211;2025</p>
+    <div>
+      <span class="hb hb-o">2025</span><span class="hb hb-o">2024</span><span class="hb hb-o">2023 June</span>
+      <span class="hb hb-o">2022 June</span><span class="hb hb-o">2021 Nov</span><span class="hb hb-o">2021 June</span><span class="hb hb-o">2019</span>
+      <span class="hb hb-c">Identify Questions</span><span class="hb hb-g">Trace &amp; Output</span><span class="hb hb-y">Mark Schemes</span>
+    </div>
+  </div>
+</header>
+<div class="container">
+
+<!-- HOW TO USE BOX -->
+<div style="background:#131820;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:32px 0 0;">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);font-weight:600;letter-spacing:.8px;margin-bottom:8px;">HOW TO USE THIS PAGE</div>
+  <div style="font-size:.85rem;color:var(--muted);line-height:1.7;">
+    Each question shows the <strong style="color:var(--text);">original code</strong> and a table with blank answers.
+    Click <span style="color:var(--green);font-weight:600;">Show Answers</span> to reveal all answers and fill in the table.
+    Click <span style="color:var(--cyan);font-weight:600;">&#9733; Trace</span> to see step-by-step working.
+    Click <span style="color:var(--yellow);font-weight:600;">&#10002; Mark Scheme</span> to see the exact marking points.
+  </div>
+</div>
+
+<!-- ===== 2025 Q01d ===== -->
+<div class="yr-section"><div class="yr-label">&#128197; 2025 &#8212; Q01d</div>
+<div class="qcard ident">
+  <div class="qh"><span class="qnum red">Q01d</span>
+    <div class="qtitle">Wages Calculator &#8212; Identify Code Features <span class="ttag tt-i">identify</span></div>
+    <span class="marks">4 marks</span></div>
+  <div class="qbody">
+    <p>A wages program calculates pay for sales staff. Use the code to answer the questions below.</p>
+    <div class="cblock"><pre><span class="cc"># Q01d</span>
+<span class="cc"># program variables</span>
+<span class="cv">sales</span> <span class="co">=</span> <span class="cn">0.0</span>
+<span class="cv">age</span>   <span class="co">=</span> <span class="cn">0</span>
+
+<span class="ck">def</span> <span class="cf">getWages</span>(inSales, inAge):
+    <span class="cv">wages</span> <span class="co">=</span> <span class="cn">0</span>
+    <span class="ck">if</span> inSales <span class="co">&gt;</span> <span class="cn">2000</span> <span class="ck">and</span> inAge <span class="co">&gt;=</span> <span class="cn">21</span>:
+        <span class="cv">wages</span> <span class="co">=</span> <span class="cn">1000</span> <span class="co">+</span> (inSales <span class="co">*</span> <span class="cn">0.05</span>)  <span class="cc"># add 5% commission</span>
+    <span class="ck">else</span>:
+        <span class="cv">wages</span> <span class="co">=</span> <span class="cn">1000</span>
+    <span class="ck">return</span> wages
+
+<span class="cv">sales</span> <span class="co">=</span> float(input(<span class="cs">"please enter this month's sales: &#163;"</span>))
+<span class="cv">age</span>   <span class="co">=</span> int(input(<span class="cs">"please enter age: "</span>))
+print(<span class="cs">"Wages: &#163;"</span>, getWages(sales, age))</pre></div>
+    <table class="id-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+      <tr><td class="q">(i) Name of a user-written <strong>subprogram</strong></td><td class="blank" id="r25i">&#8212;</td></tr>
+      <tr><td class="q">(ii) A <strong>logical operator</strong> used</td><td class="blank" id="r25ii">&#8212;</td></tr>
+      <tr><td class="q">(iii) Variable that holds a <strong>real number</strong></td><td class="blank" id="r25iii">&#8212;</td></tr>
+      <tr><td class="q">(iv) Name of a <strong>parameter</strong></td><td class="blank" id="r25iv">&#8212;</td></tr>
+    </tbody></table>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a25');reveal('25')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Answers</button>
+      <button class="tbtn mb" onclick="tog(this,'m25')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a25"><div class="albl g">ANSWERS</div>
+      <div class="nbox">
+        <strong>(i) User-written subprogram:</strong> <code>getWages</code> &#8212; defined using <code>def</code> on line 7 by the programmer, not a Python built-in.<br><br>
+        <strong>(ii) Logical operator:</strong> <code>and</code> &#8212; on the <code>if</code> line: both <code>inSales &gt; 2000</code> AND <code>inAge &gt;= 21</code> must be True to earn commission.<br><br>
+        <strong>(iii) Variable holding a real number:</strong> <code>sales</code> &#8212; initialised as <code>0.0</code> (float) and assigned using <code>float(input(...))</code>.<br><br>
+        <strong>(iv) Parameter:</strong> <code>inSales</code> or <code>inAge</code> &#8212; these receive values when <code>getWages</code> is called. Either answer is accepted.
+      </div>
+    </div>
+    <div class="ablock" id="m25"><div class="albl y">&#10002; MARK SCHEME &#8212; 1 mark each</div>
+      <div class="msbox"><div class="mstitle">AWARD 1 MARK EACH</div>
+        <div class="msp"><span class="tick">&#10003;</span>(i) <code>getWages</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) <code>and</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) <code>sales</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) <code>inSales</code> or <code>inAge</code></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ===== 2024 Q01c ===== -->
+<div class="yr-section"><div class="yr-label">&#128197; 2024 &#8212; Q01c</div>
+<div class="qcard trace">
+  <div class="qh"><span class="qnum yellow">Q01c</span>
+    <div class="qtitle">Total &amp; SubTotal Loop &#8212; Identify + Trace <span class="ttag tt-t">trace</span></div>
+    <span class="marks">4 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="cc"># Q01c</span>
+<span class="cv">count</span>    <span class="co">=</span> <span class="cn">0</span>
+<span class="cv">total</span>    <span class="co">=</span> <span class="cn">0</span>
+<span class="cv">subTotal</span> <span class="co">=</span> <span class="cn">0</span>
+<span class="cc"># Loop for 50 times</span>
+<span class="ck">while</span> (count <span class="co">&lt;</span> <span class="cn">50</span>):
+    total <span class="co">=</span> total <span class="co">+</span> count
+    <span class="ck">if</span> ((count <span class="co">&gt;</span> <span class="cn">10</span>) <span class="ck">and</span> (count <span class="co">&lt;</span> <span class="cn">20</span>)):
+        subTotal <span class="co">=</span> subTotal <span class="co">+</span> count
+    count <span class="co">=</span> count <span class="co">+</span> <span class="cn">1</span>
+print (total, subTotal)</pre></div>
+    <table class="id-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+      <tr><td class="q">(i) Text of a <strong>comment</strong></td><td class="blank" id="r24i">&#8212;</td></tr>
+      <tr><td class="q">(ii) Line that <strong>creates and initialises a variable</strong></td><td class="blank" id="r24ii">&#8212;</td></tr>
+      <tr><td class="q">(iii) Keyword that starts the <strong>selection</strong></td><td class="blank" id="r24iii">&#8212;</td></tr>
+      <tr><td class="q">(iv) The <strong>logical operator</strong> used</td><td class="blank" id="r24iv">&#8212;</td></tr>
+    </tbody></table>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a24');reveal('24')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Answers</button>
+      <button class="tbtn eb" onclick="tog(this,'t24')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#9733; Trace the Output</button>
+      <button class="tbtn mb" onclick="tog(this,'m24')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a24"><div class="albl g">ANSWERS</div>
+      <div class="nbox">
+        <strong>(i) Comment:</strong> <code># Loop for 50 times</code> (or <code># Q01c</code>)<br><br>
+        <strong>(ii) Creates and initialises a variable:</strong> <code>count = 0</code> &nbsp;or&nbsp; <code>total = 0</code> &nbsp;or&nbsp; <code>subTotal = 0</code><br><br>
+        <strong>(iii) Keyword starting selection:</strong> <code>if</code><br><br>
+        <strong>(iv) Logical operator:</strong> <code>and</code> &#8212; used in <code>(count &gt; 10) and (count &lt; 20)</code>
+      </div>
+    </div>
+    <div class="ablock" id="t24"><div class="albl c">&#9733; TRACE THE OUTPUT</div>
+      <div class="nbox c">
+        <strong>total</strong> = 0+1+2+&hellip;+49 = 49&times;50/2 = <strong>1225</strong><br>
+        <strong>subTotal</strong> adds only when count &gt; 10 AND count &lt; 20, i.e. count = 11,12,13,14,15,16,17,18,19<br>
+        11+12+13+14+15+16+17+18+19 = <strong>135</strong>
+      </div>
+      <div class="outbox">1225 135</div>
+    </div>
+    <div class="ablock" id="m24"><div class="albl y">&#10002; MARK SCHEME</div>
+      <div class="msbox"><div class="mstitle">1 MARK EACH</div>
+        <div class="msp"><span class="tick">&#10003;</span>(i) <code># Loop for 50 times</code> or <code># Q01c</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) <code>count = 0</code> or <code>total = 0</code> or <code>subTotal = 0</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) <code>if</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) <code>and</code></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ===== 2023 June Q01b ===== -->
+<div class="yr-section"><div class="yr-label">&#128197; 2023 June &#8212; Q01b</div>
+<div class="qcard ident">
+  <div class="qh"><span class="qnum red">Q01b</span>
+    <div class="qtitle">Tax Calculator &#8212; Identify Code Features <span class="ttag tt-i">identify</span></div>
+    <span class="marks">5 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="cv">TAX</span>      <span class="co">=</span> <span class="cn">0.05</span>      <span class="cc"># This is 5%</span>
+<span class="cv">grossAmt</span> <span class="co">=</span> <span class="cn">0.0</span>
+<span class="cv">netAmt</span>   <span class="co">=</span> <span class="cn">0.0</span>
+
+<span class="ck">def</span> <span class="cf">calcResult</span>(inGross):
+    <span class="cv">net</span> <span class="co">=</span> inGross <span class="co">*</span> (<span class="cn">1</span> <span class="co">-</span> <span class="cv">TAX</span>)
+    <span class="ck">return</span> (net)
+
+<span class="cv">grossAmt</span> <span class="co">=</span> float(input(<span class="cs">"Enter the gross amount: "</span>))
+<span class="ck">if</span> (grossAmt <span class="co">&lt;</span> <span class="cn">10.0</span>) <span class="ck">or</span> (grossAmt <span class="co">&gt;</span> <span class="cn">200.0</span>):
+    print(<span class="cs">"Invalid input"</span>)
+<span class="ck">else</span>:
+    <span class="cv">netAmt</span> <span class="co">=</span> <span class="cf">calcResult</span>(grossAmt)
+    print(<span class="cs">"Your net amount is"</span>, netAmt)</pre></div>
+    <table class="id-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+      <tr><td class="q">(i) Contents of a <strong>comment</strong></td><td class="blank" id="r23i">&#8212;</td></tr>
+      <tr><td class="q">(ii) A <strong>logical operator</strong></td><td class="blank" id="r23ii">&#8212;</td></tr>
+      <tr><td class="q">(iii) Name of a <strong>global variable</strong></td><td class="blank" id="r23iii">&#8212;</td></tr>
+      <tr><td class="q">(iv) Name of a <strong>constant</strong></td><td class="blank" id="r23iv">&#8212;</td></tr>
+      <tr><td class="q">(v) Name of a <strong>parameter</strong></td><td class="blank" id="r23v">&#8212;</td></tr>
+    </tbody></table>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a23');reveal('23')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Answers</button>
+      <button class="tbtn mb" onclick="tog(this,'m23')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a23"><div class="albl g">ANSWERS</div>
+      <div class="nbox">
+        <strong>(i) Comment:</strong> <code>This is 5%</code> &#8212; the text after <code>#</code> on the first line.<br><br>
+        <strong>(ii) Logical operator:</strong> <code>or</code> &#8212; in <code>(grossAmt &lt; 10.0) or (grossAmt &gt; 200.0)</code>.<br><br>
+        <strong>(iii) Global variable:</strong> <code>grossAmt</code> or <code>netAmt</code> &#8212; declared outside any function, accessible throughout.<br><br>
+        <strong>(iv) Constant:</strong> <code>TAX</code> &#8212; ALL_CAPS naming convention; never reassigned.<br><br>
+        <strong>(v) Parameter:</strong> <code>inGross</code> &#8212; receives <code>grossAmt</code> when <code>calcResult</code> is called.
+      </div>
+    </div>
+    <div class="ablock" id="m23"><div class="albl y">&#10002; MARK SCHEME &#8212; 1 mark each</div>
+      <div class="msbox"><div class="mstitle">1 MARK EACH</div>
+        <div class="msp"><span class="tick">&#10003;</span>(i) <code>This is 5%</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) <code>or</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) <code>grossAmt</code> or <code>netAmt</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) <code>TAX</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(v) <code>inGross</code></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ===== 2022 June Q02 ===== -->
+<div class="yr-section"><div class="yr-label">&#128197; 2022 June &#8212; Q02</div>
+<div class="qcard ident">
+  <div class="qh"><span class="qnum red">Q02</span>
+    <div class="qtitle">Prime Number Checker &#8212; Identify + Write Program <span class="ttag tt-i">identify</span><span class="ttag tt-c">coding</span></div>
+    <span class="marks">16 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="cn"> 1</span>  FUNCTION checkPrime(pNumber)
+<span class="cn"> 2</span>  BEGIN FUNCTION
+<span class="cn"> 3</span>      IF pNumber = 1 THEN
+<span class="cn"> 4</span>          check = False
+<span class="cn"> 5</span>      ELSE
+<span class="cn"> 6</span>          check = True
+<span class="cn"> 7</span>          FOR count FROM 2 TO pNumber DO
+<span class="cn"> 8</span>              IF pNumber MOD count = 0 THEN
+<span class="cn"> 9</span>                  check = False
+<span class="cn">10</span>              END IF
+<span class="cn">11</span>          END FOR
+<span class="cn">12</span>      END IF
+<span class="cn">13</span>  RETURN check
+<span class="cn">14</span>  END FUNCTION
+<span class="cn">16</span>  SEND "Enter a number: " TO DISPLAY
+<span class="cn">17</span>  RECEIVE number FROM (INTEGER) KEYBOARD
+<span class="cn">18</span>  SET result TO checkPrime(number)
+<span class="cn">20</span>  IF result = True THEN
+<span class="cn">21</span>      SEND (number &amp; " is a prime number") TO DISPLAY
+<span class="cn">22</span>  ELSE
+<span class="cn">23</span>      SEND (number &amp; " is not a prime number") TO DISPLAY
+<span class="cn">24</span>  END IF</pre></div>
+    <p style="margin-top:12px;"><strong>Part (a) &#8212; Identify (5 marks):</strong></p>
+    <table class="id-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+      <tr><td class="q">(i) Line number where <strong>selection</strong> starts</td><td class="blank" id="r22i">&#8212;</td></tr>
+      <tr><td class="q">(ii) Line number where <strong>iteration</strong> starts</td><td class="blank" id="r22ii">&#8212;</td></tr>
+      <tr><td class="q">(iii) Line where <strong>string</strong> and <strong>number</strong> printed on same line</td><td class="blank" id="r22iii">&#8212;</td></tr>
+      <tr><td class="q">(iv) Name of a <strong>local variable</strong></td><td class="blank" id="r22iv">&#8212;</td></tr>
+      <tr><td class="q">(v) Name of a <strong>parameter</strong></td><td class="blank" id="r22v">&#8212;</td></tr>
+    </tbody></table>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a22');reveal('22')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Part (a) Answers</button>
+      <button class="tbtn eb" onclick="tog(this,'b22')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#9733; Part (b) Python Solution</button>
+      <button class="tbtn mb" onclick="tog(this,'m22')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a22"><div class="albl g">PART (a) ANSWERS</div>
+      <div class="nbox">
+        <strong>(i) Selection starts:</strong> Line <strong>3</strong> &#8212; <code>IF pNumber = 1 THEN</code>.<br><br>
+        <strong>(ii) Iteration starts:</strong> Line <strong>7</strong> &#8212; <code>FOR count FROM 2 TO pNumber DO</code>.<br><br>
+        <strong>(iii) String &amp; number on same line:</strong> Line <strong>21</strong> or <strong>23</strong> &#8212; the <code>&amp;</code> concatenates a number with a string.<br><br>
+        <strong>(iv) Local variable:</strong> <code>check</code> or <code>count</code> &#8212; declared inside the function only.<br><br>
+        <strong>(v) Parameter:</strong> <code>pNumber</code> &#8212; receives the value passed when <code>checkPrime</code> is called.
+      </div>
+    </div>
+    <div class="ablock" id="b22"><div class="albl c">&#9733; PART (b) &#8212; Python Solution</div>
+      <div class="acode">
+        <button class="cpb" onclick="cp(this)">copy</button>
+<pre><span class="ck">def</span> <span class="cf">checkPrime</span>(pNumber):
+    <span class="ck">if</span> pNumber <span class="co">==</span> <span class="cn">1</span>:
+        <span class="cv">check</span> <span class="co">=</span> <span class="cn">False</span>
+    <span class="ck">else</span>:
+        <span class="cv">check</span> <span class="co">=</span> <span class="cn">True</span>
+        <span class="ck">for</span> count <span class="ck">in</span> range(<span class="cn">2</span>, pNumber):  <span class="cc"># FOR count FROM 2 TO pNumber</span>
+            <span class="ck">if</span> pNumber <span class="co">%</span> count <span class="co">==</span> <span class="cn">0</span>:      <span class="cc"># MOD = % in Python</span>
+                check <span class="co">=</span> <span class="cn">False</span>
+    <span class="ck">return</span> check
+
+<span class="cv">number</span> <span class="co">=</span> int(input(<span class="cs">"Enter a number: "</span>))
+<span class="cv">result</span> <span class="co">=</span> checkPrime(number)
+<span class="ck">if</span> result <span class="co">==</span> <span class="cn">True</span>:
+    print(number, <span class="cs">"is a prime number"</span>)
+<span class="ck">else</span>:
+    print(number, <span class="cs">"is not a prime number"</span>)</pre>
+      </div>
+      <div class="outbox">Enter a number: 7
+7 is a prime number</div>
+      <div class="nbox c"><strong>Key translations:</strong> MOD = <code>%</code> &nbsp;|&nbsp; <code>&amp;</code> concatenation = <code>,</code> in print &nbsp;|&nbsp; <code>FOR count FROM 2 TO pNumber</code> = <code>range(2, pNumber)</code></div>
+    </div>
+    <div class="ablock" id="m22"><div class="albl y">&#10002; MARK SCHEME</div>
+      <div class="msbox"><div class="mstitle">PART (a) &#8212; 1 MARK EACH</div>
+        <div class="msp"><span class="tick">&#10003;</span>(i) Line 3 (or 20)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) Line 7</div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) Line 21 or 23</div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) <code>check</code> or <code>count</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(v) <code>pNumber</code></div>
+        <hr class="dv">
+        <div class="mstitle">PART (b) &#8212; UP TO 11 MARKS (1 each)</div>
+        <div class="msp"><span class="tick">&#10003;</span>Function defined with parameter pNumber</div>
+        <div class="msp"><span class="tick">&#10003;</span>if pNumber == 1 &#8594; check = False</div>
+        <div class="msp"><span class="tick">&#10003;</span>else &#8594; check = True</div>
+        <div class="msp"><span class="tick">&#10003;</span>Loop from 2 to pNumber</div>
+        <div class="msp"><span class="tick">&#10003;</span>pNumber % count == 0 &#8594; check = False</div>
+        <div class="msp"><span class="tick">&#10003;</span>return check</div>
+        <div class="msp"><span class="tick">&#10003;</span>Input number, call function, store result</div>
+        <div class="msp"><span class="tick">&#10003;</span>Display correct message based on result</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ===== 2021 November Q03a ===== -->
+<div class="yr-section"><div class="yr-label">&#128197; 2021 November &#8212; Q03a &amp; Q04b</div>
+<div class="qcard ident">
+  <div class="qh"><span class="qnum red">Q03a</span>
+    <div class="qtitle">Month Name &amp; Days &#8212; Identify + Test Data Types <span class="ttag tt-i">identify</span></div>
+    <span class="marks">7 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="ck">def</span> <span class="cf">display</span>():
+    <span class="cv">monthNumber</span> <span class="co">=</span> <span class="cn">0</span>
+    <span class="ck">while</span> monthNumber <span class="co">&lt;</span> <span class="cn">1</span> <span class="ck">or</span> monthNumber <span class="co">&gt;</span> <span class="cn">12</span>:
+        monthNumber <span class="co">=</span> int(input(<span class="cs">"Enter the month number [1 to 12]: "</span>))
+    <span class="ck">return</span> monthNumber
+
+<span class="ck">def</span> <span class="cf">showMonthNameAndDays</span>(pMonth):
+    monthAndDays <span class="co">=</span> [
+        [<span class="cn">1</span>, <span class="cn">31</span>, <span class="cs">"January"</span>], [<span class="cn">2</span>, <span class="cn">28</span>, <span class="cs">"February"</span>],
+        [<span class="cn">3</span>, <span class="cn">31</span>, <span class="cs">"March"</span>],   [<span class="cn">4</span>, <span class="cn">30</span>, <span class="cs">"April"</span>],
+        <span class="cc"># ... all 12 months ...</span>
+        [<span class="cn">12</span>,<span class="cn">31</span>, <span class="cs">"December"</span>],
+    ]
+    <span class="cv">count</span> <span class="co">=</span> <span class="cn">0</span>
+    <span class="cv">found</span> <span class="co">=</span> <span class="cn">False</span>
+    <span class="ck">while</span> count <span class="co">&lt;</span> len(monthAndDays) <span class="ck">and</span> found <span class="co">==</span> <span class="cn">False</span>:
+        <span class="ck">if</span> monthAndDays[count][<span class="cn">0</span>] <span class="co">==</span> pMonth:
+            found <span class="co">=</span> <span class="cn">True</span>
+            print(monthAndDays[count][<span class="cn">2</span>], <span class="cs">"has"</span>, monthAndDays[count][<span class="cn">1</span>], <span class="cs">"days"</span>)
+        count <span class="co">=</span> count <span class="co">+</span> <span class="cn">1</span>
+
+<span class="cv">monthInput</span> <span class="co">=</span> display()
+showMonthNameAndDays(monthInput)</pre></div>
+    <table class="id-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+      <tr><td class="q">(i) Name of a <strong>local variable</strong></td><td class="blank" id="r21ni">&#8212;</td></tr>
+      <tr><td class="q">(ii) Name of a <strong>data structure</strong></td><td class="blank" id="r21nii">&#8212;</td></tr>
+      <tr><td class="q">(iii) Name of a <strong>built-in subprogram</strong></td><td class="blank" id="r21niii">&#8212;</td></tr>
+      <tr><td class="q">(iv) Name of a <strong>user-written function</strong></td><td class="blank" id="r21niv">&#8212;</td></tr>
+      <tr><td class="q">(v) Name of a <strong>parameter</strong></td><td class="blank" id="r21nv">&#8212;</td></tr>
+    </tbody></table>
+    <p style="margin-top:14px;"><strong>(vi) Test data types &#8212; validation accepts 1&#8211;12 inclusive:</strong></p>
+    <table class="id-table"><thead><tr><th>Type of test data</th><th>Test data</th></tr></thead><tbody>
+      <tr><td class="a">Normal</td><td>3</td></tr>
+      <tr><td class="blank" id="r21nvi1">&#8212;</td><td>1</td></tr>
+      <tr><td class="blank" id="r21nvi2">&#8212;</td><td>15</td></tr>
+    </tbody></table>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a21n');reveal('21n')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show All Answers</button>
+      <button class="tbtn mb" onclick="tog(this,'m21n')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a21n"><div class="albl g">ANSWERS</div>
+      <div class="nbox">
+        <strong>(i) Local variable:</strong> <code>monthNumber</code> or <code>count</code> or <code>found</code> &#8212; declared inside a function.<br><br>
+        <strong>(ii) Data structure:</strong> <code>monthAndDays</code> &#8212; a 2D list (list of lists).<br><br>
+        <strong>(iii) Built-in subprogram:</strong> <code>input</code> or <code>int</code> or <code>len</code> or <code>print</code>.<br><br>
+        <strong>(iv) User-written function:</strong> <code>display</code> or <code>showMonthNameAndDays</code>.<br><br>
+        <strong>(v) Parameter:</strong> <code>pMonth</code>.<br><br>
+        <strong>(vi)</strong> Test data 1 &#8594; <strong>Boundary</strong> &nbsp;|&nbsp; Test data 15 &#8594; <strong>Erroneous / Invalid</strong>
+      </div>
+    </div>
+    <div class="ablock" id="m21n"><div class="albl y">&#10002; MARK SCHEME</div>
+      <div class="msbox"><div class="mstitle">1 MARK EACH (i)&#8211;(v); 1 MARK EACH (vi)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(i) <code>monthNumber</code> or <code>count</code> or <code>found</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) <code>monthAndDays</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) <code>input</code> or <code>int</code> or <code>len</code> or <code>print</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) <code>display</code> or <code>showMonthNameAndDays</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(v) <code>pMonth</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(vi) 1 &#8594; Boundary &nbsp;|&nbsp; 15 &#8594; Erroneous/Invalid</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q04b checkWord -->
+<div class="qcard theory">
+  <div class="qh"><span class="qnum cyan">Q04b</span>
+    <div class="qtitle">Palindrome Checker &#8212; Parameters &amp; Purpose <span class="ttag tt-th">theory</span></div>
+    <span class="marks">4 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="ck">def</span> <span class="cf">checkWord</span>(pWord):
+    <span class="cv">newWord</span> <span class="co">=</span> <span class="cs">""</span>
+    <span class="cv">count</span>   <span class="co">=</span> len(pWord) <span class="co">-</span> <span class="cn">1</span>
+    <span class="ck">while</span> count <span class="co">&gt;=</span> <span class="cn">0</span>:
+        newWord <span class="co">=</span> newWord <span class="co">+</span> pWord[count]
+        count   <span class="co">=</span> count <span class="co">-</span> <span class="cn">1</span>
+    print(<span class="cs">"The original word is"</span>, pWord, <span class="cs">"the new word is"</span>, newWord)
+    <span class="ck">if</span> newWord <span class="co">==</span> pWord:
+        print(<span class="cs">"Yes it is"</span>)
+    <span class="ck">else</span>:
+        print(<span class="cs">"No it is not"</span>)
+
+checkWord(<span class="cs">"random"</span>)
+checkWord(<span class="cs">"repaper"</span>)</pre></div>
+    <p style="margin-top:10px;"><strong>(a) Explain ONE reason why parameters are used to pass data into subprograms. (2)</strong></p>
+    <p><strong>(b) Describe the purpose of the program. (2)</strong></p>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a21nb')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Answers</button>
+      <button class="tbtn eb" onclick="tog(this,'t21nb')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#9733; Trace the Output</button>
+      <button class="tbtn mb" onclick="tog(this,'m21nb')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a21nb"><div class="albl g">ANSWERS</div>
+      <div class="nbox">
+        <strong>(a) Why parameters:</strong> Parameters allow the same subprogram to be reused with different data each time it is called &#8212; <code>checkWord</code> works on any word, not just one fixed word. Without parameters you would need a separate function for each word.<br><br>
+        <strong>(b) Purpose:</strong> The program reverses a word character by character, then checks if the reversed word is identical to the original (palindrome checker). It outputs whether the word is a palindrome and tests "random" (not a palindrome) and "repaper" (a palindrome).
+      </div>
+    </div>
+    <div class="ablock" id="t21nb"><div class="albl c">&#9733; TRACE BOTH CALLS</div>
+      <div class="nbox c">
+        <strong>checkWord("random")</strong>: count=5, builds "modnar" &#8594; "modnar" &#8800; "random" &#8594; "No it is not"<br><br>
+        <strong>checkWord("repaper")</strong>: count=6, builds "repaper" &#8594; "repaper" == "repaper" &#8594; "Yes it is"
+      </div>
+      <div class="outbox">The original word is random the new word is modnar
+No it is not
+The original word is repaper the new word is repaper
+Yes it is</div>
+    </div>
+    <div class="ablock" id="m21nb"><div class="albl y">&#10002; MARK SCHEME</div>
+      <div class="msbox">
+        <div class="msp"><span class="tick">&#10003;</span>(a) So same subprogram can be used/called with different data/values (1)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(a) Makes subprogram reusable / general-purpose (1)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(b) The program reverses the word (1)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(b) Checks if it is a palindrome and displays the result (1)</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ===== 2021 June Q01d ===== -->
+<div class="yr-section"><div class="yr-label">&#128197; 2021 June &#8212; Q01d</div>
+<div class="qcard ident">
+  <div class="qh"><span class="qnum red">Q01d</span>
+    <div class="qtitle">Vowel Counter &#8212; Add Comments to Code <span class="ttag tt-i">identify</span></div>
+    <span class="marks">4 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="cv">vowels</span>    <span class="co">=</span> [<span class="cs">"a"</span>,<span class="cs">"e"</span>,<span class="cs">"i"</span>,<span class="cs">"o"</span>,<span class="cs">"u"</span>]     <span class="cc">&larr; (iv) data structure</span>
+<span class="cv">numVowels</span> <span class="co">=</span> [<span class="cn">0</span>,<span class="cn">0</span>,<span class="cn">0</span>,<span class="cn">0</span>,<span class="cn">0</span>]
+<span class="cv">sentence</span> <span class="co">=</span> input(<span class="cs">"Input the sentence "</span>)
+<span class="ck">for</span> letter <span class="ck">in</span> sentence:              <span class="cc">&larr; (ii) iteration starts</span>
+    <span class="ck">for</span> vowel <span class="ck">in</span> vowels:
+        <span class="ck">if</span> vowel <span class="co">==</span> letter:           <span class="cc">&larr; (i) relational operator &amp; (iii) selection</span>
+            numVowels[vowels.index(vowel)] <span class="co">+=</span><span class="cn">1</span>
+print(<span class="cs">"Here are the number of vowels in the sentence "</span><span class="co">+</span> sentence)
+<span class="ck">for</span> vowel <span class="ck">in</span> vowels:
+    print(<span class="cs">"The number of"</span>,vowel,<span class="cs">"is"</span>,numVowels[vowels.index(vowel)])</pre></div>
+    <table class="id-table"><thead><tr><th>Add comment at line where there is a&hellip;</th><th>Correct Comment / Line</th></tr></thead><tbody>
+      <tr><td class="q">(i) <strong>relational operator</strong></td><td class="blank" id="r21ji">&#8212;</td></tr>
+      <tr><td class="q">(ii) <strong>iteration</strong> starts</td><td class="blank" id="r21jii">&#8212;</td></tr>
+      <tr><td class="q">(iii) <strong>selection</strong> starts</td><td class="blank" id="r21jiii">&#8212;</td></tr>
+      <tr><td class="q">(iv) <strong>data structure</strong> initialised</td><td class="blank" id="r21jiv">&#8212;</td></tr>
+    </tbody></table>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a21j');reveal('21j')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Answers</button>
+      <button class="tbtn mb" onclick="tog(this,'m21j')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a21j"><div class="albl g">ANSWERS</div>
+      <div class="nbox">
+        <strong>(i) Relational operator</strong> &#8212; line: <code>if vowel == letter:</code> &nbsp; Comment: <em># checks if letter equals a vowel (== is relational)</em><br><br>
+        <strong>(ii) Iteration starts</strong> &#8212; line: <code>for letter in sentence:</code> &nbsp; Comment: <em># loop through every letter in the sentence</em><br><br>
+        <strong>(iii) Selection starts</strong> &#8212; line: <code>if vowel == letter:</code> &nbsp; Comment: <em># selection &#8212; check if current letter is a vowel</em><br><br>
+        <strong>(iv) Data structure initialised</strong> &#8212; line: <code>vowels = ["a","e","i","o","u"]</code> &nbsp; Comment: <em># list of vowels to check against</em>
+      </div>
+    </div>
+    <div class="ablock" id="m21j"><div class="albl y">&#10002; MARK SCHEME &#8212; 1 mark each</div>
+      <div class="msbox"><div class="mstitle">COMMENT MUST BE ON CORRECT LINE AND DESCRIBE IT CORRECTLY</div>
+        <div class="msp"><span class="tick">&#10003;</span>(i) Comment on <code>if vowel == letter:</code> &#8212; refers to <code>==</code> relational/comparison operator</div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) Comment on <code>for letter in sentence:</code> &#8212; refers to loop/iteration starting</div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) Comment on <code>if vowel == letter:</code> &#8212; refers to selection/decision (same line as i)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) Comment on <code>vowels = ["a","e","i","o","u"]</code> &#8212; refers to list/array/data structure</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ===== 2019 Q02a Q02b Q02c ===== -->
+<div class="yr-section"><div class="yr-label">&#128197; 2019 &#8212; Q02a, Q02b, Q02c</div>
+
+<!-- Q02a Guessing Game -->
+<div class="qcard coding">
+  <div class="qh"><span class="qnum green">Q02a</span>
+    <div class="qtitle">Number Guessing Game &#8212; Implement Pseudocode <span class="ttag tt-c">coding</span></div>
+    <span class="marks">10 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="cn"> 1</span>  SET counter TO 1
+<span class="cn"> 2</span>  SET answer TO RANDOM(9) + 1   <span class="cc"># random integer 1&#8211;10</span>
+<span class="cn"> 3</span>  SET guess TO 0
+<span class="cn"> 4</span>  SEND "Enter a number from 1 to 10: " TO DISPLAY
+<span class="cn"> 5</span>  RECEIVE guess FROM (INTEGER) KEYBOARD
+<span class="cn"> 6</span>  WHILE guess &lt;&gt; answer DO
+<span class="cn"> 7</span>      SET counter TO counter + 1
+<span class="cn"> 8</span>      IF guess &gt; answer THEN
+<span class="cn"> 9</span>          SEND (guess &amp; " was too high. Try again.") TO DISPLAY
+<span class="cn">10</span>      ELSE
+<span class="cn">11</span>          SEND (guess &amp; " was too low. Try again.") TO DISPLAY
+<span class="cn">12</span>      END IF
+<span class="cn">13</span>      SEND "Guess again: " TO DISPLAY
+<span class="cn">14</span>      RECEIVE guess FROM (INTEGER) KEYBOARD
+<span class="cn">15</span>  END WHILE
+<span class="cn">16</span>  SEND ("You guessed " &amp; guess &amp; " in " &amp; counter &amp; " guesses.") TO DISPLAY</pre></div>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a19a')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Python Solution</button>
+      <button class="tbtn mb" onclick="tog(this,'m19a')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a19a"><div class="albl g">PYTHON SOLUTION</div>
+      <div class="acode"><button class="cpb" onclick="cp(this)">copy</button>
+<pre><span class="ck">import</span> random
+<span class="cv">counter</span> <span class="co">=</span> <span class="cn">1</span>
+<span class="cv">answer</span>  <span class="co">=</span> random.randint(<span class="cn">1</span>, <span class="cn">10</span>)
+<span class="cv">guess</span>   <span class="co">=</span> int(input(<span class="cs">"Enter a number from 1 to 10: "</span>))
+<span class="ck">while</span> guess <span class="co">!=</span> answer:              <span class="cc"># &lt;&gt; = != in Python</span>
+    counter <span class="co">=</span> counter <span class="co">+</span> <span class="cn">1</span>
+    <span class="ck">if</span> guess <span class="co">&gt;</span> answer:
+        print(guess, <span class="cs">"was too high. Try again."</span>)
+    <span class="ck">else</span>:
+        print(guess, <span class="cs">"was too low. Try again."</span>)
+    guess <span class="co">=</span> int(input(<span class="cs">"Guess again: "</span>))
+print(<span class="cs">"You guessed"</span>, guess, <span class="cs">"in"</span>, counter, <span class="cs">"guesses."</span>)</pre></div>
+      <div class="nbox"><strong>Key point:</strong> <code>&lt;&gt;</code> (not equal) in pseudocode = <code>!=</code> in Python. Counter starts at 1 because the first guess counts.</div>
+    </div>
+    <div class="ablock" id="m19a"><div class="albl y">&#10002; MARK SCHEME &#8212; 1 each up to 10</div>
+      <div class="msbox">
+        <div class="msp"><span class="tick">&#10003;</span>Import random / generate random 1&#8211;10</div>
+        <div class="msp"><span class="tick">&#10003;</span>counter initialised to 1</div>
+        <div class="msp"><span class="tick">&#10003;</span>First guess input before loop</div>
+        <div class="msp"><span class="tick">&#10003;</span>while guess != answer loop</div>
+        <div class="msp"><span class="tick">&#10003;</span>counter incremented inside loop</div>
+        <div class="msp"><span class="tick">&#10003;</span>Too high message when guess &gt; answer</div>
+        <div class="msp"><span class="tick">&#10003;</span>Too low message otherwise</div>
+        <div class="msp"><span class="tick">&#10003;</span>Second guess input inside loop</div>
+        <div class="msp"><span class="tick">&#10003;</span>Final message with guess, counter, "guesses"</div>
+        <div class="msp"><span class="tick">&#10003;</span>Program produces correct output</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q02b Physics -->
+<div class="qcard trace">
+  <div class="qh"><span class="qnum yellow">Q02b</span>
+    <div class="qtitle">Physics Distance Calculator &#8212; Trace &amp; Data Types <span class="ttag tt-t">trace</span></div>
+    <span class="marks">5 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="cv">time</span>         <span class="co">=</span> <span class="cn">0</span>
+<span class="cv">initialSpeed</span> <span class="co">=</span> <span class="cn">5</span>
+<span class="cv">acceleration</span> <span class="co">=</span> <span class="cn">2</span>
+<span class="cv">newSpeed</span>     <span class="co">=</span> <span class="cn">0</span>
+<span class="cv">distance</span>     <span class="co">=</span> <span class="cn">0</span>
+<span class="ck">while</span> (time <span class="co">&lt;</span> <span class="cn">4</span>):
+    newSpeed <span class="co">=</span> initialSpeed <span class="co">+</span> time <span class="co">*</span> acceleration
+    distance <span class="co">=</span> <span class="cn">0.5</span> <span class="co">*</span> time <span class="co">*</span> (newSpeed <span class="co">+</span> initialSpeed)
+    time     <span class="co">=</span> time <span class="co">+</span> <span class="cn">1</span></pre></div>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a19b')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show Answers + Trace</button>
+      <button class="tbtn mb" onclick="tog(this,'m19b')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a19b"><div class="albl g">ANSWERS + TRACE</div>
+      <table class="tr-table"><thead><tr><th>time</th><th>newSpeed</th><th>distance</th></tr></thead><tbody>
+        <tr><td>0</td><td>5+0&times;2=5</td><td>0.5&times;0&times;(5+5)=0</td></tr>
+        <tr><td>1</td><td>5+1&times;2=7</td><td>0.5&times;1&times;(7+5)=6</td></tr>
+        <tr><td>2</td><td>5+2&times;2=9</td><td>0.5&times;2&times;(9+5)=14</td></tr>
+        <tr><td>3</td><td>5+3&times;2=11</td><td>0.5&times;3&times;(11+5)=<strong>24</strong></td></tr>
+      </tbody></table>
+      <div class="nbox">
+        <strong>(i) distance when program finishes:</strong> <code>24</code><br><br>
+        <strong>(ii) Why brackets around (newSpeed + initialSpeed):</strong> To ensure addition is done before multiplication &#8212; override operator precedence / BIDMAS.<br><br>
+        <strong>(iii) Data type of distance:</strong> <strong>Float / Real</strong> &#8212; because <code>0.5</code> is a float, making the whole expression a float.<br><br>
+        <strong>(iv) distance when acceleration = 2.75, time = 3:</strong> newSpeed = 5+3&times;2.75=13.25 &#8594; distance = 0.5&times;3&times;(13.25+5) = <code>27.375</code>
+      </div>
+    </div>
+    <div class="ablock" id="m19b"><div class="albl y">&#10002; MARK SCHEME</div>
+      <div class="msbox">
+        <div class="msp"><span class="tick">&#10003;</span>(i) <strong>24</strong></div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) To ensure addition before multiplication / override precedence (1)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) Float/Real &#8212; because 0.5 makes result decimal (1 type + 1 justification)</div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) <strong>27.375</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q02c String Slicing -->
+<div class="qcard ident">
+  <div class="qh"><span class="qnum red">Q02c</span>
+    <div class="qtitle">String Slicing &#8212; Identify + Calculate Return Value <span class="ttag tt-i">identify</span></div>
+    <span class="marks">6 marks</span></div>
+  <div class="qbody">
+    <div class="cblock"><pre><span class="ck">def</span> <span class="cf">amendMessage</span>(inMessage, inValue1, inValue2):
+    <span class="cv">outMessage</span> <span class="co">=</span> inMessage[inValue1 : inValue1<span class="co">+</span>inValue2]
+    <span class="ck">return</span> outMessage
+
+<span class="cv">check</span> <span class="co">=</span> <span class="cn">0</span>
+<span class="ck">while</span> check <span class="co">==</span> <span class="cn">0</span>:
+    message <span class="co">=</span> str(input(<span class="cs">"Enter a phrase 'end' to finish: "</span>))
+    <span class="ck">if</span> (message <span class="co">==</span> <span class="cs">"end"</span>):
+        check <span class="co">=</span> <span class="cn">1</span>
+        print(<span class="cs">"Goodbye"</span>)
+    <span class="ck">else</span>:
+        startPos   <span class="co">=</span> int(input(<span class="cs">"Start position: "</span>))
+        characters <span class="co">=</span> int(input(<span class="cs">"Number of characters: "</span>))
+        newMessage <span class="co">=</span> amendMessage(message, startPos, characters)
+        print(<span class="cs">"Thank you"</span>)</pre></div>
+    <table class="id-table"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+      <tr><td class="q">(i) Line with a <strong>relational operator</strong></td><td class="blank" id="r19i">&#8212;</td></tr>
+      <tr><td class="q">(ii) Line where variable set to <strong>numeric value from user</strong></td><td class="blank" id="r19ii">&#8212;</td></tr>
+      <tr><td class="q">(iii) Variable <strong>passed from main to subprogram</strong></td><td class="blank" id="r19iii">&#8212;</td></tr>
+      <tr><td class="q">(iv) Variable that <strong>receives the subprogram's return value</strong></td><td class="blank" id="r19iv">&#8212;</td></tr>
+      <tr><td class="q">(v) Value returned for inputs <strong>"educational", 3, 6</strong></td><td class="blank" id="r19v">&#8212;</td></tr>
+    </tbody></table>
+    <div class="brow">
+      <button class="tbtn" onclick="tog(this,'a19c');reveal('19')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Show All Answers</button>
+      <button class="tbtn mb" onclick="tog(this,'m19c')"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> &#10002; Mark Scheme</button>
+    </div>
+    <div class="ablock" id="a19c"><div class="albl g">ANSWERS</div>
+      <div class="nbox">
+        <strong>(i) Relational operator:</strong> <code>while check == 0</code> or <code>if (message == "end")</code> &#8212; <code>==</code> is the relational operator.<br><br>
+        <strong>(ii) Numeric value from user:</strong> <code>startPos = int(input(...))</code> or <code>characters = int(input(...))</code><br><br>
+        <strong>(iii) Variable passed to subprogram:</strong> <code>message</code> or <code>startPos</code> or <code>characters</code><br><br>
+        <strong>(iv) Receives return value:</strong> <code>newMessage</code><br><br>
+        <strong>(v) Return value for "educational", 3, 6:</strong><br>
+        <code>"educational"[3 : 3+6]</code> = <code>"educational"[3:9]</code><br>
+        Indices: e(0) d(1) u(2) <strong>c(3) a(4) t(5) i(6) o(7) n(8)</strong> a(9)&hellip;<br>
+        Slice [3:9] = <strong><code>"cation"</code></strong>
+      </div>
+    </div>
+    <div class="ablock" id="m19c"><div class="albl y">&#10002; MARK SCHEME</div>
+      <div class="msbox">
+        <div class="msp"><span class="tick">&#10003;</span>(i) Line with <code>==</code> &#8212; either <code>while</code> or <code>if</code> line</div>
+        <div class="msp"><span class="tick">&#10003;</span>(ii) <code>startPos = int(input(...))</code> or <code>characters = int(input(...))</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iii) <code>message</code> or <code>startPos</code> or <code>characters</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(iv) <code>newMessage</code></div>
+        <div class="msp"><span class="tick">&#10003;</span>(v) <code>cation</code> &#8212; (1 for correct slicing shown, 1 for correct string)</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<footer><p>Edexcel IGCSE Computer Science &#8212; Code Analysis &amp; Exam Solutions &middot; 2019&#8211;2025 &middot; Identify &middot; Trace &middot; Mark Schemes</p></footer>
+</div>
+
+<script>
+const ans={
+  '25':{i:'getWages',ii:'and',iii:'sales',iv:'inSales (or inAge)'},
+  '24':{i:'# Loop for 50 times',ii:'count = 0  (or total=0)',iii:'if',iv:'and'},
+  '23':{i:'This is 5%',ii:'or',iii:'grossAmt (or netAmt)',iv:'TAX',v:'inGross'},
+  '22':{i:'Line 3',ii:'Line 7',iii:'Line 21 or 23',iv:'check (or count)',v:'pNumber'},
+  '21n':{i:'monthNumber / count / found',ii:'monthAndDays',iii:'input / int / len / print',iv:'display / showMonthNameAndDays',v:'pMonth'},
+  '21j':{i:'# checks letter is a vowel (== relational)',ii:'# loop through each letter',iii:'# selection: check if vowel',iv:'# initialise vowel list'},
+  '19':{i:'while check==0 / if message=="end"',ii:'startPos=int(input(...))',iii:'message / startPos / characters',iv:'newMessage',v:'"cation"'}
+};
+function reveal(k){
+  const a=ans[k]; if(!a) return;
+  const pfx='r'+k;
+  ['i','ii','iii','iv','v'].forEach(n=>{
+    const el=document.getElementById(pfx+n);
+    if(el&&a[n]){el.textContent=a[n];el.style.color='#22c55e';el.style.fontStyle='normal';el.style.fontFamily="'JetBrains Mono',monospace";el.style.fontSize='.8rem';}
+  });
+  if(k==='21n'){
+    const b=document.getElementById('r21nvi1');
+    const c=document.getElementById('r21nvi2');
+    if(b){b.textContent='Boundary';b.style.color='#22c55e';b.style.fontStyle='normal';b.style.fontFamily="'JetBrains Mono',monospace";}
+    if(c){c.textContent='Erroneous / Invalid';c.style.color='#22c55e';c.style.fontStyle='normal';c.style.fontFamily="'JetBrains Mono',monospace";}
+  }
+}
+function tog(btn,id){
+  const bl=document.getElementById(id);
+  const op=bl.classList.contains('visible');
+  bl.classList.toggle('visible',!op);
+  btn.classList.toggle('open',!op);
+  const tn=btn.childNodes[btn.childNodes.length-1];
+  if(!op){tn.textContent=' Hide';}
+  else{
+    if(btn.classList.contains('eb')) tn.textContent=' \u2605 Trace the Output';
+    else if(btn.classList.contains('mb')) tn.textContent=' \u2702 Mark Scheme';
+    else tn.textContent=' Show Answers';
+  }
+}
+function cp(btn){
+  const code=btn.nextElementSibling.textContent;
+  navigator.clipboard.writeText(code).then(()=>{
+    btn.textContent='copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='copy';btn.classList.remove('ok');},1800);
+  });
+}
+</script>
+</body>
+</html>

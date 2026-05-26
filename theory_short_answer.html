@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory & Short Answer — Past Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #252a3a;
+    --accent: #4f8ef7;
+    --accent2: #f7c94f;
+    --green: #3dd68c;
+    --red: #f7604f;
+    --purple: #c4a0ff;
+    --text: #e8ecf4;
+    --muted: #7a849e;
+    --answer-bg: #0a1a12;
+    --answer-border: #1e4a31;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrapper {
+    position:relative;
+    z-index:1;
+    max-width:860px;
+    margin:0 auto;
+    padding:60px 24px 100px;
+  }
+
+  /* Progress bar */
+  .progress-bar { position:fixed; top:0; left:0; right:0; height:2px; background:var(--border); z-index:100; }
+  .progress-fill { height:100%; background:linear-gradient(to right, var(--accent), var(--purple)); width:0%; transition:width 0.1s ease; }
+
+  /* Header */
+  header { margin-bottom:56px; border-bottom:1px solid var(--border); padding-bottom:40px; }
+  .tag {
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; font-weight:600;
+    letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--purple);
+    background:rgba(196,160,255,0.1);
+    border:1px solid rgba(196,160,255,0.25);
+    padding:4px 12px; border-radius:3px; margin-bottom:18px;
+  }
+  h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,5vw,3.2rem);
+    font-weight:900; line-height:1.1;
+    color:var(--text); margin-bottom:12px;
+  }
+  h1 span { color:var(--purple); }
+  .subtitle { color:var(--muted); font-size:15px; margin-bottom:24px; }
+
+  /* Controls */
+  .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .btn {
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; font-weight:600;
+    letter-spacing:0.08em; padding:9px 20px;
+    border-radius:4px; border:1px solid; cursor:pointer;
+    transition:all 0.2s ease; text-transform:uppercase;
+  }
+  .btn-primary { background:var(--purple); border-color:var(--purple); color:#0d0f14; }
+  .btn-primary:hover { background:#d4b0ff; border-color:#d4b0ff; }
+  .btn-outline { background:transparent; border-color:var(--border); color:var(--muted); }
+  .btn-outline:hover { border-color:var(--muted); color:var(--text); }
+
+  /* Year sections */
+  .year-section { margin-bottom:52px; }
+  .year-label { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
+  .year-badge { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--accent2); line-height:1; }
+  .year-line { flex:1; height:1px; background:linear-gradient(to right, var(--border), transparent); }
+
+  /* Question cards */
+  .question-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    margin-bottom:16px;
+    overflow:hidden;
+    transition:border-color 0.2s ease;
+  }
+  .question-card:hover { border-color:rgba(196,160,255,0.3); }
+  .q-header { padding:20px 24px; }
+  .q-meta { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .q-number {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600;
+    color:var(--purple); background:rgba(196,160,255,0.12);
+    padding:3px 10px; border-radius:3px;
+  }
+  .q-marks {
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--muted); border:1px solid var(--border);
+    padding:3px 10px; border-radius:3px;
+  }
+  .q-type-badge {
+    font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600;
+    padding:3px 10px; border-radius:3px; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .badge-mcq    { background:rgba(79,142,247,0.12); color:var(--accent);  border:1px solid rgba(79,142,247,0.25); }
+  .badge-theory { background:rgba(196,160,255,0.12); color:var(--purple); border:1px solid rgba(196,160,255,0.25); }
+  .badge-table  { background:rgba(247,201,79,0.12); color:var(--accent2); border:1px solid rgba(247,201,79,0.25); }
+  .badge-vars   { background:rgba(61,214,140,0.12); color:var(--green);   border:1px solid rgba(61,214,140,0.25); }
+  .badge-errors { background:rgba(247,96,79,0.12);  color:var(--red);     border:1px solid rgba(247,96,79,0.25); }
+
+  .q-text { font-size:14.5px; color:var(--text); line-height:1.7; }
+  .q-text strong { color:var(--accent2); font-weight:500; }
+
+  /* MCQ options */
+  .mcq-options { margin-top:12px; display:flex; flex-direction:column; gap:6px; }
+  .mcq-opt {
+    display:flex; align-items:center; gap:10px;
+    padding:7px 12px; border-radius:4px;
+    border:1px solid var(--border);
+    font-size:13.5px; color:var(--muted);
+    background:var(--surface2);
+  }
+  .mcq-opt .opt-letter {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600;
+    width:20px; height:20px; border-radius:3px; background:var(--border);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted); flex-shrink:0;
+  }
+
+  /* Toggle button */
+  .toggle-btn {
+    display:flex; align-items:center; gap:8px;
+    background:none; border:none; cursor:pointer;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--muted); padding:12px 24px; width:100%; text-align:left;
+    border-top:1px solid var(--border);
+    transition:color 0.2s, background 0.2s;
+  }
+  .toggle-btn:hover { color:var(--green); background:rgba(61,214,140,0.04); }
+  .toggle-btn.active { color:var(--green); }
+  .toggle-icon {
+    width:18px; height:18px; border:1.5px solid currentColor; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:12px;
+    flex-shrink:0; transition:transform 0.3s ease;
+  }
+  .toggle-btn.active .toggle-icon { transform:rotate(45deg); }
+
+  /* Answer panel */
+  .answer-panel {
+    display:none; padding:20px 24px 24px;
+    background:var(--answer-bg); border-top:1px solid var(--answer-border);
+  }
+  .answer-panel.open { display:block; animation:slideDown 0.25s ease; }
+  @keyframes slideDown {
+    from { opacity:0; transform:translateY(-6px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .answer-label {
+    font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600;
+    letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--green); margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .answer-label::after { content:''; flex:1; height:1px; background:var(--answer-border); }
+  .answer-text { font-size:14px; color:#b8f0d0; line-height:1.75; }
+  .answer-text strong { color:var(--green); font-weight:500; }
+
+  /* Correct MCQ highlight */
+  .mcq-opt.correct {
+    border-color:var(--green); background:rgba(61,214,140,0.08); color:var(--text);
+  }
+  .mcq-opt.correct .opt-letter { background:var(--green); color:#0d0f14; }
+
+  /* Answer tables */
+  .ans-table { width:100%; border-collapse:collapse; margin:12px 0; font-family:'IBM Plex Mono',monospace; font-size:12px; }
+  .ans-table th { background:rgba(61,214,140,0.1); color:var(--green); padding:8px 12px; text-align:center; font-weight:600; font-size:11px; letter-spacing:0.05em; border:1px solid var(--answer-border); }
+  .ans-table td { padding:7px 14px; text-align:center; border:1px solid rgba(30,74,49,0.5); color:#b8f0d0; }
+  .ans-table td.tick { color:var(--green); font-size:16px; font-weight:700; }
+  .ans-table td.desc { text-align:left; color:#b8f0d0; }
+  .ans-table tr:nth-child(even) td { background:rgba(61,214,140,0.03); }
+
+  /* Step list */
+  .step-list { counter-reset:steps; list-style:none; margin:10px 0; }
+  .step-list li { counter-increment:steps; display:flex; gap:14px; align-items:flex-start; margin-bottom:8px; font-size:14px; color:#b8f0d0; }
+  .step-list li::before {
+    content:counter(steps);
+    flex-shrink:0; width:22px; height:22px;
+    background:rgba(61,214,140,0.15); border:1px solid var(--answer-border);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--green);
+    font-weight:600; margin-top:2px;
+  }
+
+  .note-box {
+    background:rgba(79,142,247,0.08); border:1px solid rgba(79,142,247,0.2);
+    border-radius:4px; padding:10px 14px; margin-top:12px;
+    font-size:13px; color:#a8c8f8;
+  }
+  .note-box strong { color:var(--accent); }
+
+  .bullet-list { list-style:none; margin:8px 0; }
+  .bullet-list li { display:flex; gap:10px; align-items:flex-start; margin-bottom:7px; font-size:14px; color:#b8f0d0; }
+  .bullet-list li::before { content:'›'; color:var(--green); font-weight:700; font-size:16px; flex-shrink:0; line-height:1.4; }
+
+  /* Flowchart visual */
+  .flowchart { margin:14px 0; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .fc-box {
+    padding:6px 18px; border-radius:4px; font-family:'IBM Plex Mono',monospace;
+    font-size:12px; border:1px solid var(--border); color:var(--text);
+    background:var(--surface2);
+  }
+  .fc-diamond { background:rgba(247,201,79,0.08); border-color:rgba(247,201,79,0.3); color:var(--accent2); }
+  .fc-arrow { color:var(--muted); font-size:16px; padding-left:20px; }
+
+  footer {
+    text-align:center; padding-top:40px;
+    border-top:1px solid var(--border);
+    color:var(--muted); font-size:12px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media(max-width:600px){
+    .wrapper{padding:32px 16px 60px;}
+    h1{font-size:1.8rem;}
+    .year-badge{font-size:1.5rem;}
+  }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="tag">GCSE Computer Science</div>
+    <h1>Theory &amp; <span>Short Answer</span></h1>
+    <p class="subtitle">Past Paper Questions — 2019 to 2025 · Toggle answers to reveal model responses</p>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="toggleAll(true)">Reveal All Answers</button>
+      <button class="btn btn-outline" onclick="toggleAll(false)">Hide All Answers</button>
+    </div>
+  </header>
+
+  <!-- ====== 2025 ====== -->
+  <div class="year-section">
+    <div class="year-label"><span class="year-badge">2025</span><div class="year-line"></div></div>
+
+    <!-- Q1(a) Selection keyword -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(a)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Programmers use different programming constructs to create working code.<br><br>
+          Identify the keyword used to create a <strong>selection statement</strong>.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> for</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> if</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> new</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> while</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>B — if</strong><br><br>
+          A <em>selection statement</em> makes a decision based on a condition and executes different code paths accordingly. The keyword <code style="background:#0a0d12;padding:2px 6px;border-radius:3px;color:#c4a0ff;">if</code> is used for this purpose.<br><br>
+          <ul class="bullet-list">
+            <li><strong>for</strong> — iteration (loop a set number of times)</li>
+            <li><strong>if</strong> — selection ✓</li>
+            <li><strong>new</strong> — object creation (not a control structure)</li>
+            <li><strong>while</strong> — iteration (loop while condition is true)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(b)(i) Error types table -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(b)(i)</span><span class="q-marks">3 marks</span>
+          <span class="q-type-badge badge-table">Table</span>
+          <span class="q-type-badge badge-errors">Errors</span>
+        </div>
+        <div class="q-text">
+          Computer code can contain errors. Complete the table by adding a tick (✓) to match each error description to a type of error.
+          <table class="ans-table" style="margin-top:14px;">
+            <thead><tr><th style="text-align:left;">Description</th><th>Syntax error</th><th>Logic error</th><th>Runtime error</th></tr></thead>
+            <tbody>
+              <tr><td class="desc">The program does not produce the expected output.</td><td></td><td></td><td></td></tr>
+              <tr><td class="desc">The program does not translate.</td><td></td><td></td><td></td></tr>
+              <tr><td class="desc">The program crashes during execution.</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <table class="ans-table">
+            <thead><tr><th style="text-align:left;">Description</th><th>Syntax error</th><th>Logic error</th><th>Runtime error</th></tr></thead>
+            <tbody>
+              <tr><td class="desc">The program does not produce the expected output.</td><td></td><td class="tick">✓</td><td></td></tr>
+              <tr><td class="desc">The program does not translate.</td><td class="tick">✓</td><td></td><td></td></tr>
+              <tr><td class="desc">The program crashes during execution.</td><td></td><td></td><td class="tick">✓</td></tr>
+            </tbody>
+          </table>
+          <div class="note-box">
+            <strong>Syntax error</strong> — breaks the rules of the programming language; caught at compile/translate time.<br>
+            <strong>Logic error</strong> — program runs but produces incorrect results; the algorithm/logic is flawed.<br>
+            <strong>Runtime error</strong> — program compiles fine but crashes while running (e.g. division by zero, index out of bounds).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 2024 June ====== -->
+  <div class="year-section">
+    <div class="year-label"><span class="year-badge">2024 June</span><div class="year-line"></div></div>
+
+    <!-- Q4(c)(i) Reason for constant -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(c)(i)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          Programs use constants, variables and data structures.<br><br>
+          Give <strong>one reason</strong> for using a constant.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Any <strong>one</strong> of the following:
+          <ul class="bullet-list">
+            <li>A constant's value <strong>cannot be changed accidentally</strong> during program execution, preventing unintended modification of important values (e.g. π, tax rate, speed of light).</li>
+            <li>Using a named constant makes code <strong>easier to read and understand</strong> — e.g. <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">TAX_RATE</code> is clearer than the literal <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">0.2</code>.</li>
+            <li>If the value needs updating, it only needs to be changed <strong>in one place</strong> (the constant declaration), making maintenance easier.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4(c)(ii) Variable vs array -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(c)(ii)</span><span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          Describe <strong>one difference</strong> between a variable and an array.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>A variable stores a single value</strong>, whereas <strong>an array stores multiple values</strong> under one identifier.<br><br>
+          Individual elements in an array are accessed using an <strong>index</strong> (e.g. <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">scores[2]</code>), while a variable is accessed directly by its name.
+          <div class="note-box"><strong>Also acceptable:</strong> An array can store many values of the same data type in a single named structure; a variable holds only one value at a time.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(a) Abstraction MCQ -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(a)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Programmers use many different techniques and tools to solve problems.<br><br>
+          Identify what is meant by the term <strong>abstraction</strong>.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> Breaking a problem down into smaller more manageable parts</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> Deciding if a program is efficient in terms of execution time</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> Drawing flowcharts with symbols used in the computer industry</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> Removing unnecessary detail to highlight the important points</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>D — Removing unnecessary detail to highlight the important points</strong><br><br>
+          Abstraction is a computational thinking skill where irrelevant details are filtered out so the core problem can be focused on. For example, a map of the London Underground abstracts away street-level detail and shows only the route connections needed to plan a journey.<br><br>
+          <ul class="bullet-list">
+            <li><strong>A</strong> describes <em>decomposition</em> — not abstraction.</li>
+            <li><strong>B</strong> describes <em>performance analysis</em>.</li>
+            <li><strong>C</strong> describes <em>flowchart design</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 2023 June (before) — Global/Local variables ====== -->
+  <div class="year-section">
+    <div class="year-label"><span class="year-badge">2023 June</span><div class="year-line"></div></div>
+
+    <!-- Q4(a)(i) Where global variable created -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(a)(i)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          Global variables are different from local variables.<br><br>
+          State where a <strong>global</strong> variable is created.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          A global variable is created <strong>outside of any subprogram / function / procedure</strong> — typically at the top (main body) of the program. It is accessible from anywhere in the program, including all subprograms.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4(a)(ii) Where local variable accessible -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(a)(ii)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          State where a <strong>local</strong> variable is accessible.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          A local variable is only accessible <strong>within the subprogram / function / procedure in which it was declared</strong>. It cannot be used outside that subprogram.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(c)(i) Purpose of constant -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(c)(i)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          Variables and constants are used in program code.<br><br>
+          State the <strong>purpose</strong> of a constant.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          A constant is used to store a value that <strong>does not change / cannot be altered</strong> during the execution of the program. It holds a fixed value that is set when the program is written (e.g. the value of π or a tax rate).
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(c)(ii) Benefit of constant -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(c)(ii)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          Give <strong>one benefit</strong> of using a constant.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Any <strong>one</strong> of:
+          <ul class="bullet-list">
+            <li>Prevents the value being <strong>accidentally changed</strong> during the program.</li>
+            <li>Makes code more <strong>readable</strong> — a meaningful name (e.g. <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">MAX_SIZE</code>) is clearer than a literal number.</li>
+            <li>Easier to <strong>maintain</strong> — if the value needs updating, it only changes in one place.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 2022 June ====== -->
+  <div class="year-section">
+    <div class="year-label"><span class="year-badge">2022 June</span><div class="year-line"></div></div>
+
+    <!-- Q2(a)(i) Subprogram libraries -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q2(a)(i)</span><span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-theory">Theory</span>
+        </div>
+        <div class="q-text">
+          Solutions to problems are made up of many different components. Programmers use subprograms when developing code.<br><br>
+          Give <strong>two reasons</strong> to use <strong>subprogram libraries</strong> when developing code.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Any <strong>two</strong> of:
+          <ul class="bullet-list">
+            <li>Code has already been <strong>written and tested</strong>, saving time and effort — no need to write common routines from scratch.</li>
+            <li>The code is <strong>pre-tested and reliable</strong>, reducing the chance of bugs.</li>
+            <li>Code can be <strong>reused</strong> across multiple programs without rewriting it.</li>
+            <li>Libraries are often written by experts, so they are likely to be <strong>efficient and optimised</strong>.</li>
+            <li>Speeds up <strong>development time</strong> — programmers can focus on the unique parts of their program.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2(a)(ii) Must return a result -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q2(a)(ii)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Identify which <strong>one</strong> of these must return a result.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> Function</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> Iteration</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> Procedure</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> Selection</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>A — Function</strong><br><br>
+          A <em>function</em> is a subprogram that always <strong>returns a value</strong> to the calling code. A <em>procedure</em> also performs a task but does not return a value. Iteration and selection are programming constructs, not subprograms.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2(a)(iii) Local variable -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q2(a)(iii)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          State what is meant by the term <strong>local variable</strong>.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          A local variable is a variable that is <strong>declared inside a subprogram</strong> (function or procedure) and can only be accessed <strong>within that subprogram</strong>. It ceases to exist when the subprogram finishes executing.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 2021 November ====== -->
+  <div class="year-section">
+    <div class="year-label"><span class="year-badge">2021 Nov</span><div class="year-line"></div></div>
+
+    <!-- Q1(a) Definition of variable -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(a)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Identify the description of a <strong>variable</strong> in a computer program.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> A value that cannot be used more than once</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> A value that must be input</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> A value that is always used in a calculation</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> A value that can change</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>D — A value that can change</strong><br><br>
+          A variable is a named memory location that holds a value which <strong>can be updated/changed</strong> during the program's execution. Unlike a constant, its value is not fixed.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(b) Readability technique -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(b)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Identify the technique that improves the <strong>readability</strong> of code.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> Using indents on every line</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> Using descriptive names for variables</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> Using the correct operators</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> Using suitable data structures</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>B — Using descriptive names for variables</strong><br><br>
+          Descriptive variable names (e.g. <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">totalScore</code> instead of <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">x</code>) make code self-documenting and far easier to read and understand.<br><br>
+          <ul class="bullet-list">
+            <li><strong>A</strong> — Indenting every line is not correct; indentation follows structure (inside loops, if blocks, etc.)</li>
+            <li><strong>C</strong> — Using correct operators ensures correctness, not readability specifically.</li>
+            <li><strong>D</strong> — Appropriate data structures aid organisation, but not readability directly.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(c) Data type example values -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(c)</span><span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-table">Table</span>
+        </div>
+        <div class="q-text">
+          Complete the table by giving an example value for <strong>each</strong> data type. (The first row has been completed.)
+          <table class="ans-table" style="margin-top:14px;">
+            <thead><tr><th>Data type</th><th>Example value</th></tr></thead>
+            <tbody>
+              <tr><td>integer</td><td>12</td></tr>
+              <tr><td>char</td><td></td></tr>
+              <tr><td>real</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <table class="ans-table">
+            <thead><tr><th>Data type</th><th>Example value</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>integer</td><td style="color:var(--accent2);">12</td><td style="text-align:left;color:#b8f0d0;font-size:12px;">Whole number (given)</td></tr>
+              <tr><td>char</td><td style="color:var(--green);">'A'</td><td style="text-align:left;color:#b8f0d0;font-size:12px;">Any single character, e.g. 'A', 'z', '5', '!'</td></tr>
+              <tr><td>real</td><td style="color:var(--green);">3.14</td><td style="text-align:left;color:#b8f0d0;font-size:12px;">Any decimal/floating-point number, e.g. 3.14, 9.8, 0.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(a) Code readability technique (Nov 2021 second section) -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(a) · Nov 2021</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-theory">Theory</span>
+        </div>
+        <div class="q-text">
+          Give <strong>one technique</strong> that programmers use to make their code easy to <strong>read and understand</strong>.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Any <strong>one</strong> of:
+          <ul class="bullet-list">
+            <li>Using <strong>meaningful / descriptive variable names</strong> (e.g. <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">studentAge</code> not <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">x</code>)</li>
+            <li>Adding <strong>comments</strong> to explain sections of code</li>
+            <li>Using <strong>indentation</strong> to show the structure of loops, conditions, etc.</li>
+            <li>Using <strong>white space</strong> to visually separate logical sections</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1(b) Error types table (Nov 2021 second section) -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(b) · Nov 2021</span><span class="q-marks">3 marks</span>
+          <span class="q-type-badge badge-table">Table</span>
+          <span class="q-type-badge badge-errors">Errors</span>
+        </div>
+        <div class="q-text">
+          Complete the table by adding a tick (✓) for each error description to show whether it is a logic, syntax or runtime error.
+          <table class="ans-table" style="margin-top:14px;">
+            <thead><tr><th style="text-align:left;">Error description</th><th>Logic</th><th>Syntax</th><th>Runtime</th></tr></thead>
+            <tbody>
+              <tr><td class="desc">Divide by 0</td><td></td><td></td><td></td></tr>
+              <tr><td class="desc">Use x instead of * to multiply</td><td></td><td></td><td></td></tr>
+              <tr><td class="desc">Subtract 10 from 2 instead of 2 from 10</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <table class="ans-table">
+            <thead><tr><th style="text-align:left;">Error description</th><th>Logic</th><th>Syntax</th><th>Runtime</th></tr></thead>
+            <tbody>
+              <tr><td class="desc">Divide by 0</td><td></td><td></td><td class="tick">✓</td></tr>
+              <tr><td class="desc">Use x instead of * to multiply</td><td></td><td class="tick">✓</td><td></td></tr>
+              <tr><td class="desc">Subtract 10 from 2 instead of 2 from 10</td><td class="tick">✓</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="note-box">
+            <strong>Divide by 0</strong> → Runtime: valid syntax, but causes a crash during execution when the denominator turns out to be zero.<br>
+            <strong>Use x instead of *</strong> → Syntax: <code>x</code> is not the multiplication operator; the translator rejects this.<br>
+            <strong>Subtract wrong way round</strong> → Logic: code runs and produces a result, but the result is incorrect due to wrong program logic.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 2021 June ====== -->
+  <div class="year-section">
+    <div class="year-label"><span class="year-badge">2021 June</span><div class="year-line"></div></div>
+
+    <!-- Flowchart construct identification -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q(c)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Figure 1 shows a programming construct in a flowchart (Start → Diamond decision → Yes branch → Rectangle process → loops back to diamond; No exits to Stop).<br><br>
+          Identify the name of the programming construct shown.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> Array</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> Iteration</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> Operator</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> Selection</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>B — Iteration</strong><br><br>
+          The flowchart shows a loop: after the "Yes" branch processes something, control returns to the decision diamond. This repeating / looping pattern is <strong>iteration</strong>.<br><br>
+          <ul class="bullet-list">
+            <li>The diamond (decision shape) tests a condition.</li>
+            <li>On "Yes" — process runs and the flow <em>loops back</em> to the diamond.</li>
+            <li>On "No" — the loop exits to Stop.</li>
+          </ul>
+          <div class="note-box"><strong>Note:</strong> If the loop only ran once with no loopback it would be <em>selection</em>. The loopback arrow is the key indicator of <strong>iteration</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 2019 ====== -->
+  <div class="year-section">
+    <div class="year-label"><span class="year-badge">2019</span><div class="year-line"></div></div>
+
+    <!-- Logic operator MCQ -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(a)</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Computer programs make use of many programming constructs.<br><br>
+          Identify which <strong>one</strong> of these is a <strong>logic operator</strong>.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> modulus</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> OR</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> >=</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> =</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>B — OR</strong><br><br>
+          Logic (Boolean) operators combine Boolean conditions. The three main ones are <strong>AND</strong>, <strong>OR</strong>, and <strong>NOT</strong>.<br><br>
+          <ul class="bullet-list">
+            <li><strong>modulus</strong> — arithmetic operator (remainder after division)</li>
+            <li><strong>OR</strong> — logic/Boolean operator ✓</li>
+            <li><strong>>=</strong> — comparison / relational operator</li>
+            <li><strong>=</strong> — assignment or comparison operator</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1D vs 2D array -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(b)</span><span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-theory">Theory</span>
+        </div>
+        <div class="q-text">
+          Describe <strong>one difference</strong> between a <strong>one-dimensional array</strong> and a <strong>two-dimensional array</strong>.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          A <strong>one-dimensional (1D) array</strong> is a single list/row of elements accessed by one index (e.g. <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">array[3]</code>).<br><br>
+          A <strong>two-dimensional (2D) array</strong> is structured as a grid (rows and columns) and requires <strong>two indices</strong> to access an element — one for the row and one for the column (e.g. <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">array[2][4]</code>).<br><br>
+          A 2D array can be thought of as a table or matrix; a 1D array is simply a linear list.
+        </div>
+      </div>
+    </div>
+
+    <!-- Data type for 4.5 -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(a) · 2019</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-mcq">MCQ</span>
+        </div>
+        <div class="q-text">
+          Identify the <strong>most appropriate</strong> data type for the value <strong>4.5</strong>.
+          <div class="mcq-options">
+            <div class="mcq-opt"><span class="opt-letter">A</span> Boolean</div>
+            <div class="mcq-opt"><span class="opt-letter">B</span> Character</div>
+            <div class="mcq-opt"><span class="opt-letter">C</span> Real</div>
+            <div class="mcq-opt"><span class="opt-letter">D</span> String</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>C — Real</strong><br><br>
+          4.5 is a decimal (floating-point) number. The <strong>real</strong> data type stores numbers with fractional parts.<br><br>
+          <ul class="bullet-list">
+            <li><strong>Boolean</strong> — stores True or False only</li>
+            <li><strong>Character</strong> — stores a single character (e.g. 'A')</li>
+            <li><strong>Real</strong> — stores decimal numbers ✓ (e.g. 4.5, 3.14)</li>
+            <li><strong>String</strong> — stores a sequence of characters (text)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Definition of logic error -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q1(b) · 2019</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-errors">Errors</span>
+        </div>
+        <div class="q-text">
+          Give a <strong>definition</strong> of a <strong>logic error</strong>.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          A logic error occurs when a program <strong>runs without crashing</strong> but <strong>produces incorrect or unexpected output</strong> because the algorithm or logic used is flawed.<br><br>
+          The program is syntactically correct (it translates) and does not crash (no runtime error), but the programmer's reasoning/logic was wrong — for example, using <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">&gt;</code> instead of <code style="background:#0a0d12;padding:2px 5px;border-radius:3px;color:#c4a0ff;">&gt;=</code>, or adding values when they should be subtracted.
+        </div>
+      </div>
+    </div>
+
+    <!-- Comments in programs -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q(d) · 2019</span><span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-theory">Theory</span>
+        </div>
+        <div class="q-text">
+          Give <strong>one reason</strong> why computer programmers should use <strong>comments</strong> in their programs.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Any <strong>one</strong> of:
+          <ul class="bullet-list">
+            <li>Makes the code <strong>easier to understand</strong> for other programmers (or the original programmer returning later).</li>
+            <li>Helps with <strong>maintenance</strong> — explains what sections of code do, making it easier to find and fix bugs.</li>
+            <li>Aids <strong>collaboration</strong> in teams — colleagues can understand the purpose of code without reading every line.</li>
+            <li>Acts as <strong>documentation</strong> within the code, explaining complex logic or design decisions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Local vs global variable -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q(e) · 2019</span><span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-vars">Variables</span>
+        </div>
+        <div class="q-text">
+          Describe the difference between a <strong>local variable</strong> and a <strong>global variable</strong> in a computer program.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">+</span> Show Answer</button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <table class="ans-table">
+            <thead><tr><th></th><th>Local variable</th><th>Global variable</th></tr></thead>
+            <tbody>
+              <tr><td style="text-align:left;color:#b8f0d0;">Where declared</td><td>Inside a subprogram / function / procedure</td><td>Outside all subprograms, in the main program body</td></tr>
+              <tr><td style="text-align:left;color:#b8f0d0;">Accessibility</td><td>Only accessible within the subprogram where it is declared</td><td>Accessible from anywhere in the program</td></tr>
+              <tr><td style="text-align:left;color:#b8f0d0;">Lifespan</td><td>Exists only while the subprogram is running; destroyed when it ends</td><td>Exists for the entire duration of the program</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Theory &amp; Short Answer · Past Papers 2019–2025 · GCSE Computer Science</footer>
+</div>
+
+<script>
+  function toggleAnswer(btn) {
+    const panel = btn.nextElementSibling;
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    btn.classList.toggle('active', !isOpen);
+    btn.querySelector('.toggle-icon').textContent = isOpen ? '+' : '×';
+    btn.childNodes.forEach(n => {
+      if (n.nodeType === 3) n.textContent = isOpen ? ' Show Answer' : ' Hide Answer';
+    });
+  }
+
+  function toggleAll(open) {
+    document.querySelectorAll('.answer-panel').forEach(p => p.classList.toggle('open', open));
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.classList.toggle('active', open);
+      btn.querySelector('.toggle-icon').textContent = open ? '×' : '+';
+      btn.childNodes.forEach(n => {
+        if (n.nodeType === 3) n.textContent = open ? ' Hide Answer' : ' Show Answer';
+      });
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+  });
+</script>
+</body>
+</html>

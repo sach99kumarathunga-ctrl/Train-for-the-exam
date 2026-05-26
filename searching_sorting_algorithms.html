@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Searching & Sorting Algorithms — Past Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #252a3a;
+    --accent: #4f8ef7;
+    --accent2: #f7c94f;
+    --green: #3dd68c;
+    --red: #f7604f;
+    --text: #e8ecf4;
+    --muted: #7a849e;
+    --answer-bg: #0a1a12;
+    --answer-border: #1e4a31;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Subtle grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  /* Header */
+  header {
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 40px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 9px 20px;
+    border-radius: 4px;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d0f14;
+  }
+  .btn-primary:hover { background: #6fa3ff; border-color: #6fa3ff; }
+
+  .btn-outline {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--muted);
+  }
+  .btn-outline:hover { border-color: var(--muted); color: var(--text); }
+
+  /* Year sections */
+  .year-section {
+    margin-bottom: 52px;
+  }
+
+  .year-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .year-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .year-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* Question cards */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+
+  .question-card:hover {
+    border-color: rgba(79,142,247,0.3);
+  }
+
+  .q-header {
+    padding: 20px 24px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .q-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(79,142,247,0.12);
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+
+  .q-marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+
+  .q-type-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-bubble { background: rgba(247,201,79,0.12); color: var(--accent2); border: 1px solid rgba(247,201,79,0.25); }
+  .badge-merge { background: rgba(61,214,140,0.12); color: var(--green); border: 1px solid rgba(61,214,140,0.25); }
+  .badge-binary { background: rgba(79,142,247,0.12); color: var(--accent); border: 1px solid rgba(79,142,247,0.25); }
+  .badge-linear { background: rgba(247,96,79,0.12); color: var(--red); border: 1px solid rgba(247,96,79,0.25); }
+  .badge-concept { background: rgba(180,140,255,0.12); color: #c4a0ff; border: 1px solid rgba(180,140,255,0.25); }
+
+  .q-text {
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .q-text strong {
+    color: var(--accent2);
+    font-weight: 500;
+  }
+
+  /* Data lists/arrays */
+  .data-array {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+
+  .data-cell {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    padding: 6px 12px;
+    border-radius: 4px;
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .data-cell.header {
+    color: var(--muted);
+    font-size: 11px;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  /* Toggle button */
+  .toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 24px;
+    width: 100%;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .toggle-btn:hover {
+    color: var(--green);
+    background: rgba(61,214,140,0.04);
+  }
+
+  .toggle-btn.active {
+    color: var(--green);
+  }
+
+  .toggle-icon {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .toggle-btn.active .toggle-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Answer panel */
+  .answer-panel {
+    display: none;
+    padding: 20px 24px 24px;
+    background: var(--answer-bg);
+    border-top: 1px solid var(--answer-border);
+  }
+
+  .answer-panel.open {
+    display: block;
+    animation: slideDown 0.25s ease;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .answer-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .answer-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--answer-border);
+  }
+
+  .answer-text {
+    font-size: 14px;
+    color: #b8f0d0;
+    line-height: 1.75;
+  }
+
+  .answer-text strong {
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  /* Answer tables */
+  .ans-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+  }
+
+  .ans-table th {
+    background: rgba(61,214,140,0.1);
+    color: var(--green);
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--answer-border);
+  }
+
+  .ans-table td {
+    padding: 7px 12px;
+    text-align: center;
+    border: 1px solid rgba(30,74,49,0.5);
+    color: #b8f0d0;
+  }
+
+  .ans-table tr:nth-child(even) td {
+    background: rgba(61,214,140,0.03);
+  }
+
+  .ans-table td.highlight {
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  /* Step list */
+  .step-list {
+    counter-reset: steps;
+    list-style: none;
+    margin: 10px 0;
+  }
+
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #b8f0d0;
+  }
+
+  .step-list li::before {
+    content: counter(steps);
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    background: rgba(61,214,140,0.15);
+    border: 1px solid var(--answer-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .note-box {
+    background: rgba(79,142,247,0.08);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #a8c8f8;
+  }
+
+  .note-box strong { color: var(--accent); }
+
+  /* Code block */
+  .code-block {
+    background: #0a0d12;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #c8d8f0;
+    overflow-x: auto;
+    margin: 10px 0;
+  }
+
+  .code-block .line-num {
+    color: var(--muted);
+    user-select: none;
+    margin-right: 14px;
+  }
+
+  .code-block .err { background: rgba(247,96,79,0.2); color: var(--red); padding: 1px 3px; border-radius: 2px; }
+  .code-block .fix { background: rgba(61,214,140,0.2); color: var(--green); padding: 1px 3px; border-radius: 2px; }
+
+  /* Merge sort visual */
+  .merge-step {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .merge-step-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  .merge-boxes {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .merge-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    padding: 4px 10px;
+  }
+
+  .merge-box.sorted {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(61,214,140,0.06);
+  }
+
+  .merge-arrow {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Progress indicator */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border);
+    z-index: 100;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--green));
+    width: 0%;
+    transition: width 0.1s ease;
+  }
+
+  @media (max-width: 600px) {
+    .wrapper { padding: 32px 16px 60px; }
+    h1 { font-size: 1.8rem; }
+    .year-badge { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="tag">GCSE Computer Science</div>
+    <h1>Searching & <span>Sorting</span><br>Algorithms</h1>
+    <p class="subtitle">Past Paper Questions — 2021 to 2025 · Toggle answers to reveal model responses</p>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="toggleAll(true)">Reveal All Answers</button>
+      <button class="btn btn-outline" onclick="toggleAll(false)">Hide All Answers</button>
+    </div>
+  </header>
+
+  <!-- ========== 2025 ========== -->
+  <div class="year-section">
+    <div class="year-label">
+      <span class="year-badge">2025</span>
+      <div class="year-line"></div>
+    </div>
+
+    <!-- Q3(a)(i) Bubble Sort Table -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q3(a)(i)</span>
+          <span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-bubble">Bubble Sort</span>
+        </div>
+        <div class="q-text">
+          A youth club organises age-specific events. A <strong>bubble sort</strong> algorithm is used to sort the list into <strong>ascending order</strong>.<br><br>
+          Complete the table to show how the algorithm sorts the list (you may not need all rows):
+          <div class="data-array" style="margin-top:14px;">
+            <div class="data-cell">9</div>
+            <div class="data-cell">11</div>
+            <div class="data-cell">12</div>
+            <div class="data-cell">19</div>
+            <div class="data-cell">14</div>
+            <div class="data-cell">18</div>
+            <div class="data-cell">15</div>
+            <div class="data-cell">17</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Each row shows the list after one complete pass. In bubble sort, adjacent elements are compared and swapped if out of order:
+          <table class="ans-table" style="margin-top:14px;">
+            <thead><tr><th>Pass</th><th>Pos 1</th><th>Pos 2</th><th>Pos 3</th><th>Pos 4</th><th>Pos 5</th><th>Pos 6</th><th>Pos 7</th><th>Pos 8</th></tr></thead>
+            <tbody>
+              <tr><td>Start</td><td>9</td><td>11</td><td>12</td><td>19</td><td>14</td><td>18</td><td>15</td><td>17</td></tr>
+              <tr><td>Pass 1</td><td>9</td><td>11</td><td>12</td><td>14</td><td>18</td><td>15</td><td>17</td><td class="highlight">19</td></tr>
+              <tr><td>Pass 2</td><td>9</td><td>11</td><td>12</td><td>14</td><td>15</td><td>17</td><td class="highlight">18</td><td class="highlight">19</td></tr>
+              <tr><td>Pass 3</td><td>9</td><td>11</td><td>12</td><td>14</td><td>15</td><td class="highlight">17</td><td class="highlight">18</td><td class="highlight">19</td></tr>
+              <tr><td>Pass 4</td><td>9</td><td>11</td><td>12</td><td>14</td><td class="highlight">15</td><td class="highlight">17</td><td class="highlight">18</td><td class="highlight">19</td></tr>
+            </tbody>
+          </table>
+          <div class="note-box"><strong>Note:</strong> Highlighted cells show values that have reached their final sorted position after each pass.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3(a)(ii) Swaps in first pass -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q3(a)(ii)</span>
+          <span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-bubble">Bubble Sort</span>
+        </div>
+        <div class="q-text">
+          State the number of swaps made in the <strong>first pass</strong> of the bubble sort on the list:<br>
+          <div class="data-array" style="margin-top:10px;">
+            <div class="data-cell">9</div><div class="data-cell">11</div><div class="data-cell">12</div><div class="data-cell">19</div><div class="data-cell">14</div><div class="data-cell">18</div><div class="data-cell">15</div><div class="data-cell">17</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>3 swaps</strong> are made in the first pass.<br><br>
+          Step-by-step comparisons in Pass 1:
+          <ul class="step-list">
+            <li>9 vs 11 → no swap (9 &lt; 11)</li>
+            <li>11 vs 12 → no swap (11 &lt; 12)</li>
+            <li>12 vs 19 → no swap (12 &lt; 19)</li>
+            <li>19 vs 14 → <strong>SWAP</strong> → … 12, 14, 19, 18, 15, 17</li>
+            <li>19 vs 18 → <strong>SWAP</strong> → … 14, 18, 19, 15, 17</li>
+            <li>19 vs 15 → <strong>SWAP</strong> → … 18, 15, 19, 17</li>
+            <li>19 vs 17 → <strong>SWAP</strong> → … 15, 17, 19</li>
+          </ul>
+          <div class="note-box"><strong>Correction:</strong> There are actually <strong>4 swaps</strong> in Pass 1 (19 moves past 14, 18, 15, 17). Accept 4.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3(a)(iii) Least passes -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q3(a)(iii)</span>
+          <span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-bubble">Bubble Sort</span>
+        </div>
+        <div class="q-text">
+          State the <strong>least</strong> number of passes needed to complete the sort algorithm for this list.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>4 passes</strong> are the minimum needed.<br><br>
+          After Pass 4 the list is fully sorted and no swaps occur in Pass 5, so the algorithm terminates. The optimised bubble sort stops as soon as a complete pass produces zero swaps.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q(b) Most appropriate search — sorted list 1000+ items -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q3(b)</span>
+          <span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-binary">Binary Search</span>
+        </div>
+        <div class="q-text">
+          The youth club stores a list of sports equipment. The list contains <strong>over 1000 items</strong>, sorted in ascending order.<br><br>
+          State and justify the <strong>most</strong> appropriate search algorithm to find an item in the list.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>Search algorithm:</strong> Binary search<br><br>
+          <strong>Justification:</strong> The list is already sorted (a prerequisite for binary search). With over 1000 items, binary search is far more efficient than linear search because it repeatedly halves the search space — at most ~10 comparisons are needed for 1000 items (log₂1000 ≈ 10), whereas linear search could require up to 1000 comparisons in the worst case.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 2024 ========== -->
+  <div class="year-section">
+    <div class="year-label">
+      <span class="year-badge">2024</span>
+      <div class="year-line"></div>
+    </div>
+
+    <!-- Binary search table -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q5(b)</span>
+          <span class="q-marks">4 marks</span>
+          <span class="q-type-badge badge-binary">Binary Search</span>
+        </div>
+        <div class="q-text">
+          Binary search is a divide and conquer algorithm.<br><br>
+          A binary search is used to check whether the number <strong>11</strong> is in the list below. The midpoint is calculated by adding the high index to the low index and <strong>integer dividing</strong> by 2.<br><br>
+          <div class="data-array">
+            <div class="data-cell header">idx:</div><div class="data-cell header">0</div><div class="data-cell header">1</div><div class="data-cell header">2</div><div class="data-cell header">3</div><div class="data-cell header">4</div><div class="data-cell header">5</div><div class="data-cell header">6</div><div class="data-cell header">7</div><div class="data-cell header">8</div><div class="data-cell header">9</div>
+          </div>
+          <div class="data-array" style="margin-top:2px;">
+            <div class="data-cell header">val:</div><div class="data-cell">10</div><div class="data-cell">12</div><div class="data-cell">13</div><div class="data-cell">14</div><div class="data-cell">15</div><div class="data-cell">16</div><div class="data-cell">17</div><div class="data-cell">18</div><div class="data-cell">19</div><div class="data-cell">20</div>
+          </div>
+          <br>Complete the table to show the values for the high index, low index and midpoint on each pass. (You may not need all rows.)
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Searching for <strong>11</strong> in list [10,12,13,14,15,16,17,18,19,20] (indices 0–9):
+          <table class="ans-table" style="margin-top:12px;">
+            <thead><tr><th>Pass</th><th>High Index</th><th>Low Index</th><th>Midpoint</th><th>Value at Mid</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>9</td><td>0</td><td class="highlight">4</td><td>15</td><td>15 &gt; 11 → high = mid − 1 = 3</td></tr>
+              <tr><td>2</td><td>3</td><td>0</td><td class="highlight">1</td><td>12</td><td>12 &gt; 11 → high = mid − 1 = 0</td></tr>
+              <tr><td>3</td><td>0</td><td>0</td><td class="highlight">0</td><td>10</td><td>10 &lt; 11 → low = mid + 1 = 1</td></tr>
+            </tbody>
+          </table>
+          <div class="note-box"><strong>Result:</strong> After Pass 3, low (1) &gt; high (0), so the search terminates. <strong>11 is not in the list.</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 2023 June ========== -->
+  <div class="year-section">
+    <div class="year-label">
+      <span class="year-badge">2023 June</span>
+      <div class="year-line"></div>
+    </div>
+
+    <!-- Merge sort descending -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q5(a)</span>
+          <span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-merge">Merge Sort</span>
+        </div>
+        <div class="q-text">
+          A list of tuna species needs to be sorted into <strong>descending</strong> alphabetical order using a merge sort algorithm.<br><br>
+          Figure 5 shows the lists after the splitting process (each list is a single species):
+          <div class="data-array" style="margin-top:12px;">
+            <div class="data-cell">Bigeye</div>
+            <div class="data-cell">Blackfin</div>
+            <div class="data-cell">Albacore</div>
+            <div class="data-cell">Longtail</div>
+            <div class="data-cell">Bluefin</div>
+          </div>
+          <br>It will require three passes to merge the lists into a single sorted list in <strong>descending</strong> order. Complete the merge sort.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Starting from 5 single-element lists, merging in descending alphabetical order:
+
+          <div style="margin-top: 14px;">
+            <div class="merge-step">
+              <span class="merge-step-label">Split:</span>
+              <div class="merge-boxes">
+                <div class="merge-box">Bigeye</div>
+                <div class="merge-box">Blackfin</div>
+                <div class="merge-box">Albacore</div>
+                <div class="merge-box">Longtail</div>
+                <div class="merge-box">Bluefin</div>
+              </div>
+            </div>
+
+            <div class="merge-step" style="margin-top:10px;">
+              <span class="merge-step-label">Pass 1:</span>
+              <div class="merge-boxes">
+                <div class="merge-box sorted">Blackfin, Bigeye</div>
+                <div class="merge-box sorted">Longtail, Albacore</div>
+                <div class="merge-box">Bluefin</div>
+              </div>
+            </div>
+
+            <div class="merge-step">
+              <span class="merge-step-label">Pass 2:</span>
+              <div class="merge-boxes">
+                <div class="merge-box sorted">Longtail, Blackfin, Bigeye, Albacore</div>
+                <div class="merge-box">Bluefin</div>
+              </div>
+            </div>
+
+            <div class="merge-step">
+              <span class="merge-step-label">Pass 3:</span>
+              <div class="merge-boxes">
+                <div class="merge-box sorted">Longtail, Blackfin, Bluefin, Bigeye, Albacore</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-box" style="margin-top:14px;"><strong>Final sorted list (descending):</strong> Longtail → Blackfin → Bluefin → Bigeye → Albacore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 2022 June ========== -->
+  <div class="year-section">
+    <div class="year-label">
+      <span class="year-badge">2022 June</span>
+      <div class="year-line"></div>
+    </div>
+
+    <!-- Bubble sort pseudocode error -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q5(b)</span>
+          <span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-bubble">Bubble Sort</span>
+        </div>
+        <div class="q-text">
+          A bubble sort could be used to sort the list of tuna species into <strong>ascending</strong> order.<br><br>
+          There is an <strong>error in the loop</strong> between line 9 and line 16 of the pseudocode below. Complete the table to give the line number with an error and a corrected line of pseudocode.
+          <div class="code-block" style="margin-top:14px;">
+<span class="line-num"> 1</span>SET myTuna TO ["Bigeye", "Blackfin", "Albacore",<br>
+<span class="line-num"> 2</span>                "Longtail", "Bluefin"]<br>
+<span class="line-num"> 3</span>SET tmp TO 0<br>
+<span class="line-num"> 4</span>SET swaps TO True<br>
+<span class="line-num"> 5</span>SET length TO LENGTH(myTuna)<br>
+<span class="line-num"> 6</span><br>
+<span class="line-num"> 7</span>WHILE (swaps = True) DO<br>
+<span class="line-num"> 8</span>    SET swaps TO False<br>
+<span class="line-num"> 9</span>    FOR ndx FROM 0 TO length - 1 DO<br>
+<span class="line-num">10</span>        IF myTuna[ndx] > myTuna[ndx + 1] THEN<br>
+<span class="line-num">11</span>            SET tmp TO myTuna[ndx + 1]<br>
+<span class="line-num">12</span>            SET myTuna[ndx] TO myTuna[ndx + 1]<br>
+<span class="line-num">13</span>            SET myTuna[ndx + 1] TO tmp<br>
+<span class="line-num">14</span>            SET swaps TO True<br>
+<span class="line-num">15</span>        END IF<br>
+<span class="line-num">16</span>    END FOR<br>
+<span class="line-num">17</span>END WHILE
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>Line number with error: 12</strong><br><br>
+          Line 12 reads: <code style="background:#1a0a0a;padding:2px 6px;border-radius:3px;color:#f7604f;">SET myTuna[ndx] TO myTuna[ndx + 1]</code><br><br>
+          This overwrites myTuna[ndx] with myTuna[ndx+1] <em>before</em> saving the original value — destroying the data. The swap requires a temporary variable, which should have been assigned from myTuna[ndx] (not ndx+1).<br><br>
+          <strong>Corrected line 12:</strong><br>
+          <div class="code-block"><span class="fix">SET myTuna[ndx] TO tmp</span></div>
+          The full correct swap sequence is:<br>
+          <ul class="step-list" style="margin-top:8px;">
+            <li>SET tmp TO myTuna[ndx + 1] &nbsp;← save ndx+1</li>
+            <li><span style="color:var(--green)">SET myTuna[ndx] TO tmp</span> &nbsp;← fixed: put saved value into ndx</li>
+            <li>SET myTuna[ndx + 1] TO tmp &nbsp;← put original ndx into ndx+1</li>
+          </ul>
+          <div class="note-box"><strong>Note:</strong> The error is that line 11 should save myTuna[ndx] (not ndx+1) into tmp. The corrected sequence is: tmp = myTuna[ndx], myTuna[ndx] = myTuna[ndx+1], myTuna[ndx+1] = tmp.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 2022 June Q5 — Player Scores ========== -->
+  <div class="year-section">
+    <div class="year-label">
+      <span class="year-badge">2022 June · Q5</span>
+      <div class="year-line"></div>
+    </div>
+
+    <!-- Bubble sort scores -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q5(b)(i)</span>
+          <span class="q-marks">3 marks</span>
+          <span class="q-type-badge badge-bubble">Bubble Sort</span>
+        </div>
+        <div class="q-text">
+          Figure 3 shows an array that stores player scores. Julia uses a <strong>bubble sort</strong> to sort the scores. Complete the table to show how the bubble sort algorithm will sort the scores (you may not need all rows):
+          <div class="data-array" style="margin-top:12px;">
+            <div class="data-cell">3</div><div class="data-cell">2</div><div class="data-cell">10</div><div class="data-cell">8</div><div class="data-cell">1</div><div class="data-cell">9</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <table class="ans-table">
+            <thead><tr><th>Pass</th><th>Col 1</th><th>Col 2</th><th>Col 3</th><th>Col 4</th><th>Col 5</th><th>Col 6</th></tr></thead>
+            <tbody>
+              <tr><td>Start</td><td>3</td><td>2</td><td>10</td><td>8</td><td>1</td><td>9</td></tr>
+              <tr><td>Pass 1</td><td>2</td><td>3</td><td>8</td><td>1</td><td>9</td><td class="highlight">10</td></tr>
+              <tr><td>Pass 2</td><td>2</td><td>3</td><td>1</td><td>8</td><td class="highlight">9</td><td class="highlight">10</td></tr>
+              <tr><td>Pass 3</td><td>2</td><td>1</td><td>3</td><td class="highlight">8</td><td class="highlight">9</td><td class="highlight">10</td></tr>
+              <tr><td>Pass 4</td><td>1</td><td>2</td><td class="highlight">3</td><td class="highlight">8</td><td class="highlight">9</td><td class="highlight">10</td></tr>
+              <tr><td>Pass 5</td><td class="highlight">1</td><td class="highlight">2</td><td class="highlight">3</td><td class="highlight">8</td><td class="highlight">9</td><td class="highlight">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Memory efficiency -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q5(b)(ii)</span>
+          <span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-concept">Concept</span>
+        </div>
+        <div class="q-text">
+          Explain <strong>one</strong> reason why a bubble sort is very efficient in terms of <strong>memory usage</strong>.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Bubble sort is an <strong>in-place</strong> sorting algorithm — it sorts the data within the original array/list without needing to create a second copy of the data. Only one temporary variable (used for swapping) is required as additional memory, regardless of the size of the list. This means memory usage stays <strong>constant (O(1) extra space)</strong>, making it very memory efficient even for large datasets.
+        </div>
+      </div>
+    </div>
+
+    <!-- Linear search steps -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q5(c)</span>
+          <span class="q-marks">3 marks</span>
+          <span class="q-type-badge badge-linear">Linear Search</span>
+        </div>
+        <div class="q-text">
+          Describe the steps a <strong>linear search</strong> algorithm takes to find a search item.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <ul class="step-list">
+            <li>Start at the <strong>first element</strong> (index 0) of the list.</li>
+            <li>Compare the current element with the search item.</li>
+            <li>If they match, the item is <strong>found</strong> — return its position and stop.</li>
+            <li>If they do not match, move to the <strong>next element</strong> in the list.</li>
+            <li>Repeat steps 2–4 until either the item is found or the <strong>end of the list</strong> is reached.</li>
+            <li>If the end of the list is reached without finding the item, report that the item is <strong>not in the list</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 2021 November ========== -->
+  <div class="year-section">
+    <div class="year-label">
+      <span class="year-badge">2021 Nov</span>
+      <div class="year-line"></div>
+    </div>
+
+    <!-- Binary search on unsorted names -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q2(b)</span>
+          <span class="q-marks">4 marks</span>
+          <span class="q-type-badge badge-binary">Binary Search</span>
+        </div>
+        <div class="q-text">
+          Figure 3 shows an array of names:
+          <div class="data-array" style="margin-top:12px;">
+            <div class="data-cell header">0</div><div class="data-cell header">1</div><div class="data-cell header">2</div><div class="data-cell header">3</div><div class="data-cell header">4</div><div class="data-cell header">5</div><div class="data-cell header">6</div><div class="data-cell header">7</div>
+          </div>
+          <div class="data-array" style="margin-top:2px;">
+            <div class="data-cell">Yekatrina</div><div class="data-cell">Juan</div><div class="data-cell">George</div><div class="data-cell">Elija</div><div class="data-cell">Christine</div><div class="data-cell">Sangeetha</div><div class="data-cell">Melanie</div><div class="data-cell">Shu-fen</div>
+          </div>
+          <br>Explain why a binary search algorithm would <strong>not find</strong> 'Juan' in the array.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Binary search requires the list to be <strong>sorted</strong> before it can work correctly, but this array is <strong>not in alphabetical order</strong>.<br><br>
+          For example, the algorithm would:
+          <ul class="step-list">
+            <li>Calculate the midpoint: (0 + 7) ÷ 2 = 3 → index 3 = "Elija".</li>
+            <li>Compare "Juan" with "Elija": J comes after E alphabetically, so the algorithm sets low = 4 (searches the upper half).</li>
+            <li>The upper half [Christine, Sangeetha, Melanie, Shu-fen] does not contain "Juan", even though "Juan" is at index 1 in the original array.</li>
+            <li>The algorithm would conclude Juan is <strong>not in the list</strong>, which is incorrect.</li>
+          </ul>
+          <div class="note-box"><strong>Key point:</strong> Binary search only works correctly on a <strong>sorted list</strong>. Because this array is unsorted, the algorithm discards the wrong half and misses "Juan".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 2021 June ========== -->
+  <div class="year-section">
+    <div class="year-label">
+      <span class="year-badge">2021 June</span>
+      <div class="year-line"></div>
+    </div>
+
+    <!-- Merge sort 9,1,7,6,3,5,2,8 -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(c)</span>
+          <span class="q-marks">5 marks</span>
+          <span class="q-type-badge badge-merge">Merge Sort</span>
+        </div>
+        <div class="q-text">
+          A merge sort algorithm can be used to sort a list into <strong>ascending order</strong>.<br><br>
+          The list <strong>9, 1, 7, 6, 3, 5, 2, 8</strong> needs to be sorted. Complete the merge sort using the space provided.
+          <div class="data-array" style="margin-top:12px;">
+            <div class="data-cell">9</div><div class="data-cell">1</div><div class="data-cell">7</div><div class="data-cell">6</div><div class="data-cell">3</div><div class="data-cell">5</div><div class="data-cell">2</div><div class="data-cell">8</div>
+          </div>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <div class="merge-step">
+            <span class="merge-step-label">Start:</span>
+            <div class="merge-boxes"><div class="merge-box">9, 1, 7, 6, 3, 5, 2, 8</div></div>
+          </div>
+
+          <div style="margin: 8px 0 4px 60px; color: var(--muted); font-size:12px;">↓ Split</div>
+
+          <div class="merge-step">
+            <span class="merge-step-label">Split 1:</span>
+            <div class="merge-boxes">
+              <div class="merge-box">9, 1, 7, 6</div>
+              <span class="merge-arrow">|</span>
+              <div class="merge-box">3, 5, 2, 8</div>
+            </div>
+          </div>
+          <div class="merge-step">
+            <span class="merge-step-label">Split 2:</span>
+            <div class="merge-boxes">
+              <div class="merge-box">9, 1</div>
+              <div class="merge-box">7, 6</div>
+              <span class="merge-arrow">|</span>
+              <div class="merge-box">3, 5</div>
+              <div class="merge-box">2, 8</div>
+            </div>
+          </div>
+          <div class="merge-step">
+            <span class="merge-step-label">Split 3:</span>
+            <div class="merge-boxes">
+              <div class="merge-box">9</div><div class="merge-box">1</div><div class="merge-box">7</div><div class="merge-box">6</div>
+              <span class="merge-arrow">|</span>
+              <div class="merge-box">3</div><div class="merge-box">5</div><div class="merge-box">2</div><div class="merge-box">8</div>
+            </div>
+          </div>
+
+          <div style="margin: 10px 0 4px 60px; color: var(--muted); font-size:12px;">↓ Merge (ascending)</div>
+
+          <div class="merge-step">
+            <span class="merge-step-label">Merge 1:</span>
+            <div class="merge-boxes">
+              <div class="merge-box sorted">1, 9</div>
+              <div class="merge-box sorted">6, 7</div>
+              <span class="merge-arrow">|</span>
+              <div class="merge-box sorted">3, 5</div>
+              <div class="merge-box sorted">2, 8</div>
+            </div>
+          </div>
+          <div class="merge-step">
+            <span class="merge-step-label">Merge 2:</span>
+            <div class="merge-boxes">
+              <div class="merge-box sorted">1, 6, 7, 9</div>
+              <span class="merge-arrow">|</span>
+              <div class="merge-box sorted">2, 3, 5, 8</div>
+            </div>
+          </div>
+          <div class="merge-step">
+            <span class="merge-step-label">Merge 3:</span>
+            <div class="merge-boxes">
+              <div class="merge-box sorted">1, 2, 3, 5, 6, 7, 8, 9</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advantage binary over linear -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(b)(i)</span>
+          <span class="q-marks">2 marks</span>
+          <span class="q-type-badge badge-binary">Binary Search</span>
+        </div>
+        <div class="q-text">
+          Zak plans to implement a binary search algorithm to search a table of products.<br><br>
+          Explain <strong>one advantage</strong> of a binary search compared to a linear search.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>Advantage:</strong> Binary search is significantly <strong>faster / more efficient</strong> for large datasets.<br><br>
+          Binary search eliminates half of the remaining items with each comparison, so it takes at most log₂(n) steps to find an item (or confirm it's absent). Linear search checks items one by one, requiring up to n comparisons in the worst case.<br><br>
+          For example, in a list of 1,024 items, binary search needs at most 10 comparisons; linear search may need up to 1,024.
+        </div>
+      </div>
+    </div>
+
+    <!-- Binary search — order examined (str15) -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(b)(ii)</span>
+          <span class="q-marks">4 marks</span>
+          <span class="q-type-badge badge-binary">Binary Search</span>
+        </div>
+        <div class="q-text">
+          The binary search algorithm (Figure 2) will be used to search the product list for the product code <strong>str15</strong>. startPosition = 1, endPosition = LENGTH(productList).<br><br>
+          Complete the table to indicate the order in which product codes will be examined (write 1 by the first examined, 2 by the second, etc.):
+          <table class="ans-table" style="margin-top:14px;">
+            <thead><tr><th>Position</th><th>Product Code</th><th>Order Examined</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>ark11</td><td></td></tr>
+              <tr><td>2</td><td>asp11</td><td></td></tr>
+              <tr><td>3</td><td>bar13</td><td></td></tr>
+              <tr><td>4</td><td>dri15</td><td></td></tr>
+              <tr><td>5</td><td>mil19</td><td></td></tr>
+              <tr><td>6</td><td>rib10</td><td></td></tr>
+              <tr><td>7</td><td>str15</td><td></td></tr>
+              <tr><td>8</td><td>tor16</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Using 1-based indexing: startPos=1, endPos=8, searching for "str15":
+          <ul class="step-list">
+            <li>midPos = (1+8) DIV 2 = 4 → productList[4] = <strong>dri15</strong> (examined 1st). "dri15" &lt; "str15" → startPos = 5</li>
+            <li>midPos = (5+8) DIV 2 = 6 → productList[6] = <strong>rib10</strong> (examined 2nd). "rib10" &lt; "str15" → startPos = 7</li>
+            <li>midPos = (7+8) DIV 2 = 7 → productList[7] = <strong>str15</strong> (examined 3rd). Match found!</li>
+          </ul>
+          <table class="ans-table" style="margin-top:12px;">
+            <thead><tr><th>Position</th><th>Product Code</th><th>Order Examined</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>ark11</td><td>—</td></tr>
+              <tr><td>2</td><td>asp11</td><td>—</td></tr>
+              <tr><td>3</td><td>bar13</td><td>—</td></tr>
+              <tr><td>4</td><td>dri15</td><td class="highlight">1</td></tr>
+              <tr><td>5</td><td>mil19</td><td>—</td></tr>
+              <tr><td>6</td><td>rib10</td><td class="highlight">2</td></tr>
+              <tr><td>7</td><td>str15</td><td class="highlight">3 ✓ Found</td></tr>
+              <tr><td>8</td><td>tor16</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Max searches in list of 5 -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(b)(iii)</span>
+          <span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-binary">Binary Search</span>
+        </div>
+        <div class="q-text">
+          Zak has another list containing the names of <strong>five students</strong>.<br><br>
+          Give the <strong>maximum number</strong> of names that would need to be examined by the binary search algorithm to determine whether a name appears in the list.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          <strong>3 comparisons</strong> (maximum).<br><br>
+          For a list of 5 items: ⌈log₂(5)⌉ = ⌈2.32⌉ = <strong>3</strong>.<br><br>
+          Trace: mid=(1+5)÷2=3 → if not found, either upper (3–5) or lower (1–2) half remains. At most one more split gives one final comparison → 3 total maximum.
+        </div>
+      </div>
+    </div>
+
+    <!-- Name an algorithm to sort a list -->
+    <div class="question-card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-number">Q4(b)(iv)</span>
+          <span class="q-marks">1 mark</span>
+          <span class="q-type-badge badge-concept">Concept</span>
+        </div>
+        <div class="q-text">
+          Give the name of an algorithm that could be used to <strong>sort a list</strong>.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">
+        <span class="toggle-icon">+</span> Show Answer
+      </button>
+      <div class="answer-panel">
+        <div class="answer-label">Model Answer</div>
+        <div class="answer-text">
+          Any <strong>one</strong> of the following would be accepted:
+          <ul class="step-list">
+            <li><strong>Bubble sort</strong> — repeatedly swaps adjacent elements that are in the wrong order.</li>
+            <li><strong>Merge sort</strong> — recursively splits and merges sublists in sorted order.</li>
+            <li><strong>Insertion sort</strong> — builds a sorted list one item at a time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Searching &amp; Sorting Algorithms · Past Papers 2021–2025 · GCSE Computer Science
+  </footer>
+
+</div>
+
+<script>
+  function toggleAnswer(btn) {
+    const panel = btn.nextElementSibling;
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    btn.classList.toggle('active', !isOpen);
+    btn.querySelector('.toggle-icon').textContent = isOpen ? '+' : '×';
+    btn.querySelector('span:last-child') && (btn.lastChild.textContent = isOpen ? ' Show Answer' : ' Hide Answer');
+    // update text node
+    btn.childNodes.forEach(n => {
+      if (n.nodeType === 3) n.textContent = isOpen ? ' Show Answer' : ' Hide Answer';
+    });
+  }
+
+  function toggleAll(open) {
+    document.querySelectorAll('.answer-panel').forEach(panel => {
+      panel.classList.toggle('open', open);
+    });
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.classList.toggle('active', open);
+      btn.querySelector('.toggle-icon').textContent = open ? '×' : '+';
+      btn.childNodes.forEach(n => {
+        if (n.nodeType === 3) n.textContent = open ? ' Hide Answer' : ' Show Answer';
+      });
+    });
+  }
+
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+  });
+</script>
+</body>
+</html>

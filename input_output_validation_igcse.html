@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Computer Science — Input, Output and Validation</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: #d8d5cc;
+    --accent: #1a472a;
+    --accent2: #c8102e;
+    --text: #1a1a1a;
+    --muted: #6b6760;
+    --code-bg: #1c1c1e;
+    --code-text: #e8e6e0;
+    --green: #2d6a4f;
+    --green-light: #e8f4ed;
+    --yellow: #f4a800;
+    --yellow-light: #fff8e6;
+    --blue-light: #f0f4ff;
+    --blue-border: #c5d0f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 4px solid var(--yellow);
+  }
+  header .board {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.4rem;
+  }
+  header h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; }
+  header p { margin-top: 0.4rem; font-size: 0.9rem; opacity: 0.75; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .year-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2.5rem 0 1.2rem;
+  }
+  .year-divider span {
+    font-size: 1.5rem; font-weight: 600; color: var(--accent2);
+    white-space: nowrap; font-family: 'IBM Plex Mono', monospace;
+  }
+  .year-divider hr { flex: 1; border: none; border-top: 2px solid var(--border); }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .q-header {
+    padding: 1rem 1.4rem;
+    background: #fafaf8;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .q-title { font-weight: 600; font-size: 0.95rem; }
+  .q-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+    font-weight: 500; white-space: nowrap;
+  }
+  .badge-marks { background: var(--yellow-light); color: #7a5200; border: 1px solid #f4d06a; }
+  .badge-topic { background: var(--green-light); color: var(--green); border: 1px solid #a8d5be; }
+  .badge-theory { background: #f0eaff; color: #4a2a90; border: 1px solid #c8aaf0; }
+
+  .q-body { padding: 1.2rem 1.4rem; }
+
+  .scenario { font-size: 0.9rem; line-height: 1.7; color: #2a2a2a; margin-bottom: 1rem; }
+  .scenario p { margin-bottom: 0.5rem; }
+  .scenario ul { padding-left: 1.4rem; margin: 0.4rem 0; }
+  .scenario li { margin-bottom: 0.25rem; }
+  .scenario strong { font-weight: 600; }
+
+  .requirements {
+    background: var(--blue-light);
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    padding: 0.8rem 1rem; margin: 0.8rem 0;
+    font-size: 0.875rem; line-height: 1.6;
+  }
+  .requirements .req-title {
+    font-weight: 600; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: #3a4fb0; margin-bottom: 0.4rem;
+  }
+  .requirements ul { padding-left: 1.2rem; }
+  .requirements li { margin-bottom: 0.2rem; color: #2a2a2a; }
+
+  /* ── DATA / OUTPUT FILE BOX ── */
+  .data-file { margin: 0.8rem 0; border-radius: 6px; overflow: hidden; border: 1px solid #bbb; }
+  .data-file-header {
+    background: #3a3a3a; color: #e0e0e0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; padding: 5px 12px; letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .data-file-header::before { content: "📄"; font-size: 12px; }
+  .data-file-content {
+    background: #2a2a2a; color: #a8e6c0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem; padding: 0.8rem 1rem;
+    line-height: 1.7; white-space: pre;
+  }
+
+  /* ── TABLES ── */
+  .q-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.875rem; margin: 0.8rem 0;
+  }
+  .q-table th {
+    background: var(--accent); color: white;
+    padding: 7px 14px; text-align: left; font-weight: 500;
+  }
+  .q-table td { padding: 7px 14px; border-bottom: 1px solid var(--border); }
+  .q-table tr:last-child td { border-bottom: none; }
+  .q-table tr:nth-child(even) td { background: #f8f8f6; }
+  .q-table .bold-label { font-weight: 600; background: #f0f0ed; width: 130px; }
+
+  /* ── MCQ ── */
+  .mcq { margin: 0.8rem 0; }
+  .mcq-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 12px; border-radius: 5px;
+    font-size: 0.9rem; margin-bottom: 4px;
+    border: 1px solid transparent;
+  }
+  .mcq-option .letter {
+    font-weight: 600; min-width: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .mcq-option.correct {
+    background: var(--green-light);
+    border-color: #a8d5be; color: var(--green);
+  }
+  .mcq-option.correct .letter { color: var(--green); }
+  .mcq-option:not(.correct) { color: var(--muted); }
+
+  /* ── STARTER CODE ── */
+  .starter-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin: 0.9rem 0 0.3rem;
+  }
+  .code-block {
+    background: var(--code-bg); border-radius: 6px;
+    padding: 1rem 1.1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem; line-height: 1.75;
+    color: var(--code-text); overflow-x: auto; white-space: pre;
+  }
+  .kw  { color: #cf9aff; }
+  .str { color: #7ec989; }
+  .num { color: #ffb347; }
+  .cm  { color: #7a7a8c; font-style: italic; }
+  .fn  { color: #79c6ff; }
+  .var { color: #e8e6e0; }
+  .hl  { color: #ff9f7e; }
+
+  /* ── TOGGLE BUTTON ── */
+  .toggle-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 1rem; padding: 7px 16px;
+    background: var(--accent); color: white;
+    border: none; border-radius: 5px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: background 0.15s; user-select: none;
+  }
+  .toggle-btn:hover { background: #0f3018; }
+  .toggle-btn .arrow { transition: transform 0.2s; display: inline-block; }
+  .toggle-btn.open .arrow { transform: rotate(180deg); }
+
+  /* ── ANSWER PANEL ── */
+  .answer-panel {
+    display: none; margin-top: 1rem;
+    border-top: 2px dashed var(--border); padding-top: 1rem;
+  }
+  .answer-panel.visible { display: block; }
+  .answer-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.35rem;
+  }
+  .answer-section { margin-bottom: 1rem; }
+  .answer-section:last-child { margin-bottom: 0; }
+
+  .tip-box {
+    background: var(--yellow-light);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 5px 5px 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.83rem; margin-top: 0.7rem;
+    line-height: 1.6; color: #5a3e00;
+  }
+  .tip-box strong { font-weight: 600; }
+
+  .answer-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.875rem; margin: 0.5rem 0;
+  }
+  .answer-table th {
+    background: var(--green); color: white;
+    padding: 6px 14px; text-align: left; font-weight: 500;
+  }
+  .answer-table td { padding: 6px 14px; border-bottom: 1px solid var(--border); }
+  .answer-table tr:last-child td { border-bottom: none; }
+  .answer-table tr:nth-child(even) td { background: #f0f7f3; }
+  .answer-table .bold-label { font-weight: 600; background: #e0f0e8; width: 140px; }
+
+  .divider-sm { height: 1px; background: var(--border); margin: 0.8rem 0; }
+
+  footer {
+    text-align: center; color: var(--muted);
+    font-size: 0.8rem; padding: 2rem;
+    border-top: 1px solid var(--border); margin-top: 2rem;
+  }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<header>
+  <div class="board">Pearson Edexcel · IGCSE Computer Science (1CP2)</div>
+  <h1>Input, Output and Validation — Past Paper Questions</h1>
+  <p>2019 · 2021 · 2022 · 2023 · 2024 · 2025 &nbsp;|&nbsp; Toggle to reveal answers</p>
+</header>
+
+<main>
+
+<!-- ═══════════════════ 2025 ═══════════════════ -->
+<div class="year-divider"><span>2025</span><hr></div>
+
+<!-- 2025 Q2a -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(a) — Identify Validation (MCQ)</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">1 mark</span>
+      <span class="badge badge-theory">Theory</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Identify the method used to check input data matches set rules.</p>
+    </div>
+    <div class="mcq">
+      <div class="mcq-option"><span class="letter">A</span> Abstraction</div>
+      <div class="mcq-option"><span class="letter">B</span> Encryption</div>
+      <div class="mcq-option"><span class="letter">C</span> Iteration</div>
+      <div class="mcq-option"><span class="letter">D</span> Validation</div>
+    </div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="mcq">
+        <div class="mcq-option"><span class="letter">A</span> Abstraction</div>
+        <div class="mcq-option"><span class="letter">B</span> Encryption</div>
+        <div class="mcq-option"><span class="letter">C</span> Iteration</div>
+        <div class="mcq-option correct"><span class="letter">D</span> Validation ✓</div>
+      </div>
+      <div class="tip-box"><strong>Validation</strong> is the process of checking that data entered by a user matches a set of rules before it is accepted by the program (e.g. range check, length check, presence check).</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2025 Q2b(i) -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(b)(i) — Data Type from Payslip</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">2 marks</span>
+      <span class="badge badge-theory">Theory · Data types</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Figure 2 shows a section from an employee payslip produced by a computer program.</p>
+    </div>
+    <table class="q-table">
+      <tr><th>Pay Rate</th><th>Hours</th><th>Total Pay</th></tr>
+      <tr><td>£ 18.75</td><td>19</td><td>£ 356.25</td></tr>
+      <tr><td colspan="2">Tax 20%</td><td>£ 71.25</td></tr>
+      <tr><td colspan="2">Income</td><td>£ 285.00</td></tr>
+    </table>
+    <div class="scenario" style="margin-top:0.8rem;">
+      <p>Complete the table to give <strong>one</strong> data type shown in Figure 2 and give an example value.</p>
+    </div>
+    <table class="q-table">
+      <tr><td class="bold-label">Data type</td><td></td></tr>
+      <tr><td class="bold-label">Example</td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer — any ONE of these is acceptable</div>
+      <table class="answer-table">
+        <tr><th>Option</th><th>Data type</th><th>Example value</th></tr>
+        <tr><td>Option 1</td><td>Real / Float</td><td>18.75 or 356.25 or 71.25 or 285.00</td></tr>
+        <tr><td>Option 2</td><td>Integer</td><td>19 or 20</td></tr>
+      </table>
+      <div class="tip-box"><strong>Real/Float</strong> — any number with a decimal point (e.g. £18.75). <strong>Integer</strong> — whole number only (e.g. 19 hours or 20%). Do NOT say "String" — the numbers are being used in calculations so they are numeric types.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2025 Q2b(ii) -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(b)(ii) — Input, Process, Output for Payslip</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">3 marks</span>
+      <span class="badge badge-theory">Theory · IPO</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Complete the table to give an input, a process and an output used in the program to produce the payslip.</p>
+    </div>
+    <table class="q-table">
+      <tr><td class="bold-label">Input</td><td></td></tr>
+      <tr><td class="bold-label">Process</td><td></td></tr>
+      <tr><td class="bold-label">Output</td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <table class="answer-table">
+        <tr><td class="bold-label">Input</td><td>Pay rate (£18.75) / Number of hours worked (19)</td></tr>
+        <tr><td class="bold-label">Process</td><td>Multiply pay rate by hours to calculate total pay (18.75 × 19 = 356.25) / Calculate tax (total pay × 20%) / Subtract tax from total pay to get income</td></tr>
+        <tr><td class="bold-label">Output</td><td>Total pay (£356.25) / Tax amount (£71.25) / Income (£285.00) displayed on payslip</td></tr>
+      </table>
+      <div class="tip-box"><strong>One mark each</strong> for a correct input, process, and output. They must all relate to the same part of the payslip. Pay rate and hours are both valid inputs; the multiplication is the key process; any calculated value shown on the slip is a valid output.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2025 Q2c(i) -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(c)(i) — Test Data for Denary to Hex Program</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">2 marks</span>
+      <span class="badge badge-theory">Theory · Test data</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A program converts denary values in the range <strong>0 to 255</strong> into hexadecimal. The program is tested using appropriate integer values.</p>
+      <p>Complete the table to show an example of normal, boundary and erroneous test data for this program.</p>
+    </div>
+    <table class="q-table">
+      <tr><th></th><th>Test data</th></tr>
+      <tr><td class="bold-label">Normal</td><td></td></tr>
+      <tr><td class="bold-label">Boundary</td><td></td></tr>
+      <tr><td class="bold-label">Erroneous</td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <table class="answer-table">
+        <tr><th></th><th>Test data</th><th>Reason</th></tr>
+        <tr><td class="bold-label">Normal</td><td>Any value 1–254 e.g. <strong>100</strong></td><td>A typical valid value inside the range</td></tr>
+        <tr><td class="bold-label">Boundary</td><td><strong>0</strong> or <strong>255</strong></td><td>The extreme valid values at the edges of the range</td></tr>
+        <tr><td class="bold-label">Erroneous</td><td><strong>-1</strong> or <strong>256</strong> or a letter e.g. <strong>A</strong></td><td>A value completely outside the valid range or wrong type</td></tr>
+      </table>
+      <div class="tip-box"><strong>Boundary data</strong> = the exact edges: 0 and 255 are both valid so both are boundary values. <strong>Erroneous data</strong> should be something the program should reject, e.g. 256, -1, or a non-integer like "abc".</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2025 Q2c(ii) -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(c)(ii) — Complete Denary to Hex Program</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">4 marks</span>
+      <span class="badge badge-topic">Coding · Input validation · Subprogram call</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A program converts denary values in the range 0 to 255 into hexadecimal using subprograms.</p>
+      <p>Open <strong>Q02cii</strong> in the code editor. Amend the code to complete the program to:</p>
+    </div>
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Convert the user input to an integer</li>
+        <li>Check the input is between 0 and 255</li>
+        <li>Call the <strong>getHex</strong> subprogram, with the user input as an argument</li>
+      </ul>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q02cii</div>
+    <div class="code-block"><span class="cm"># Q02cii</span>
+<span class="var">HEXDIV</span> = <span class="num">16</span>
+<span class="var">userInput</span> = <span class="num">0</span>
+
+<span class="kw">def</span> <span class="fn">getLetter</span>(<span class="var">hexDigit</span>):
+    <span class="var">hexLetter</span> = <span class="str">""</span>
+    <span class="kw">if</span> <span class="var">hexDigit</span> == <span class="num">10</span>:
+        <span class="var">hexLetter</span> = <span class="str">"A"</span>
+    <span class="kw">elif</span> <span class="var">hexDigit</span> == <span class="num">11</span>:
+        <span class="var">hexLetter</span> = <span class="str">"B"</span>
+    <span class="kw">elif</span> <span class="var">hexDigit</span> == <span class="num">12</span>:
+        <span class="var">hexLetter</span> = <span class="str">"C"</span>
+    <span class="kw">elif</span> <span class="var">hexDigit</span> == <span class="num">13</span>:
+        <span class="var">hexLetter</span> = <span class="str">"D"</span>
+    <span class="kw">elif</span> <span class="var">hexDigit</span> == <span class="num">14</span>:
+        <span class="var">hexLetter</span> = <span class="str">"E"</span>
+    <span class="kw">elif</span> <span class="var">hexDigit</span> == <span class="num">15</span>:
+        <span class="var">hexLetter</span> = <span class="str">"F"</span>
+    <span class="kw">else</span>:
+        <span class="var">hexLetter</span> = <span class="fn">str</span>(<span class="var">hexDigit</span>)
+    <span class="kw">return</span> <span class="var">hexLetter</span>
+
+<span class="kw">def</span> <span class="fn">getHex</span>(<span class="var">denaryValue</span>):
+    <span class="var">hexResult</span> = <span class="str">""</span>
+    <span class="var">hexFirst</span> = <span class="var">denaryValue</span> // <span class="var">HEXDIV</span>
+    <span class="var">hexSecond</span> = <span class="var">denaryValue</span> % <span class="var">HEXDIV</span>
+    <span class="var">hexResult</span> = <span class="fn">getLetter</span>(<span class="var">hexFirst</span>) + <span class="fn">getLetter</span>(<span class="var">hexSecond</span>)
+    <span class="kw">return</span> <span class="var">hexResult</span>
+
+<span class="cm"># complete the line to convert the user input to integer</span>
+<span class="var">userInput</span> = <span class="hl">          </span>(<span class="fn">input</span>(<span class="str">"please enter a number between 0 and 255 \n"</span>))
+
+<span class="cm"># complete the test to check the input is between 0 and 255</span>
+<span class="kw">if</span> (<span class="hl">          </span>) (<span class="hl">          </span>):
+    <span class="cm"># complete the line to call getHex subprogram</span>
+    <span class="fn">print</span>(<span class="hl">          </span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"number out of range"</span>)</div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer — the three gaps to complete</div>
+      <div class="code-block"><span class="cm"># complete the line to convert the user input to integer</span>
+<span class="var">userInput</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"please enter a number between 0 and 255 \n"</span>))
+
+<span class="cm"># complete the test to check the input is between 0 and 255</span>
+<span class="kw">if</span> (<span class="var">userInput</span> >= <span class="num">0</span>) <span class="kw">and</span> (<span class="var">userInput</span> <= <span class="num">255</span>):
+    <span class="fn">print</span>(<span class="fn">getHex</span>(<span class="var">userInput</span>))
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"number out of range"</span>)</div>
+      <div class="tip-box"><strong>Gap 1:</strong> <code>int(</code> — wrap the input() in int() to convert string to integer. <strong>Gap 2:</strong> <code>userInput >= 0) and (userInput <= 255</code> — both conditions needed with <code>and</code>. <strong>Gap 3:</strong> <code>getHex(userInput)</code> — call the subprogram passing userInput as the argument.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2024 ═══════════════════ -->
+<div class="year-divider"><span>2024</span><hr></div>
+
+<!-- 2024 Q1b -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 1(b) — Welcome Message Program</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">4 marks</span>
+      <span class="badge badge-topic">Coding · Input · If statement</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Open <strong>Q01b</strong> in the code editor. A user enters a <strong>name</strong> and an <strong>age</strong> when the program executes.</p>
+      <p>The program should display a <strong>welcome message</strong> when the user is <strong>less than 30 years of age</strong>.</p>
+      <p>Amend the code to complete the program.</p>
+    </div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># Q01b</span>
+<span class="var">name</span> = <span class="str">""</span>
+<span class="var">age</span> = <span class="num">0</span>
+
+<span class="var">name</span> = <span class="fn">input</span>(<span class="str">"Enter your name: "</span>)
+<span class="var">age</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter your age: "</span>))
+
+<span class="kw">if</span> <span class="var">age</span> < <span class="num">30</span>:
+    <span class="fn">print</span>(<span class="str">"Welcome"</span>, <span class="var">name</span>)</div>
+      <div class="tip-box"><strong>Key points:</strong> Use <code>input()</code> for name (stays as string). Use <code>int(input())</code> for age (must convert to integer for comparison). Condition is <code>age &lt; 30</code> — strictly less than, not less than or equal to.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2024 Q2d -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(d) — Memorable Word Test Data</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">4 marks</span>
+      <span class="badge badge-theory">Theory · Test data · Validation</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Figure 1 shows part of an online form displayed in a browser. The <strong>memorable word</strong> field accepts <strong>2 to 8 letters</strong>.</p>
+    </div>
+    <div class="data-file">
+      <div class="data-file-header">Online form — Figure 1</div>
+      <div class="data-file-content">Memorable word [          ] (2-8 letters)
+Date           [31-01-2019]</div>
+    </div>
+    <div class="scenario" style="margin-top:0.8rem;">
+      <p>Complete the table to show <strong>two</strong> examples of erroneous, <strong>one</strong> example of normal and <strong>one</strong> example of boundary test data for the memorable word field. Each example must be different.</p>
+    </div>
+    <table class="q-table">
+      <tr><td class="bold-label">Erroneous</td><td></td></tr>
+      <tr><td class="bold-label">Erroneous</td><td></td></tr>
+      <tr><td class="bold-label">Normal</td><td></td></tr>
+      <tr><td class="bold-label">Boundary</td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <table class="answer-table">
+        <tr><th>Type</th><th>Example</th><th>Reason</th></tr>
+        <tr><td class="bold-label">Erroneous 1</td><td><strong>A</strong> (1 letter)</td><td>Too short — below minimum of 2</td></tr>
+        <tr><td class="bold-label">Erroneous 2</td><td><strong>ABCDEFGHI</strong> (9 letters)</td><td>Too long — above maximum of 8</td></tr>
+        <tr><td class="bold-label">Normal</td><td><strong>Hello</strong> (5 letters)</td><td>A typical valid entry within the range 2–8</td></tr>
+        <tr><td class="bold-label">Boundary</td><td><strong>AB</strong> (2 letters) or <strong>ABCDEFGH</strong> (8 letters)</td><td>Extreme valid values at the edges of the allowed range</td></tr>
+      </table>
+      <div class="tip-box"><strong>Erroneous data</strong> = data the program should reject (1 letter or 9+ letters, or a number/symbol if only letters are allowed). <strong>Boundary</strong> = exact edge values: 2 letters (minimum) or 8 letters (maximum). <strong>Normal</strong> = any valid entry between 2 and 8 letters, e.g. 5 letters.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2024 Q3c -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 3(c) — Number Validator Program</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">6 marks</span>
+      <span class="badge badge-topic">Coding · Input validation · If/elif chain</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A program validates a number input by the user. Figure 3 shows the output messages based on the inputted number.</p>
+    </div>
+    <table class="q-table">
+      <tr><th>Input</th><th>Output</th></tr>
+      <tr><td>&lt;empty&gt;</td><td>You must provide a number</td></tr>
+      <tr><td>Any negative number</td><td>The number must be greater than zero</td></tr>
+      <tr><td>0</td><td>The number must be greater than zero</td></tr>
+      <tr><td>1 to 20</td><td>Acceptable</td></tr>
+      <tr><td>60 or more</td><td>Acceptable</td></tr>
+      <tr><td>31 to 39</td><td>Centre</td></tr>
+      <tr><td>30</td><td>Perfect</td></tr>
+      <tr><td>Any other number</td><td>No message</td></tr>
+    </table>
+
+    <div class="starter-label">Provided starter code — Q03c</div>
+    <div class="code-block"><span class="cm"># Q03c</span>
+
+<span class="cm"># Complete the line to take a string input</span>
+<span class="var">aString</span> = <span class="hl">                    </span>
+
+<span class="cm"># Complete the selection statement</span>
+<span class="hl">    </span>(<span class="var">aString</span> != <span class="str">""</span>):
+
+    <span class="cm"># Convert the string to an integer</span>
+    <span class="var">aNum</span> = <span class="hl">              </span>
+
+    <span class="kw">if</span> (<span class="var">aNum</span> > <span class="num">0</span>):
+
+        <span class="cm"># Complete the test</span>
+        <span class="kw">if</span> (<span class="hl">        </span>) <span class="hl">  </span> (<span class="hl">        </span>):
+            <span class="fn">print</span>(<span class="str">"Acceptable"</span>)
+        <span class="cm"># Complete the test</span>
+        <span class="kw">elif</span> (<span class="hl">        </span>) <span class="hl">  </span> (<span class="hl">        </span>):
+            <span class="fn">print</span>(<span class="str">"Centre"</span>)
+        <span class="cm"># Complete the test</span>
+        <span class="kw">elif</span> (<span class="hl">        </span>):
+            <span class="fn">print</span>(<span class="str">"Perfect"</span>)
+        <span class="kw">else</span>:
+            <span class="fn">print</span>(<span class="str">"No message"</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">"The number must be greater than zero"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"You must provide a number"</span>)</div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer — completed program</div>
+      <div class="code-block"><span class="cm"># Q03c</span>
+
+<span class="var">aString</span> = <span class="fn">input</span>(<span class="str">"Enter a number: "</span>)
+
+<span class="kw">if</span> (<span class="var">aString</span> != <span class="str">""</span>):
+
+    <span class="var">aNum</span> = <span class="fn">int</span>(<span class="var">aString</span>)
+
+    <span class="kw">if</span> (<span class="var">aNum</span> > <span class="num">0</span>):
+
+        <span class="kw">if</span> (<span class="var">aNum</span> <= <span class="num">20</span>) <span class="kw">or</span> (<span class="var">aNum</span> >= <span class="num">60</span>):
+            <span class="fn">print</span>(<span class="str">"Acceptable"</span>)
+        <span class="kw">elif</span> (<span class="var">aNum</span> >= <span class="num">31</span>) <span class="kw">and</span> (<span class="var">aNum</span> <= <span class="num">39</span>):
+            <span class="fn">print</span>(<span class="str">"Centre"</span>)
+        <span class="kw">elif</span> (<span class="var">aNum</span> == <span class="num">30</span>):
+            <span class="fn">print</span>(<span class="str">"Perfect"</span>)
+        <span class="kw">else</span>:
+            <span class="fn">print</span>(<span class="str">"No message"</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">"The number must be greater than zero"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"You must provide a number"</span>)</div>
+      <div class="tip-box">
+        <strong>Gap 1:</strong> <code>input("Enter a number: ")</code> — take as a string first so empty input can be caught.<br>
+        <strong>Gap 2:</strong> <code>if</code> (keyword before the condition).<br>
+        <strong>Gap 3:</strong> <code>int(aString)</code> — convert to integer only after checking it is not empty.<br>
+        <strong>Acceptable:</strong> <code>aNum &lt;= 20 or aNum &gt;= 60</code> — two separate ranges joined with <code>or</code>.<br>
+        <strong>Centre:</strong> <code>aNum &gt;= 31 and aNum &lt;= 39</code>.<br>
+        <strong>Perfect:</strong> <code>aNum == 30</code>.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2023 June ═══════════════════ -->
+<div class="year-divider"><span>2023 June</span><hr></div>
+
+<!-- 2023 Q1a -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 1(a) — Bank Statement: Input, Process, Output</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">3 marks</span>
+      <span class="badge badge-theory">Theory · IPO</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Monthly account statements are created by a program. Figure 1 shows a statement.</p>
+    </div>
+    <table class="q-table">
+      <tr><th>Date</th><th>Description</th><th>Debit (£)</th><th>Credit (£)</th><th>Balance (£)</th></tr>
+      <tr><td>01 Jan</td><td>Opening balance</td><td></td><td></td><td>128.35</td></tr>
+      <tr><td>04 Jan</td><td>Music store</td><td>10.23</td><td></td><td>118.12</td></tr>
+      <tr><td>07 Jan</td><td>Salary</td><td></td><td>1,515.28</td><td>1,633.40</td></tr>
+      <tr><td>11 Jan</td><td>Electricity company</td><td>50.00</td><td></td><td>1,583.40</td></tr>
+      <tr><td>29 Jan</td><td>Rent</td><td>750.00</td><td></td><td>845.84</td></tr>
+      <tr><td>31 Jan</td><td>Interest</td><td></td><td>0.25</td><td>846.09</td></tr>
+    </table>
+    <div class="scenario" style="margin-top:0.8rem;">
+      <p>Complete the table to identify an input, an output and a process used by the program to generate the <strong>furthest right column</strong> (Balance).</p>
+    </div>
+    <table class="q-table">
+      <tr><td class="bold-label">Input</td><td></td></tr>
+      <tr><td class="bold-label">Processing</td><td></td></tr>
+      <tr><td class="bold-label">Output</td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <table class="answer-table">
+        <tr><td class="bold-label">Input</td><td>Debit amount / Credit amount / Opening balance (128.35)</td></tr>
+        <tr><td class="bold-label">Processing</td><td>Previous balance − debit amount OR previous balance + credit amount to calculate new balance</td></tr>
+        <tr><td class="bold-label">Output</td><td>The updated balance displayed in the Balance column (e.g. 118.12)</td></tr>
+      </table>
+      <div class="tip-box"><strong>Key:</strong> All three must relate to the <em>balance column</em> specifically. The process is the arithmetic — adding credits or subtracting debits from the running balance. One mark each.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2023 Q2b(i) -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(b)(i) — Fish & Chip Dinner: Test Data</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">3 marks</span>
+      <span class="badge badge-theory">Theory · Test data</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A school is planning a fish and chip dinner for students and their families. Tickets are only sold to families. A family is <strong>one to four adults</strong> and <strong>one to six children</strong>.</p>
+      <p>A program is being written to help manage ticket sales. Complete the table to show examples of normal, boundary and erroneous numeric test data for the program.</p>
+    </div>
+    <table class="q-table">
+      <tr><th></th><th>Adult</th><th>Children</th></tr>
+      <tr><td class="bold-label">Normal</td><td></td><td></td></tr>
+      <tr><td class="bold-label">Boundary</td><td></td><td></td></tr>
+      <tr><td class="bold-label">Erroneous</td><td></td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <table class="answer-table">
+        <tr><th></th><th>Adult (range: 1–4)</th><th>Children (range: 1–6)</th></tr>
+        <tr><td class="bold-label">Normal</td><td>2 or 3</td><td>3 or 4</td></tr>
+        <tr><td class="bold-label">Boundary</td><td>1 or 4</td><td>1 or 6</td></tr>
+        <tr><td class="bold-label">Erroneous</td><td>0 or 5 (or negative)</td><td>0 or 7 (or negative)</td></tr>
+      </table>
+      <div class="tip-box"><strong>Normal</strong> = typical valid values (e.g. 2 adults, 3 children). <strong>Boundary</strong> = the extreme valid values (1 or 4 adults; 1 or 6 children). <strong>Erroneous</strong> = values that should be rejected (0, 5+, or negatives for adults; 0, 7+, or negatives for children).</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2022 June ═══════════════════ -->
+<div class="year-divider"><span>2022 June</span><hr></div>
+
+<!-- 2022 Q1g -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 1(g) — Letter Comparison Program</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">4 marks</span>
+      <span class="badge badge-topic">Coding · If statement · String comparison</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A program accepts the input of a letter and compares it with a stored letter. It checks whether the input letter comes <strong>earlier in the alphabet</strong>, <strong>later in the alphabet</strong>, or <strong>is the same letter</strong> as the stored letter. It then outputs the letters with an appropriate message.</p>
+      <p>Open <strong>Q01g</strong> in the code editor. Amend the code to complete the if statement used to produce the output.</p>
+    </div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># Q01g</span>
+<span class="var">storedLetter</span> = <span class="str">"M"</span>
+<span class="var">inputLetter</span> = <span class="str">""</span>
+
+<span class="var">inputLetter</span> = <span class="fn">input</span>(<span class="str">"Enter a letter: "</span>)
+
+<span class="kw">if</span> <span class="var">inputLetter</span> < <span class="var">storedLetter</span>:
+    <span class="fn">print</span>(<span class="var">inputLetter</span>, <span class="str">"comes before"</span>, <span class="var">storedLetter</span>)
+<span class="kw">elif</span> <span class="var">inputLetter</span> > <span class="var">storedLetter</span>:
+    <span class="fn">print</span>(<span class="var">inputLetter</span>, <span class="str">"comes after"</span>, <span class="var">storedLetter</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="var">inputLetter</span>, <span class="str">"is the same as"</span>, <span class="var">storedLetter</span>)</div>
+      <div class="tip-box"><strong>Key points:</strong> Python can compare strings/characters with &lt;, &gt;, == because it uses alphabetical (ASCII) order. Use <code>if / elif / else</code> to cover all three cases: earlier, later, same. Both letters must appear in the output message.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2022 Q1g validation tests -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 1(g) — Car Registration Validation Tests</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">4 marks</span>
+      <span class="badge badge-theory">Theory · Validation tests</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Car registration codes consist of <strong>seven characters</strong>: two upper case letters, followed by two numbers, then three upper case letters. Examples: YH62KLV, EY09VPB, CK53PRJ.</p>
+      <p>Complete the table to show <strong>two additional</strong> validation tests. For each test give <strong>one</strong> example of erroneous data (the example should fail <em>only</em> that test).</p>
+    </div>
+    <table class="q-table">
+      <tr><th>Validation test</th><th>Erroneous data</th></tr>
+      <tr><td>Is it 7 characters?</td><td>AB12CD (only 6 characters)</td></tr>
+      <tr><td></td><td></td></tr>
+      <tr><td></td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer — any two of these</div>
+      <table class="answer-table">
+        <tr><th>Validation test</th><th>Erroneous data</th></tr>
+        <tr><td>Is it 7 characters?</td><td>AB12CD (only 6 — already given)</td></tr>
+        <tr><td>Are the first two characters uppercase letters?</td><td>12AB KLV (digits in positions 1–2)</td></tr>
+        <tr><td>Are characters 3 and 4 digits (numbers)?</td><td>ABCDKLV (letters in positions 3–4)</td></tr>
+        <tr><td>Are the last three characters uppercase letters?</td><td>YH62123 (digits in positions 5–7)</td></tr>
+      </table>
+      <div class="tip-box"><strong>Important:</strong> each erroneous example must fail <em>only</em> that one test but pass all others. So the erroneous data for "are positions 3–4 digits?" must still be 7 characters and must still start with 2 letters.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2021 November ═══════════════════ -->
+<div class="year-divider"><span>2021 November</span><hr></div>
+
+<!-- 2021 Nov Q4a -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 4(a) — Binary to Denary Converter</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">11 marks</span>
+      <span class="badge badge-topic">Coding · Input validation · While loop · Array</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A program is needed to convert an 8-bit binary number into denary.</p>
+    </div>
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Receive input of a binary pattern and validate it has exactly <strong>eight characters</strong></li>
+        <li>Request the input again if the binary pattern does not have exactly eight characters</li>
+        <li>When a valid binary pattern is input: convert it into its denary equivalent and print the binary pattern and its denary equivalent</li>
+        <li>Include a comment to explain how the conversion process works</li>
+      </ul>
+    </div>
+
+    <div class="scenario">
+      <p><strong>Hint:</strong> Denary placeholders are 128, 64, 32, 16, 8, 4, 2, 1. For example, binary 10110100 = 128+0+32+16+0+4+0+0 = 180.</p>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q04a</div>
+    <div class="code-block"><span class="var">denaryPlaceholders</span> = [<span class="num">128</span>, <span class="num">64</span>, <span class="num">32</span>, <span class="num">16</span>, <span class="num">8</span>, <span class="num">4</span>, <span class="num">2</span>, <span class="num">1</span>]
+<span class="var">binaryPattern</span> = <span class="str">""</span>
+<span class="var">denaryNumber</span> = <span class="num">0</span>
+<span class="var">count</span> = <span class="num">0</span>
+
+<span class="cm"># Add your code here</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="var">denaryPlaceholders</span> = [<span class="num">128</span>, <span class="num">64</span>, <span class="num">32</span>, <span class="num">16</span>, <span class="num">8</span>, <span class="num">4</span>, <span class="num">2</span>, <span class="num">1</span>]
+<span class="var">binaryPattern</span> = <span class="str">""</span>
+<span class="var">denaryNumber</span> = <span class="num">0</span>
+<span class="var">count</span> = <span class="num">0</span>
+
+<span class="cm"># Get the binary pattern — keep asking until exactly 8 characters entered</span>
+<span class="var">binaryPattern</span> = <span class="fn">input</span>(<span class="str">"Enter an 8-bit binary number: "</span>)
+<span class="kw">while</span> <span class="fn">len</span>(<span class="var">binaryPattern</span>) != <span class="num">8</span>:
+    <span class="fn">print</span>(<span class="str">"Error: must be exactly 8 characters."</span>)
+    <span class="var">binaryPattern</span> = <span class="fn">input</span>(<span class="str">"Enter an 8-bit binary number: "</span>)
+
+<span class="cm"># Conversion: multiply each binary digit by its denary placeholder and add them up</span>
+<span class="var">denaryNumber</span> = <span class="num">0</span>
+<span class="var">count</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">count</span> < <span class="num">8</span>:
+    <span class="kw">if</span> <span class="var">binaryPattern</span>[<span class="var">count</span>] == <span class="str">"1"</span>:
+        <span class="var">denaryNumber</span> = <span class="var">denaryNumber</span> + <span class="var">denaryPlaceholders</span>[<span class="var">count</span>]
+    <span class="var">count</span> = <span class="var">count</span> + <span class="num">1</span>
+
+<span class="fn">print</span>(<span class="str">"Binary:"</span>, <span class="var">binaryPattern</span>, <span class="str">"= Denary:"</span>, <span class="var">denaryNumber</span>)</div>
+      <div class="tip-box"><strong>Key points:</strong> Use a <code>while</code> loop with <code>len(binaryPattern) != 8</code> to keep asking for input. In the conversion loop, check each character — if it is <code>"1"</code> add the matching placeholder value. The binary digit is a string character so compare with <code>"1"</code> not <code>1</code>.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2021 June ═══════════════════ -->
+<div class="year-divider"><span>2021 June</span><hr></div>
+
+<!-- 2021 June Q2b -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(b) — Book Club Sales Monitor</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">4 marks</span>
+      <span class="badge badge-topic">Coding · If/elif/else · Compound conditions</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A club sells books. It needs a computer program to monitor the number of books sold and the amount of profit made. Amend the code to complete the if statement to produce the correct output messages.</p>
+    </div>
+    <table class="q-table">
+      <tr><th>Condition</th><th>Output message</th></tr>
+      <tr><td>Books sold is <strong>at least 5</strong> and profit is <strong>at least 10</strong></td><td>Sales and profit are good this week</td></tr>
+      <tr><td>Books sold is <strong>over 20</strong> and profit is <strong>at least 20</strong></td><td>Sales and profit are excellent this week</td></tr>
+      <tr><td>Books sold is <strong>under 5</strong> or profit is <strong>under 5</strong></td><td>Poor performance this week</td></tr>
+      <tr><td>All other inputs</td><td>Alert manager</td></tr>
+    </table>
+
+    <div class="starter-label">Provided starter code — Q02(b)</div>
+    <div class="code-block"><span class="cm"># Q02(b)</span>
+<span class="var">booksSold</span> = <span class="num">0</span>
+<span class="var">profit</span> = <span class="num">0</span>
+
+<span class="var">booksSold</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter the number of books sold: "</span>))
+<span class="var">profit</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter the profit made: "</span>))
+
+<span class="cm"># Add your code</span>
+<span class="kw">if</span> <span class="hl">                              </span>:
+    <span class="fn">print</span>(<span class="str">"Poor performance this week"</span>)
+<span class="kw">elif</span> <span class="hl">                             </span>:
+    <span class="fn">print</span>(<span class="str">"Sales and profit are excellent this week"</span>)
+<span class="kw">elif</span> <span class="hl">                             </span>:
+    <span class="fn">print</span>(<span class="str">"Sales and profit are good this week"</span>)
+<span class="kw">else</span>:
+    <span class="hl">                              </span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="kw">if</span> (<span class="var">booksSold</span> < <span class="num">5</span>) <span class="kw">or</span> (<span class="var">profit</span> < <span class="num">5</span>):
+    <span class="fn">print</span>(<span class="str">"Poor performance this week"</span>)
+<span class="kw">elif</span> (<span class="var">booksSold</span> > <span class="num">20</span>) <span class="kw">and</span> (<span class="var">profit</span> >= <span class="num">20</span>):
+    <span class="fn">print</span>(<span class="str">"Sales and profit are excellent this week"</span>)
+<span class="kw">elif</span> (<span class="var">booksSold</span> >= <span class="num">5</span>) <span class="kw">and</span> (<span class="var">profit</span> >= <span class="num">10</span>):
+    <span class="fn">print</span>(<span class="str">"Sales and profit are good this week"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Alert manager"</span>)</div>
+      <div class="tip-box"><strong>Order matters!</strong> Check "poor" first (uses <code>or</code>), then "excellent" before "good" — otherwise a value that satisfies excellent would be caught by good first. "Poor" uses <code>or</code> (either condition bad = poor); "excellent" and "good" use <code>and</code> (both conditions must be true).</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2021 June Q2c boundary -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 2(c) — Boundary Test Data for Book Club</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">3 marks</span>
+      <span class="badge badge-theory">Theory · Boundary testing</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Boundary testing is an important part of program development. The boundary value is the most extreme value that will pass the test. For example, if the boundary condition is <em>no more than 30</em> then the boundary test data would be <strong>30</strong>.</p>
+      <p>Complete the test table to show the boundary test data for each expected output.</p>
+    </div>
+    <table class="q-table">
+      <tr><th></th><th>Test data</th><th>Expected output</th></tr>
+      <tr><td>booksSold</td><td></td><td rowspan="2">Poor performance this week</td></tr>
+      <tr><td>profit</td><td></td></tr>
+      <tr><td>booksSold</td><td></td><td rowspan="2">Sales and profit are good this week</td></tr>
+      <tr><td>profit</td><td></td></tr>
+      <tr><td>booksSold</td><td></td><td rowspan="2">Sales and profit are excellent this week</td></tr>
+      <tr><td>profit</td><td></td></tr>
+    </table>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <table class="answer-table">
+        <tr><th></th><th>Test data</th><th>Expected output</th></tr>
+        <tr><td class="bold-label">booksSold</td><td><strong>4</strong></td><td rowspan="2">Poor performance this week</td></tr>
+        <tr><td class="bold-label">profit</td><td><strong>any value</strong> (e.g. 10)</td></tr>
+        <tr><td class="bold-label">booksSold</td><td><strong>5</strong></td><td rowspan="2">Sales and profit are good this week</td></tr>
+        <tr><td class="bold-label">profit</td><td><strong>10</strong></td></tr>
+        <tr><td class="bold-label">booksSold</td><td><strong>21</strong></td><td rowspan="2">Sales and profit are excellent this week</td></tr>
+        <tr><td class="bold-label">profit</td><td><strong>20</strong></td></tr>
+      </table>
+      <div class="tip-box"><strong>Poor boundary:</strong> booksSold = 4 (one below the minimum of 5). <strong>Good boundary:</strong> booksSold = 5 and profit = 10 (the minimum values that just qualify). <strong>Excellent boundary:</strong> booksSold = 21 (one above 20) and profit = 20 (minimum for excellent).</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2019 ═══════════════════ -->
+<div class="year-divider"><span>2019</span><hr></div>
+
+<!-- 2019 Q1f -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 1(f) — Shoe Shop Assistant Bonus</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">4 marks</span>
+      <span class="badge badge-topic">Coding · If/elif · Compound conditions</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Trevor is the manager of a shoe shop. Sales assistants can earn a bonus based on the number of pairs of shoes they sell and the total income for the shop each day.</p>
+      <p>Amend the code to complete the if statement to produce the correct outputs.</p>
+    </div>
+    <table class="q-table">
+      <tr><th>Condition</th><th>Output</th></tr>
+      <tr><td>Shop income is <strong>more than £5000</strong> OR sales assistant has sold <strong>at least 10 pairs</strong></td><td>Bonus is 10% of salary</td></tr>
+      <tr><td>Shop income is <strong>£2000 or more</strong> AND sales assistant has sold <strong>at least 5 pairs</strong></td><td>Bonus is 5% of salary</td></tr>
+      <tr><td>All other cases</td><td>Bonus = 0</td></tr>
+    </table>
+
+    <div class="starter-label">Provided starter code — Q01f</div>
+    <div class="code-block"><span class="var">list_1f</span> = [(<span class="num">2010</span>,<span class="num">8</span>), (<span class="num">4800</span>, <span class="num">11</span>), (<span class="num">2011</span>,<span class="num">4</span>), (<span class="num">5000</span>,<span class="num">9</span>)]
+<span class="var">assistantSalary</span> = <span class="num">1000.00</span>
+
+<span class="kw">for</span> <span class="var">pair</span> <span class="kw">in</span> <span class="var">list_1f</span>:
+    <span class="var">shopIncome</span> = <span class="var">pair</span>[<span class="num">0</span>]
+    <span class="var">assistantSales</span> = <span class="var">pair</span>[<span class="num">1</span>]
+    <span class="fn">print</span>(<span class="str">"Shop income :"</span>, <span class="var">shopIncome</span>, <span class="str">"Assistant sales "</span>, <span class="var">assistantSales</span>)
+
+    <span class="kw">if</span> (<span class="hl">            </span>):
+        <span class="fn">print</span>(<span class="str">"Assistant bonus = "</span>, <span class="var">assistantSalary</span> * <span class="num">0.1</span>)
+    <span class="kw">elif</span> (<span class="hl">          </span>):
+        <span class="fn">print</span>(<span class="str">"Assistant bonus = "</span>, <span class="var">assistantSalary</span> * <span class="num">0.05</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">"Assistant bonus = "</span>, <span class="num">0</span>)</div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer — the two conditions to fill in</div>
+      <div class="code-block"><span class="kw">if</span> (<span class="var">shopIncome</span> > <span class="num">5000</span>) <span class="kw">or</span> (<span class="var">assistantSales</span> >= <span class="num">10</span>):
+    <span class="fn">print</span>(<span class="str">"Assistant bonus = "</span>, <span class="var">assistantSalary</span> * <span class="num">0.1</span>)
+<span class="kw">elif</span> (<span class="var">shopIncome</span> >= <span class="num">2000</span>) <span class="kw">and</span> (<span class="var">assistantSales</span> >= <span class="num">5</span>):
+    <span class="fn">print</span>(<span class="str">"Assistant bonus = "</span>, <span class="var">assistantSalary</span> * <span class="num">0.05</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Assistant bonus = "</span>, <span class="num">0</span>)</div>
+      <div class="tip-box"><strong>10% condition</strong> uses <code>or</code> — either condition is enough. <strong>5% condition</strong> uses <code>and</code> — both must be true. Note: <code>shopIncome &gt; 5000</code> (strictly more than, not >=), but <code>shopIncome &gt;= 2000</code> (2000 or more).</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2019 Q3c -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 3(c) — Square and Cube Calculator</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">6 marks</span>
+      <span class="badge badge-topic">Coding · While loop · Input validation · Output</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Write a program to display the <strong>square</strong> and <strong>cube</strong> of a number between <strong>1 and 50</strong> entered by a user.</p>
+    </div>
+    <div class="requirements">
+      <div class="req-title">The code must:</div>
+      <ul>
+        <li>Ask the user to enter a number between 1 and 50 inclusive</li>
+        <li>Display the number, the square of the number and the cube of the number, with appropriate labels</li>
+        <li>Stop when a number <strong>outside</strong> the range 1 to 50 is entered</li>
+      </ul>
+    </div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># Q03c</span>
+<span class="var">number</span> = <span class="num">0</span>
+
+<span class="var">number</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a number between 1 and 50: "</span>))
+
+<span class="kw">while</span> <span class="var">number</span> >= <span class="num">1</span> <span class="kw">and</span> <span class="var">number</span> <= <span class="num">50</span>:
+    <span class="fn">print</span>(<span class="str">"Number:"</span>, <span class="var">number</span>)
+    <span class="fn">print</span>(<span class="str">"Square:"</span>, <span class="var">number</span> * <span class="var">number</span>)
+    <span class="fn">print</span>(<span class="str">"Cube:"</span>, <span class="var">number</span> * <span class="var">number</span> * <span class="var">number</span>)
+    <span class="var">number</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a number between 1 and 50: "</span>))
+
+<span class="fn">print</span>(<span class="str">"Number out of range. Program stopped."</span>)</div>
+      <div class="tip-box"><strong>Key points:</strong> Get the first input before the while loop. The while condition checks the range — loop continues only while 1 ≤ number ≤ 50. Get the next input at the <em>end</em> of the loop body so the new value is tested at the top. Square = number × number. Cube = number × number × number.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Pearson Edexcel IGCSE Computer Science (1CP2) · Input, Output and Validation Topic · Python answers use simple constructs only
+</footer>
+
+<script>
+  function toggleAnswer(btn) {
+    var panel = btn.nextElementSibling;
+    var isOpen = panel.classList.contains('visible');
+    if (isOpen) {
+      panel.classList.remove('visible');
+      btn.classList.remove('open');
+      btn.innerHTML = 'Show Answer <span class="arrow">▼</span>';
+    } else {
+      panel.classList.add('visible');
+      btn.classList.add('open');
+      btn.innerHTML = 'Hide Answer <span class="arrow">▼</span>';
+    }
+  }
+</script>
+
+</body>
+</html>

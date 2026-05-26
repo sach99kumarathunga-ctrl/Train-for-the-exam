@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strings &amp; Text Processing — Past Paper Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f1117;--surface:#181c27;--card:#1e2335;--border:#2a3050;
+    --accent:#4f8ef7;--accent2:#e05c5c;--green:#3ecf8e;--yellow:#f5c542;
+    --purple:#c792ea;--text:#e4e8f5;--muted:#7a84a8;--code-bg:#141824;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-height:100vh;padding:0 0 60px}
+  header{background:linear-gradient(135deg,#1a2040 0%,#0f1117 100%);border-bottom:2px solid var(--accent);padding:36px 24px 28px;text-align:center}
+  header .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  header h1{font-size:clamp(22px,4vw,36px);font-weight:700;color:#fff;letter-spacing:-.5px}
+  header p{color:var(--muted);margin-top:8px;font-size:14px}
+  .container{max-width:860px;margin:0 auto;padding:32px 20px 0;display:flex;flex-direction:column;gap:32px}
+  .year-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent2);color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:1px}
+  .question-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+  .question-card:hover{box-shadow:0 4px 32px rgba(79,142,247,.08)}
+  .q-header{padding:22px 24px 18px;border-bottom:1px solid var(--border)}
+  .q-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .q-num{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surface);border:1px solid var(--border);color:var(--accent);padding:3px 12px;border-radius:6px;font-weight:600}
+  .marks{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.3);color:var(--green);padding:3px 12px;border-radius:6px}
+  .q-header h2{font-size:15px;font-weight:600;color:#fff;line-height:1.5}
+  .q-body{padding:20px 24px}
+  .q-body p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+  .q-body ul{padding-left:20px;margin-bottom:12px}
+  .q-body li{font-size:14px;color:var(--text);line-height:1.8}
+  .highlight-box{background:var(--surface);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--yellow)}
+  .provided-code{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:14px 0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;white-space:pre;overflow-x:auto;color:#c9d1f5}
+  .provided-code .kw{color:#c792ea}.provided-code .fn{color:#82aaff}.provided-code .str{color:#c3e88d}
+  .provided-code .cm{color:#546e7a;font-style:italic}.provided-code .num{color:#f78c6c}
+  .provided-code .op{color:#89ddff}.provided-code .todo{color:#f5c542;background:rgba(245,197,66,.1);border-radius:3px;padding:0 4px}
+  .fig-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin:12px 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text);line-height:1.8}
+  /* main toggle */
+  .toggle-btn{display:flex;align-items:center;gap:10px;background:rgba(79,142,247,.1);border:1.5px solid var(--accent);color:var(--accent);font-family:'Sora',sans-serif;font-size:13px;font-weight:600;padding:10px 20px;border-radius:8px;cursor:pointer;margin:16px 24px 20px;width:fit-content;transition:background .2s;letter-spacing:.3px}
+  .toggle-btn:hover{background:rgba(79,142,247,.22)}
+  .toggle-btn .arrow{font-size:16px;transition:transform .25s}
+  .toggle-btn.open .arrow{transform:rotate(90deg)}
+  /* answer panel */
+  .answer-panel{display:none;border-top:1px solid var(--border);background:#12161f;padding:22px 24px 24px}
+  .answer-panel.open{display:block}
+  .answer-panel > h3{font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--green);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+  .method-pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:3px 12px;border-radius:20px;margin-bottom:12px;letter-spacing:.5px}
+  .method-pill.simple{background:rgba(62,207,142,.15);border:1px solid rgba(62,207,142,.4);color:var(--green)}
+  .method-pill.subprog{background:rgba(199,146,234,.15);border:1px solid rgba(199,146,234,.4);color:var(--purple)}
+  .explanation{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+  .answer-code{background:var(--code-bg);border:1px solid #2a3050;border-radius:10px;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9;white-space:pre;overflow-x:auto;color:#c9d1f5;position:relative}
+  .answer-code .kw{color:#c792ea}.answer-code .fn{color:#82aaff}.answer-code .str{color:#c3e88d}
+  .answer-code .cm{color:#546e7a;font-style:italic}.answer-code .num{color:#f78c6c}.answer-code .op{color:#89ddff}
+  .copy-btn{position:absolute;top:10px;right:10px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:11px;font-family:'JetBrains Mono',monospace;padding:4px 10px;border-radius:5px;cursor:pointer;transition:color .2s}
+  .copy-btn:hover{color:var(--accent)}
+  .step-list{list-style:none;padding:0;margin:10px 0 14px}
+  .step-list li{display:flex;gap:10px;font-size:13.5px;color:var(--text);line-height:1.7;padding:4px 0}
+  .step-list li::before{content:attr(data-n);background:var(--accent);color:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:2px;flex-shrink:0}
+  .divider{height:1px;background:var(--border);margin:22px 0 18px}
+  /* inner subprogram toggle */
+  .sub-toggle-btn{display:flex;align-items:center;gap:8px;background:rgba(199,146,234,.1);border:1.5px solid rgba(199,146,234,.5);color:var(--purple);font-family:'Sora',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer;width:fit-content;transition:background .2s;letter-spacing:.3px}
+  .sub-toggle-btn:hover{background:rgba(199,146,234,.2)}
+  .sub-toggle-btn .sarrow{font-size:13px;transition:transform .25s}
+  .sub-toggle-btn.open .sarrow{transform:rotate(90deg)}
+  .sub-panel{display:none;margin-top:16px}
+  .sub-panel.open{display:block}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px;font-family:'JetBrains Mono',monospace;padding-bottom:24px}
+  code{font-family:'JetBrains Mono',monospace}
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<header>
+  <div class="label">Cambridge IGCSE / O-Level Computer Science</div>
+  <h1>Strings &amp; Text Processing</h1>
+  <p>Past Paper Questions &nbsp;·&nbsp; Simple Python first, then with subprogram</p>
+</header>
+
+<div class="container">
+
+<!-- ════════════════════════════════════════
+     2024 June Q04c
+════════════════════════════════════════ -->
+<div class="question-card">
+  <div class="q-header">
+    <div class="q-meta">
+      <span class="year-badge">2024 June</span>
+      <span class="q-num">Q04c</span>
+      <span class="marks">6 marks</span>
+    </div>
+    <h2>Key Generation — Joining String Parts with a Number</h2>
+  </div>
+  <div class="q-body">
+    <p>(c) A program is required to create a new key.</p>
+    <p>The program takes two inputs:</p>
+    <ul>
+      <li>The first input is a <strong>four-character string</strong>.</li>
+      <li>The second input is a <strong>whole number</strong>.</li>
+    </ul>
+    <p>The key is constructed by joining the <strong>first two characters</strong> from the string, then the number, then the <strong>last two characters</strong> from the string.</p>
+    <p>Example — when the user enters the string <code style="color:var(--yellow)">abcd</code> and the integer <code style="color:var(--yellow)">123</code>, the program must display:</p>
+    <div class="highlight-box">Input: "abcd", 123  &rarr;  Output: <strong>ab123cd</strong></div>
+    <p>The skeleton code below is provided (as given in the data file by Pearson):</p>
+    <div class="provided-code"><span class="cm"># Q04c</span>
+
+<span class="kw">def</span> <span class="fn">genNewKey</span>(pString, pNum):
+    newKey <span class="op">=</span> <span class="str">""</span>    <span class="cm"># Make new word here</span>
+
+    <span class="cm"># Write your code below this line</span>
+
+myString <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a string: "</span>)
+myNumber <span class="op">=</span> <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a whole number: "</span>))
+
+<span class="kw">if</span> <span class="fn">len</span>(myString) <span class="op">!=</span> <span class="num">4</span>:
+    <span class="fn">print</span>(<span class="str">"String must be four characters"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Original: "</span>, myString, myNumber)
+    <span class="cm"># Complete the call to the subprogram</span>
+    myNewKey <span class="op">=</span> <span class="todo">???</span>
+    <span class="fn">print</span>(<span class="str">"New word:"</span>, myNewKey)</div>
+    <p>Complete the subprogram and the call to it. Do not add any further functionality.</p>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleAnswer(this)">
+    <span class="arrow">&#9658;</span> Show Answer
+  </button>
+  <div class="answer-panel">
+    <h3>&#10022; Model Answer</h3>
+    <span class="method-pill simple">&#10004; Simple Method &mdash; no subprogram</span>
+    <p class="explanation">
+      Use <strong>string slicing</strong> to cut parts of the string, and <strong>str()</strong> to convert the number so you can join them together. No function needed.
+    </p>
+    <ul class="step-list">
+      <li data-n="1">Get the string and number from the user.</li>
+      <li data-n="2">Check the string length is exactly 4; print error if not.</li>
+      <li data-n="3">Slice the first 2 characters: <code style="color:var(--accent)">myString[0:2]</code></li>
+      <li data-n="4">Slice the last 2 characters: <code style="color:var(--accent)">myString[2:4]</code></li>
+      <li data-n="5">Join all three parts with + and print the result.</li>
+    </ul>
+    <div class="answer-code" id="c1a"><button class="copy-btn" onclick="copyCode('c1a')">copy</button><span class="cm"># Q04c &mdash; Simple method (no subprogram)</span>
+
+myString <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a string: "</span>)
+myNumber <span class="op">=</span> <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a whole number: "</span>))
+
+<span class="kw">if</span> <span class="fn">len</span>(myString) <span class="op">!=</span> <span class="num">4</span>:
+    <span class="fn">print</span>(<span class="str">"String must be four characters"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Original: "</span>, myString, myNumber)
+    myNewKey <span class="op">=</span> myString[<span class="num">0</span>:<span class="num">2</span>] <span class="op">+</span> <span class="fn">str</span>(myNumber) <span class="op">+</span> myString[<span class="num">2</span>:<span class="num">4</span>]
+    <span class="fn">print</span>(<span class="str">"New word:"</span>, myNewKey)
+
+<span class="cm"># Output:
+# Enter a string: abcd
+# Enter a whole number: 123
+# Original:  abcd 123
+# New word: ab123cd</span></div>
+
+    <div class="divider"></div>
+    <button class="sub-toggle-btn" onclick="toggleSub(this)">
+      <span class="sarrow">&#9658;</span> Also show: with subprogram (as the question requires)
+    </button>
+    <div class="sub-panel">
+      <span class="method-pill subprog" style="margin-top:14px;display:inline-block;">&#10022; With Subprogram</span>
+      <p class="explanation" style="margin-top:8px;">
+        The question skeleton already has <code style="color:var(--purple)">def genNewKey(pString, pNum)</code>. We fill in the body with the same slicing logic and return the result, then call it properly.
+      </p>
+      <div class="answer-code" id="c1b"><button class="copy-btn" onclick="copyCode('c1b')">copy</button><span class="cm"># Q04c &mdash; With subprogram (as required by the question)</span>
+
+<span class="kw">def</span> <span class="fn">genNewKey</span>(pString, pNum):
+    newKey <span class="op">=</span> <span class="str">""</span>
+    newKey <span class="op">=</span> pString[<span class="num">0</span>:<span class="num">2</span>] <span class="op">+</span> <span class="fn">str</span>(pNum) <span class="op">+</span> pString[<span class="num">2</span>:<span class="num">4</span>]
+    <span class="kw">return</span> newKey
+
+myString <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a string: "</span>)
+myNumber <span class="op">=</span> <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a whole number: "</span>))
+
+<span class="kw">if</span> <span class="fn">len</span>(myString) <span class="op">!=</span> <span class="num">4</span>:
+    <span class="fn">print</span>(<span class="str">"String must be four characters"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Original: "</span>, myString, myNumber)
+    myNewKey <span class="op">=</span> <span class="fn">genNewKey</span>(myString, myNumber)
+    <span class="fn">print</span>(<span class="str">"New word:"</span>, myNewKey)</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     2023 June Q04b
+════════════════════════════════════════ -->
+<div class="question-card">
+  <div class="q-header">
+    <div class="q-meta">
+      <span class="year-badge">2023 June</span>
+      <span class="q-num">Q04b</span>
+      <span class="marks">8 marks</span>
+    </div>
+    <h2>Database Key Generator &mdash; Reversed Word &amp; Decimal Part</h2>
+  </div>
+  <div class="q-body">
+    <p>(b) A program is needed to create a key for a database.</p>
+    <p>A user enters:</p>
+    <ul>
+      <li>A <strong>two-letter word</strong></li>
+      <li>A <strong>whole number</strong></li>
+      <li>A <strong>decimal number</strong></li>
+    </ul>
+    <p>The program must ensure the word is <strong>only two characters long</strong> and display an error message if not.</p>
+    <p>A key is generated from:</p>
+    <ul>
+      <li>The whole number</li>
+      <li>The <strong>reversed</strong> two-letter word</li>
+      <li>The <strong>whole number part</strong> of the decimal number (digits before the decimal point)</li>
+    </ul>
+    <p>Figure 4 shows the input values and a valid key (as given in the data file by Pearson):</p>
+    <div class="fig-box">Enter a word: at
+Enter a whole number: 12
+Enter a decimal number: 7.89
+<strong style="color:var(--green)">12ta7</strong></div>
+    <p><em>"at" reversed = "ta". Whole part of 7.89 = 7. So key = 12 + ta + 7 = <strong>12ta7</strong></em></p>
+    <p>Write the complete program. Do not add any further functionality.</p>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleAnswer(this)">
+    <span class="arrow">&#9658;</span> Show Answer
+  </button>
+  <div class="answer-panel">
+    <h3>&#10022; Model Answer</h3>
+    <span class="method-pill simple">&#10004; Simple Method &mdash; no subprogram</span>
+    <p class="explanation">
+      Swap the two letters using <code style="color:var(--yellow)">word[1] + word[0]</code>. Keep all three inputs as strings so you can join them directly. Get the whole part of the decimal by splitting on <code style="color:var(--yellow)">"."</code> and taking the first piece.
+    </p>
+    <ul class="step-list">
+      <li data-n="1">Get word, whole number, and decimal number (all as strings using input).</li>
+      <li data-n="2">Check word length is exactly 2; print error if not.</li>
+      <li data-n="3">Reverse the 2-letter word: <code style="color:var(--accent)">word[1] + word[0]</code></li>
+      <li data-n="4">Get whole part of decimal: <code style="color:var(--accent)">decimalNum.split(".")[0]</code></li>
+      <li data-n="5">Build key by joining all parts with +, then print.</li>
+    </ul>
+    <div class="answer-code" id="c2a"><button class="copy-btn" onclick="copyCode('c2a')">copy</button><span class="cm"># Q04b &mdash; 2023 June &mdash; Simple method (no subprogram)</span>
+
+word       <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a word: "</span>)
+wholeNum   <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a whole number: "</span>)      <span class="cm"># kept as string for joining</span>
+decimalNum <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a decimal number: "</span>)   <span class="cm"># kept as string for splitting</span>
+
+<span class="kw">if</span> <span class="fn">len</span>(word) <span class="op">!=</span> <span class="num">2</span>:
+    <span class="fn">print</span>(<span class="str">"Error: word must be two characters long"</span>)
+<span class="kw">else</span>:
+    reversedWord <span class="op">=</span> word[<span class="num">1</span>] <span class="op">+</span> word[<span class="num">0</span>]              <span class="cm"># swap the two letters</span>
+    wholePart    <span class="op">=</span> decimalNum.split(<span class="str">"."</span>)[<span class="num">0</span>]       <span class="cm"># digits before the dot</span>
+    key          <span class="op">=</span> wholeNum <span class="op">+</span> reversedWord <span class="op">+</span> wholePart
+    <span class="fn">print</span>(key)
+
+<span class="cm"># Output:
+# Enter a word: at
+# Enter a whole number: 12
+# Enter a decimal number: 7.89
+# 12ta7</span></div>
+
+    <div class="divider"></div>
+    <button class="sub-toggle-btn" onclick="toggleSub(this)">
+      <span class="sarrow">&#9658;</span> Also show: with subprogram
+    </button>
+    <div class="sub-panel">
+      <span class="method-pill subprog" style="margin-top:14px;display:inline-block;">&#10022; With Subprogram</span>
+      <p class="explanation" style="margin-top:8px;">
+        The key-building logic is placed inside a function <code style="color:var(--purple)">makeKey()</code> that takes all three inputs and returns the finished key string.
+      </p>
+      <div class="answer-code" id="c2b"><button class="copy-btn" onclick="copyCode('c2b')">copy</button><span class="cm"># Q04b &mdash; 2023 June &mdash; With subprogram</span>
+
+<span class="kw">def</span> <span class="fn">makeKey</span>(word, wholeNum, decimalNum):
+    reversedWord <span class="op">=</span> word[<span class="num">1</span>] <span class="op">+</span> word[<span class="num">0</span>]
+    wholePart    <span class="op">=</span> decimalNum.split(<span class="str">"."</span>)[<span class="num">0</span>]
+    <span class="kw">return</span> wholeNum <span class="op">+</span> reversedWord <span class="op">+</span> wholePart
+
+word       <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a word: "</span>)
+wholeNum   <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a whole number: "</span>)
+decimalNum <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter a decimal number: "</span>)
+
+<span class="kw">if</span> <span class="fn">len</span>(word) <span class="op">!=</span> <span class="num">2</span>:
+    <span class="fn">print</span>(<span class="str">"Error: word must be two characters long"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="fn">makeKey</span>(word, wholeNum, decimalNum))</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     2021 June Q04a
+════════════════════════════════════════ -->
+<div class="question-card">
+  <div class="q-header">
+    <div class="q-meta">
+      <span class="year-badge">2021 June</span>
+      <span class="q-num">Q04a</span>
+      <span class="marks">7 marks</span>
+    </div>
+    <h2>Product Code Generator &mdash; First 3 Letters + Random Number</h2>
+  </div>
+  <div class="q-body">
+    <p>(a) Zak sells snacks at an after-school club. He wants a program that will hold details of the products he sells.</p>
+    <p>The program must generate a <strong>five-character product code</strong> that:</p>
+    <ul>
+      <li>Starts with the <strong>first three letters</strong> of the product name.</li>
+      <li>Ends with a <strong>random number between 10 and 30</strong> (inclusive).</li>
+    </ul>
+    <p>The program must then <strong>display the product code</strong> followed by the <strong>product name</strong>.</p>
+    <p>Write the complete program. Do not add any further functionality.</p>
+    <div class="highlight-box">Example: Product name "Crisps" &rarr; first 3 letters = "Cri" &rarr; random 10&ndash;30, e.g. 17 &rarr; Code: <strong>Cri17</strong>
+Display: <strong>Cri17 Crisps</strong></div>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleAnswer(this)">
+    <span class="arrow">&#9658;</span> Show Answer
+  </button>
+  <div class="answer-panel">
+    <h3>&#10022; Model Answer</h3>
+    <span class="method-pill simple">&#10004; Simple Method &mdash; no subprogram</span>
+    <p class="explanation">
+      Import <code style="color:var(--yellow)">random</code> and use <code style="color:var(--yellow)">random.randint(10, 30)</code> for the random number. Slice the first 3 letters with <code style="color:var(--yellow)">productName[0:3]</code>. Convert the number to a string with <code style="color:var(--yellow)">str()</code> before joining.
+    </p>
+    <ul class="step-list">
+      <li data-n="1">Import the <code style="color:var(--accent)">random</code> module at the top.</li>
+      <li data-n="2">Get the product name from the user.</li>
+      <li data-n="3">Slice the first 3 characters: <code style="color:var(--accent)">productName[0:3]</code></li>
+      <li data-n="4">Generate random number 10 to 30: <code style="color:var(--accent)">random.randint(10, 30)</code></li>
+      <li data-n="5">Join to make the code with str(), then print code and product name.</li>
+    </ul>
+    <div class="answer-code" id="c3a"><button class="copy-btn" onclick="copyCode('c3a')">copy</button><span class="cm"># Q04a &mdash; 2021 June &mdash; Simple method (no subprogram)</span>
+<span class="kw">import</span> random
+
+productName <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter product name: "</span>)
+firstThree  <span class="op">=</span> productName[<span class="num">0</span>:<span class="num">3</span>]              <span class="cm"># first 3 letters</span>
+randNum     <span class="op">=</span> random.<span class="fn">randint</span>(<span class="num">10</span>, <span class="num">30</span>)          <span class="cm"># random number 10 to 30</span>
+productCode <span class="op">=</span> firstThree <span class="op">+</span> <span class="fn">str</span>(randNum)       <span class="cm"># join to make the code</span>
+
+<span class="fn">print</span>(productCode, productName)
+
+<span class="cm"># Output:
+# Enter product name: Crisps
+# Cri17 Crisps</span></div>
+
+    <div class="divider"></div>
+    <button class="sub-toggle-btn" onclick="toggleSub(this)">
+      <span class="sarrow">&#9658;</span> Also show: with subprogram
+    </button>
+    <div class="sub-panel">
+      <span class="method-pill subprog" style="margin-top:14px;display:inline-block;">&#10022; With Subprogram</span>
+      <p class="explanation" style="margin-top:8px;">
+        The code generation is placed inside a function <code style="color:var(--purple)">makeCode(name)</code> which returns the product code string.
+      </p>
+      <div class="answer-code" id="c3b"><button class="copy-btn" onclick="copyCode('c3b')">copy</button><span class="cm"># Q04a &mdash; 2021 June &mdash; With subprogram</span>
+<span class="kw">import</span> random
+
+<span class="kw">def</span> <span class="fn">makeCode</span>(name):
+    firstThree <span class="op">=</span> name[<span class="num">0</span>:<span class="num">3</span>]
+    randNum    <span class="op">=</span> random.<span class="fn">randint</span>(<span class="num">10</span>, <span class="num">30</span>)
+    <span class="kw">return</span> firstThree <span class="op">+</span> <span class="fn">str</span>(randNum)
+
+productName <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Enter product name: "</span>)
+productCode <span class="op">=</span> <span class="fn">makeCode</span>(productName)
+<span class="fn">print</span>(productCode, productName)</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>Cambridge IGCSE Computer Science &nbsp;&middot;&nbsp; Strings &amp; Text Processing &nbsp;&middot;&nbsp; Python Answers</footer>
+
+<script>
+function toggleAnswer(btn) {
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.querySelector('.arrow').innerHTML = isOpen ? '&#9658;' : '&#9660;';
+  btn.childNodes[1].textContent = isOpen ? ' Show Answer' : ' Hide Answer';
+}
+function toggleSub(btn) {
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.querySelector('.sarrow').innerHTML = isOpen ? '&#9658;' : '&#9660;';
+}
+function copyCode(id) {
+  const el = document.getElementById(id);
+  const text = el.innerText.replace(/^copy\n/, '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const b = el.querySelector('.copy-btn');
+    b.textContent = 'copied!';
+    setTimeout(() => b.textContent = 'copy', 1500);
+  });
+}
+</script>
+</body>
+</html>

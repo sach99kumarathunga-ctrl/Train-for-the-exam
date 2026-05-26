@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowcharts, Algorithms & Pseudocode — IGCSE Past Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0e14;
+  --surface: #13161f;
+  --card: #181c28;
+  --card2: #1c2135;
+  --border: #252b40;
+  --border2: #2e3555;
+  --red: #e84040;
+  --orange: #f97316;
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --purple: #a78bfa;
+  --yellow: #eab308;
+  --text: #e2e6f3;
+  --muted: #7a85a3;
+  --code-bg: #090b11;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ background:var(--bg); color:var(--text); font-family:'Sora',sans-serif; font-size:14.5px; line-height:1.6; }
+
+/* ── Header ── */
+header{
+  background:linear-gradient(135deg,#140a1a 0%,#0c0e14 45%,#080d1e 100%);
+  border-bottom:2px solid var(--purple);
+  padding:40px 40px 28px; position:relative; overflow:hidden;
+}
+header::before{
+  content:''; position:absolute; top:-80px; right:-80px;
+  width:320px; height:320px;
+  background:radial-gradient(circle,rgba(167,139,250,.12) 0%,transparent 70%);
+  border-radius:50%;
+}
+header h1{ font-size:1.8rem; font-weight:700; color:#fff; letter-spacing:-.5px; }
+header h1 span{ color:var(--purple); }
+header p{ color:var(--muted); font-size:.82rem; margin-top:6px; font-family:'JetBrains Mono',monospace; }
+.hbadge{
+  display:inline-block; font-size:.68rem; font-family:'JetBrains Mono',monospace;
+  padding:2px 10px; border-radius:20px; margin:10px 5px 0 0; letter-spacing:.5px;
+}
+.hb-purple{ background:rgba(167,139,250,.15); border:1px solid var(--purple); color:var(--purple); }
+.hb-blue  { background:rgba(59,130,246,.12);  border:1px solid var(--blue);   color:var(--blue);   }
+.hb-green { background:rgba(34,197,94,.12);   border:1px solid var(--green);  color:var(--green);  }
+.hb-orange{ background:rgba(249,115,22,.12);  border:1px solid var(--orange); color:var(--orange); }
+
+/* ── Layout ── */
+.container{ max-width:940px; margin:0 auto; padding:0 20px; }
+.year-section{ margin-top:50px; }
+.year-label{
+  font-size:1.05rem; font-weight:700; color:var(--orange);
+  font-family:'JetBrains Mono',monospace;
+  border-left:4px solid var(--orange); padding-left:12px;
+  margin-bottom:22px; letter-spacing:1px;
+}
+
+/* ── Card ── */
+.qcard{
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; margin-bottom:22px; overflow:hidden;
+  transition:border-color .2s;
+}
+.qcard:hover{ border-color:var(--border2); }
+.qcard.theory{ border-left:3px solid var(--cyan); }
+.qcard.coding{ border-left:3px solid var(--green); }
+.qcard.analysis{ border-left:3px solid var(--yellow); }
+
+.qh{
+  padding:16px 22px 13px; border-bottom:1px solid var(--border);
+  display:flex; align-items:flex-start; gap:12px;
+}
+.qnum{
+  font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:6px;
+  white-space:nowrap; font-family:'JetBrains Mono',monospace; margin-top:1px;
+  flex-shrink:0;
+}
+.qnum.red   { background:var(--red);    color:#fff; }
+.qnum.blue  { background:var(--blue);   color:#fff; }
+.qnum.green { background:var(--green);  color:#000; }
+.qnum.purple{ background:var(--purple); color:#000; }
+.qnum.cyan  { background:var(--cyan);   color:#000; }
+.qtitle{ font-size:.97rem; font-weight:600; color:#fff; line-height:1.4; flex:1; }
+.marks{
+  margin-left:auto; white-space:nowrap; flex-shrink:0;
+  background:rgba(59,130,246,.12); border:1px solid rgba(59,130,246,.3);
+  color:var(--blue); font-size:.7rem; padding:3px 10px; border-radius:20px;
+  font-family:'JetBrains Mono',monospace;
+}
+.type-tag{
+  font-size:.65rem; font-family:'JetBrains Mono',monospace; padding:2px 7px;
+  border-radius:3px; margin-left:8px; vertical-align:middle;
+}
+.tt-theory  { background:rgba(6,182,212,.12);  border:1px solid var(--cyan);   color:var(--cyan);   }
+.tt-coding  { background:rgba(34,197,94,.12);  border:1px solid var(--green);  color:var(--green);  }
+.tt-analysis{ background:rgba(234,179,8,.12);  border:1px solid var(--yellow); color:var(--yellow); }
+
+.qbody{ padding:20px 22px; }
+.qbody p{ color:var(--text); line-height:1.7; margin-bottom:10px; font-size:.9rem; }
+.qbody p.muted{ color:var(--muted); font-size:.82rem; }
+
+/* ── Lists ── */
+.rlist{ list-style:none; margin:8px 0 14px; display:flex; flex-direction:column; gap:5px; }
+.rlist li{ display:flex; align-items:flex-start; gap:8px; font-size:.86rem; color:var(--muted); line-height:1.5; }
+.rlist li::before{ content:'▸'; color:var(--orange); font-size:.78rem; margin-top:2px; flex-shrink:0; }
+.rlist li strong{ color:var(--text); }
+
+/* ── Tables ── */
+.ttable{ width:100%; border-collapse:collapse; margin:12px 0; font-size:.82rem; font-family:'JetBrains Mono',monospace; }
+.ttable th{ background:#1e2438; color:var(--blue); padding:8px 14px; text-align:left; border:1px solid var(--border); font-weight:600; }
+.ttable td{ padding:7px 14px; border:1px solid var(--border); color:var(--text); }
+.ttable tr:nth-child(even) td{ background:rgba(255,255,255,.02); }
+.ttable td.blank{ background:rgba(59,130,246,.05); border:1px dashed rgba(59,130,246,.4); color:var(--blue); font-style:italic; font-size:.78rem; }
+
+/* ── Code / Pseudo boxes ── */
+.codeblock{
+  background:var(--code-bg); border:1px solid var(--border); border-radius:8px;
+  padding:14px 16px; margin:12px 0; overflow-x:auto; position:relative;
+}
+.codeblock pre{ font-family:'JetBrains Mono',monospace; font-size:.79rem; line-height:1.75; color:#c8d0e8; }
+.flowbox{
+  background:#0d1020; border:1px solid var(--border); border-radius:8px;
+  padding:14px 18px; margin:12px 0;
+  font-family:'JetBrains Mono',monospace; font-size:.79rem; color:#c8d0e8; line-height:1.7;
+  white-space:pre;
+}
+.pseudo-line{ display:block; }
+.pl-kw  { color:#bd93f9; }
+.pl-str { color:#f1fa8c; }
+.pl-num { color:#ff79c6; }
+.pl-var { color:#8be9fd; }
+.pl-cmt { color:#4e5a7a; font-style:italic; }
+.pl-op  { color:#e8b070; }
+
+/* ── Toggle buttons ── */
+.tbtn-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.tbtn{
+  display:inline-flex; align-items:center; gap:7px;
+  border:1px solid var(--green); color:var(--green);
+  background:linear-gradient(135deg,#0d1f0d,#0a1a0a);
+  padding:8px 16px; border-radius:7px; cursor:pointer;
+  font-size:.8rem; font-family:'JetBrains Mono',monospace;
+  font-weight:600; transition:all .2s; letter-spacing:.2px;
+}
+.tbtn:hover{ box-shadow:0 0 12px rgba(34,197,94,.2); }
+.tbtn.open{ border-color:#86efac; color:#86efac; }
+.tbtn svg{ transition:transform .2s; }
+.tbtn.open svg{ transform:rotate(90deg); }
+
+.tbtn.easy{
+  border-color:var(--cyan); color:var(--cyan);
+  background:linear-gradient(135deg,#0a1a20,#081318);
+}
+.tbtn.easy:hover{ box-shadow:0 0 12px rgba(6,182,212,.2); }
+.tbtn.easy.open{ border-color:#67e8f9; color:#67e8f9; }
+
+.tbtn.marks-btn{
+  border-color:var(--yellow); color:var(--yellow);
+  background:linear-gradient(135deg,#1a1a08,#111108);
+}
+.tbtn.marks-btn:hover{ box-shadow:0 0 12px rgba(234,179,8,.2); }
+.tbtn.marks-btn.open{ border-color:#fde047; color:#fde047; }
+
+/* ── Answer blocks ── */
+.ablock{ display:none; margin-top:16px; border-top:1px dashed var(--border); padding-top:16px; animation:fadeIn .25s ease; }
+.ablock.visible{ display:block; }
+@keyframes fadeIn{ from{ opacity:0; transform:translateY(-5px); } to{ opacity:1; transform:translateY(0); } }
+
+.alabel{
+  display:flex; align-items:center; gap:7px; font-size:.75rem;
+  font-family:'JetBrains Mono',monospace; font-weight:600; margin-bottom:10px; letter-spacing:.8px;
+}
+.alabel.green{ color:var(--green); }
+.alabel.green::before{ content:'✓'; background:var(--green); color:#000; padding:1px 5px; border-radius:4px; font-size:.68rem; }
+.alabel.cyan{ color:var(--cyan); }
+.alabel.cyan::before{ content:'★'; background:var(--cyan); color:#000; padding:1px 5px; border-radius:4px; font-size:.68rem; }
+.alabel.yellow{ color:var(--yellow); }
+.alabel.yellow::before{ content:'✎'; background:var(--yellow); color:#000; padding:1px 5px; border-radius:4px; font-size:.68rem; }
+
+.acode{
+  background:var(--code-bg); border:1px solid #1a3a1a;
+  border-radius:8px; padding:16px 18px; overflow-x:auto; position:relative;
+}
+.acode.easy-code{ border-color:#0a2a30; }
+.acode pre{ font-family:'JetBrains Mono',monospace; font-size:.79rem; line-height:1.8; color:#c8d0e8; }
+
+.cpybtn{
+  position:absolute; top:9px; right:9px;
+  background:rgba(255,255,255,.05); border:1px solid var(--border);
+  color:var(--muted); padding:3px 9px; border-radius:4px;
+  font-size:.68rem; cursor:pointer; font-family:'JetBrains Mono',monospace; transition:all .2s;
+}
+.cpybtn:hover{ background:rgba(255,255,255,.1); color:var(--text); }
+.cpybtn.ok{ color:var(--green); border-color:var(--green); }
+
+.notebox{
+  background:rgba(249,115,22,.07); border:1px solid rgba(249,115,22,.25);
+  border-radius:8px; padding:12px 15px; margin-top:11px;
+  font-size:.82rem; color:#fdba74; line-height:1.65;
+}
+.notebox strong{ color:var(--orange); }
+.notebox.cyan{ background:rgba(6,182,212,.07); border-color:rgba(6,182,212,.25); color:#a5f3fc; }
+.notebox.cyan strong{ color:var(--cyan); }
+.notebox.yellow{ background:rgba(234,179,8,.07); border-color:rgba(234,179,8,.25); color:#fde68a; }
+.notebox.yellow strong{ color:var(--yellow); }
+
+.outbox{
+  background:#080d08; border:1px solid #1a3020; border-radius:6px;
+  padding:11px 15px; margin-top:10px;
+  font-family:'JetBrains Mono',monospace; font-size:.77rem; color:#86efac; line-height:1.7;
+}
+.outlabel{ font-size:.68rem; color:var(--muted); font-family:'JetBrains Mono',monospace; margin-bottom:5px; letter-spacing:.8px; }
+
+/* ── Inline highlights ── */
+code{ font-family:'JetBrains Mono',monospace; font-size:.8rem; background:#1a1f30; border:1px solid var(--border); border-radius:3px; padding:1px 5px; color:var(--cyan); }
+
+/* ── Mark scheme box ── */
+.ms-box{
+  background:#131820; border:1px solid rgba(234,179,8,.3);
+  border-radius:8px; padding:14px 16px; margin-top:12px;
+}
+.ms-box .ms-title{ font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--yellow); font-weight:600; letter-spacing:.8px; margin-bottom:10px; }
+.ms-point{ display:flex; align-items:flex-start; gap:8px; font-size:.83rem; color:#e2e6f3; margin-bottom:6px; line-height:1.5; }
+.ms-point:last-child{ margin-bottom:0; }
+.ms-tick{ color:var(--green); font-weight:700; flex-shrink:0; margin-top:1px; }
+.ms-point.alt{ color:var(--muted); }
+.ms-point.alt .ms-tick{ color:var(--yellow); }
+
+/* ── Flowchart diagram ── */
+.fc-diagram{
+  background:#0a0c14; border:1px solid var(--border); border-radius:8px;
+  padding:20px; margin:12px 0; overflow-x:auto;
+}
+
+/* ── Dividers ── */
+hr.div{ border:none; border-top:1px solid var(--border); margin:10px 0 16px; }
+
+footer{ text-align:center; color:var(--muted); font-size:.73rem; margin-top:70px; font-family:'JetBrains Mono',monospace; padding-bottom:30px; }
+
+/* ── Syntax colours for Python ── */
+.ck { color:#bd93f9; }
+.cs { color:#f1fa8c; }
+.cn { color:#ff79c6; }
+.cv { color:#8be9fd; }
+.cc { color:#4e5a7a; font-style:italic; }
+.co { color:#e8b070; }
+
+@media(max-width:600px){
+  header{ padding:28px 18px 20px; }
+  header h1{ font-size:1.4rem; }
+  .qbody,.qh{ padding-left:16px; padding-right:16px; }
+  .acode{ padding:12px 14px; }
+}
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<header>
+  <div class="container">
+    <h1>Flowcharts, Algorithms <span>&</span> Pseudocode</h1>
+    <p>Edexcel IGCSE Computer Science — Paper 1 Theory &amp; Paper 2 Coding · Python Answers + Mark Schemes</p>
+    <div>
+      <span class="hbadge hb-orange">2025</span>
+      <span class="hbadge hb-orange">2024 June</span>
+      <span class="hbadge hb-orange">2023 June</span>
+      <span class="hbadge hb-orange">2021 Nov</span>
+      <span class="hbadge hb-orange">2021 June</span>
+      <span class="hbadge hb-blue">Python 3</span>
+      <span class="hbadge hb-green">Toggle Answers</span>
+      <span class="hbadge hb-purple">Mark Schemes</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ══════════════════════════════
+     2025
+══════════════════════════════ -->
+<div class="year-section">
+  <div class="year-label">📅 2025</div>
+
+  <!-- 2025 Q3c — Average Age Flowchart -->
+  <div class="qcard coding">
+    <div class="qh">
+      <span class="qnum green">Q03c</span>
+      <div class="qtitle">Average Age Calculator — Implement the Flowchart <span class="type-tag tt-coding">coding</span></div>
+      <span class="marks">8 marks</span>
+    </div>
+    <div class="qbody">
+      <p>A program is required to calculate and display the average age of members taking part in an activity.</p>
+      <p>The flowchart (Figure 3) shows the algorithm. The logic is:</p>
+      <ul class="rlist">
+        <li>Initialise variables (<code>total = 0</code>, <code>count = 0</code>)</li>
+        <li>Keep asking for ages — enter <strong>0</strong> to stop</li>
+        <li>Each non-zero age is added to <code>total</code> and <code>count</code> is incremented by 1</li>
+        <li>When 0 is entered: if <code>count = 0</code>, display <strong>"No ages input"</strong></li>
+        <li>Otherwise: calculate <code>average = total / count</code>, round to whole number, display count and average</li>
+      </ul>
+      <p class="muted" style="margin-top:10px;">Test data (Figure 4):</p>
+      <table class="ttable">
+        <thead><tr><th>Test data entered</th><th>Expected output</th></tr></thead>
+        <tbody>
+          <tr><td>7 8 9 10 11 0</td><td>You entered 5 ages; the average age is 9.</td></tr>
+          <tr><td>16 16 14 0</td><td>You entered 3 ages; the average age is 15.</td></tr>
+          <tr><td>0</td><td>No ages input</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2025-q3c')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn easy" onclick="tog(this,'e-2025-q3c')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ★ Easy Alternative
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2025-q3c')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2025-q3c">
+        <div class="alabel green">MODEL ANSWER — Python</div>
+        <div class="acode">
+          <button class="cpybtn" onclick="cp(this)">copy</button>
+<pre><span class="cc"># Q03c — Average Age Calculator</span>
+
+<span class="cc"># initialise variables</span>
+<span class="cv">total</span> <span class="co">=</span> <span class="cn">0</span>
+<span class="cv">count</span> <span class="co">=</span> <span class="cn">0</span>
+
+<span class="cc"># keep getting ages until 0 is entered</span>
+<span class="ck">while</span> <span class="cn">True</span>:
+    <span class="cv">age</span> <span class="co">=</span> int(input(<span class="cs">"Enter age in years (0 to stop): "</span>))
+    <span class="ck">if</span> age <span class="co">==</span> <span class="cn">0</span>:
+        <span class="ck">break</span>
+    total <span class="co">=</span> total <span class="co">+</span> age
+    count <span class="co">=</span> count <span class="co">+</span> <span class="cn">1</span>
+
+<span class="cc"># check if any ages were entered</span>
+<span class="ck">if</span> count <span class="co">==</span> <span class="cn">0</span>:
+    print(<span class="cs">"No ages input"</span>)
+<span class="ck">else</span>:
+    <span class="cv">average</span> <span class="co">=</span> total <span class="co">/</span> count
+    <span class="cv">average</span> <span class="co">=</span> round(average)
+    print(<span class="cs">"You entered"</span>, count, <span class="cs">"ages; the average age is"</span>, str(average) <span class="co">+</span> <span class="cs">"."</span>)</pre>
+        </div>
+        <div class="outlabel" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="outbox">Enter age in years (0 to stop): 7
+Enter age in years (0 to stop): 8
+Enter age in years (0 to stop): 9
+Enter age in years (0 to stop): 10
+Enter age in years (0 to stop): 11
+Enter age in years (0 to stop): 0
+You entered 5 ages; the average age is 9.</div>
+        <div class="notebox">
+          <strong>Key points:</strong><br>
+          • <code>while True: ... break</code> is a clean way to loop until the user enters 0 — matches the flowchart sentinel loop.<br>
+          • <code>count == 0</code> catches the "No ages input" case before dividing.<br>
+          • <code>round(average)</code> rounds to the nearest whole number as required by the flowchart.
+        </div>
+      </div>
+
+      <div class="ablock" id="e-2025-q3c">
+        <div class="alabel cyan">★ EASY ALTERNATIVE — while with sentinel variable</div>
+        <div class="acode easy-code">
+          <button class="cpybtn" onclick="cp(this)">copy</button>
+<pre><span class="cc"># Easy version — uses a sentinel variable instead of while True/break</span>
+
+<span class="cv">total</span> <span class="co">=</span> <span class="cn">0</span>
+<span class="cv">count</span> <span class="co">=</span> <span class="cn">0</span>
+
+<span class="cc"># get first age before the loop starts</span>
+<span class="cv">age</span> <span class="co">=</span> int(input(<span class="cs">"Enter age in years (0 to stop): "</span>))
+
+<span class="ck">while</span> age <span class="co">!=</span> <span class="cn">0</span>:
+    total <span class="co">=</span> total <span class="co">+</span> age
+    count <span class="co">=</span> count <span class="co">+</span> <span class="cn">1</span>
+    age <span class="co">=</span> int(input(<span class="cs">"Enter age in years (0 to stop): "</span>))
+
+<span class="ck">if</span> count <span class="co">==</span> <span class="cn">0</span>:
+    print(<span class="cs">"No ages input"</span>)
+<span class="ck">else</span>:
+    <span class="cv">average</span> <span class="co">=</span> round(total <span class="co">/</span> count)
+    print(<span class="cs">"You entered"</span>, count, <span class="cs">"ages; the average age is"</span>, str(average) <span class="co">+</span> <span class="cs">"."</span>)</pre>
+        </div>
+        <div class="notebox cyan">
+          <strong>Why this is easier:</strong> The loop condition <code>while age != 0</code> is very readable — you can see exactly when the loop stops. One extra input before the loop is needed so the condition can be checked immediately. Both versions are correct.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2025-q3c">
+        <div class="alabel yellow">✎ MARK SCHEME POINTS</div>
+        <div class="ms-box">
+          <div class="ms-title">AWARD 1 MARK EACH — UP TO 8 MARKS</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Initialise <code>total</code> and <code>count</code> to 0 before the loop</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Loop that continues until age of 0 is entered (any valid loop structure)</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Input of age from user inside the loop</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Correct accumulation: <code>total = total + age</code></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Correct counter increment: <code>count = count + 1</code></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Check if <code>count == 0</code> and display <code>"No ages input"</code> if so</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Calculate average: <code>average = total / count</code></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Round average to whole number AND display count and average in correct format</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2025 Q4a — Decomposition -->
+  <div class="qcard theory">
+    <div class="qh">
+      <span class="qnum cyan">Q04a</span>
+      <div class="qtitle">Eli's Dice Game — Decomposition <span class="type-tag tt-theory">theory</span></div>
+      <span class="marks">1 mark</span>
+    </div>
+    <div class="qbody">
+      <p>Eli uses comments to plan his code before writing it (Figure 5):</p>
+      <div class="codeblock">
+<pre>1   // roll dice 3 times
+2
+3       // display number rolled
+4
+5       // update subtotal
+6
+7       // check for roll of 3 or 6 and increment booster
+8
+9   // calculate and output final score
+10</pre>
+      </div>
+      <p><strong>State why this is a type of decomposition.</strong></p>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2025-q4a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2025-q4a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2025-q4a">
+        <div class="alabel green">MODEL ANSWER</div>
+        <div class="notebox">
+          The large problem (the dice game) has been broken down / split into smaller sub-tasks / steps. Each comment represents one part of the overall problem that can be solved separately.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2025-q4a">
+        <div class="alabel yellow">✎ MARK SCHEME</div>
+        <div class="ms-box">
+          <div class="ms-title">1 MARK</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> The problem has been broken down into smaller parts / sub-problems / steps <em>(1)</em></div>
+          <div class="ms-point alt"><span class="ms-tick">→</span> Accept: "the task is divided into manageable sections each shown by a comment"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2025 Q4b — Abstraction -->
+  <div class="qcard theory">
+    <div class="qh">
+      <span class="qnum cyan">Q04b</span>
+      <div class="qtitle">Eli's Dice Game — Abstraction <span class="type-tag tt-theory">theory</span></div>
+      <span class="marks">2 marks</span>
+    </div>
+    <div class="qbody">
+      <p>Eli decides to use a library subprogram to generate random numbers that model a dice throw.</p>
+      <p><strong>Explain why this is an example of abstraction.</strong></p>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2025-q4b')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2025-q4b')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2025-q4b">
+        <div class="alabel green">MODEL ANSWER</div>
+        <div class="notebox">
+          The complex detail of how random numbers are generated is hidden from Eli. He only needs to know how to call the subprogram / what inputs it needs and what it returns — he does not need to understand the underlying code that produces the random number.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2025-q4b">
+        <div class="alabel yellow">✎ MARK SCHEME</div>
+        <div class="ms-box">
+          <div class="ms-title">2 MARKS</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> The unnecessary detail / complexity of generating random numbers is hidden / removed <em>(1)</em></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Eli only needs to know how to use / call the subprogram, not how it works internally <em>(1)</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2025 Q5a — Martha's Pseudocode -->
+  <div class="qcard analysis">
+    <div class="qh">
+      <span class="qnum red">Q05a</span>
+      <div class="qtitle">Martha's Maths Quiz — Logic Error &amp; Purpose <span class="type-tag tt-analysis">analysis</span></div>
+      <span class="marks">4 marks</span>
+    </div>
+    <div class="qbody">
+      <p>Martha wrote pseudocode for a maths quiz (Figure 7):</p>
+      <div class="codeblock">
+<pre><span class="pl-num"> 1</span>  <span class="pl-kw">SET</span> <span class="pl-var">first</span> <span class="pl-kw">TO</span> <span class="pl-num">0</span>
+<span class="pl-num"> 2</span>  <span class="pl-kw">SET</span> <span class="pl-var">second</span> <span class="pl-kw">TO</span> <span class="pl-num">0</span>
+<span class="pl-num"> 3</span>  <span class="pl-kw">SET</span> <span class="pl-var">answer</span> <span class="pl-kw">TO</span> <span class="pl-num">0</span>
+<span class="pl-num"> 4</span>  <span class="pl-kw">SET</span> <span class="pl-var">user_answer</span> <span class="pl-kw">TO</span> <span class="pl-num">0</span>
+<span class="pl-num"> 5</span>  <span class="pl-kw">SET</span> <span class="pl-var">score</span> <span class="pl-kw">TO</span> <span class="pl-num">0</span>
+<span class="pl-num"> 6</span>
+<span class="pl-num"> 7</span>  <span class="pl-kw">REPEAT</span> <span class="pl-num">10</span> <span class="pl-kw">TIMES</span>
+<span class="pl-num"> 8</span>      <span class="pl-kw">SET</span> <span class="pl-var">score</span> <span class="pl-kw">TO</span> <span class="pl-num">0</span>         <span class="pl-cmt">← LOGIC ERROR on line 8</span>
+<span class="pl-num"> 9</span>      <span class="pl-kw">SET</span> <span class="pl-var">first</span> <span class="pl-kw">TO</span> RANDOM(<span class="pl-num">99</span>)
+<span class="pl-num">10</span>      <span class="pl-kw">SET</span> <span class="pl-var">second</span> <span class="pl-kw">TO</span> RANDOM(<span class="pl-num">99</span>)
+<span class="pl-num">11</span>      <span class="pl-kw">SET</span> <span class="pl-var">answer</span> <span class="pl-kw">TO</span> first + second
+<span class="pl-num">12</span>
+<span class="pl-num">13</span>      <span class="pl-kw">SEND</span> first <span class="pl-str">"+"</span> second <span class="pl-str">"="</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num">14</span>      <span class="pl-kw">RECEIVE</span> <span class="pl-var">user_answer</span> <span class="pl-kw">FROM</span> (INTEGER) KEYBOARD
+<span class="pl-num">15</span>
+<span class="pl-num">16</span>      <span class="pl-kw">IF</span> <span class="pl-var">user_answer</span> = <span class="pl-var">answer</span> <span class="pl-kw">THEN</span>
+<span class="pl-num">17</span>          <span class="pl-kw">SET</span> <span class="pl-var">score</span> <span class="pl-kw">TO</span> score + <span class="pl-num">1</span>
+<span class="pl-num">18</span>      <span class="pl-kw">END IF</span>
+<span class="pl-num">19</span>  <span class="pl-kw">END REPEAT</span>
+<span class="pl-num">20</span>  <span class="pl-kw">SEND</span> <span class="pl-var">score</span> <span class="pl-kw">TO</span> DISPLAY</pre>
+      </div>
+
+      <p><strong>(i)</strong> Explain the problem the logic error on <strong>line 8</strong> will cause. <em>(2)</em></p>
+      <p><strong>(ii)</strong> Describe the purpose of the algorithm (assuming the error is corrected). <em>(2)</em></p>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2025-q5a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2025-q5a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2025-q5a">
+        <div class="alabel green">MODEL ANSWER</div>
+        <div class="notebox">
+          <strong>(i) Logic error on line 8:</strong><br>
+          <code>SET score TO 0</code> is inside the loop, so the score is reset to zero at the start of every question. No matter how many correct answers the user gives, the score will never accumulate — at the end it will always show 0 or at most 1.<br><br>
+          <strong>(ii) Purpose of the algorithm (error corrected):</strong><br>
+          The program generates 10 random addition questions (two numbers 0–99 each). The user types their answer, and if correct the score increases by 1. At the end, the final score out of 10 is displayed.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2025-q5a">
+        <div class="alabel yellow">✎ MARK SCHEME</div>
+        <div class="ms-box">
+          <div class="ms-title">PART (i) — 2 MARKS</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Score is reset / set back to 0 at the start of each iteration / question <em>(1)</em></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Score will not accumulate / will always display 0 or 1 at the end / correct answers not counted <em>(1)</em></div>
+          <hr class="div">
+          <div class="ms-title">PART (ii) — 2 MARKS</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Asks the user 10 addition questions / generates random numbers to add <em>(1)</em></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Keeps a score of correct answers and displays it at the end <em>(1)</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     2024 June
+══════════════════════════════ -->
+<div class="year-section">
+  <div class="year-label">📅 2024 June</div>
+
+  <!-- 2024 Q4b — Range Checker Efficiency -->
+  <div class="qcard analysis">
+    <div class="qh">
+      <span class="qnum red">Q04b</span>
+      <div class="qtitle">Range Checker — Algorithm Efficiency (Figure 4 vs Figure 5) <span class="type-tag tt-analysis">analysis</span></div>
+      <span class="marks">2 marks</span>
+    </div>
+    <div class="qbody">
+      <p>Two algorithms solve the same problem: reporting whether an integer is in the low (0–39), middle (40–69), or high (70–100) range.</p>
+
+      <p class="muted" style="margin-top:8px;"><strong style="color:#fff;">Figure 4</strong> — nested IF/ELSE (efficient)</p>
+      <div class="codeblock">
+<pre><span class="pl-num"> 1</span>  <span class="pl-kw">SEND</span> <span class="pl-str">'Enter an integer: '</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num"> 2</span>  <span class="pl-kw">RECEIVE</span> <span class="pl-var">theNumber</span> <span class="pl-kw">FROM</span> (INTEGER) KEYBOARD
+<span class="pl-num"> 3</span>  <span class="pl-kw">IF</span> (<span class="pl-var">theNumber</span> &lt; <span class="pl-num">40</span>) <span class="pl-kw">THEN</span>
+<span class="pl-num"> 4</span>      <span class="pl-kw">SEND</span> <span class="pl-str">'Low range'</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num"> 5</span>  <span class="pl-kw">ELSE</span>
+<span class="pl-num"> 6</span>      <span class="pl-kw">IF</span> (<span class="pl-var">theNumber</span> &lt; <span class="pl-num">70</span>) <span class="pl-kw">THEN</span>
+<span class="pl-num"> 7</span>          <span class="pl-kw">SEND</span> <span class="pl-str">'Middle range'</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num"> 8</span>      <span class="pl-kw">ELSE</span>
+<span class="pl-num"> 9</span>          <span class="pl-kw">SEND</span> <span class="pl-str">'High range'</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num">10</span>      <span class="pl-kw">END IF</span>
+<span class="pl-num">11</span>  <span class="pl-kw">END IF</span></pre>
+      </div>
+
+      <p class="muted" style="margin-top:8px;"><strong style="color:#fff;">Figure 5</strong> — three separate IFs (less efficient)</p>
+      <div class="codeblock">
+<pre><span class="pl-num"> 3</span>  <span class="pl-kw">IF</span> (<span class="pl-var">theNumber</span> &lt; <span class="pl-num">40</span>) <span class="pl-kw">THEN</span>
+<span class="pl-num"> 4</span>      <span class="pl-kw">SEND</span> <span class="pl-str">'Low range'</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num"> 5</span>  <span class="pl-kw">END IF</span>
+<span class="pl-num"> 6</span>  <span class="pl-kw">IF</span> (<span class="pl-var">theNumber</span> &gt; <span class="pl-num">39</span>) <span class="pl-kw">AND</span> (<span class="pl-var">theNumber</span> &lt; <span class="pl-num">70</span>) <span class="pl-kw">THEN</span>
+<span class="pl-num"> 7</span>      <span class="pl-kw">SEND</span> <span class="pl-str">'Middle range'</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num"> 8</span>  <span class="pl-kw">END IF</span>
+<span class="pl-num"> 9</span>  <span class="pl-kw">IF</span> (<span class="pl-var">theNumber</span> &gt; <span class="pl-num">69</span>) <span class="pl-kw">THEN</span>
+<span class="pl-num">10</span>      <span class="pl-kw">SEND</span> <span class="pl-str">'High range'</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num">11</span>  <span class="pl-kw">END IF</span></pre>
+      </div>
+
+      <p><strong>Explain why Figure 4 is more efficient than Figure 5.</strong></p>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2024-q4b')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2024-q4b')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2024-q4b">
+        <div class="alabel green">MODEL ANSWER</div>
+        <div class="notebox">
+          In Figure 4 (nested IF/ELSE), once a condition is found to be true the remaining conditions are <strong>not checked</strong> — for example, if the number is less than 40, the program displays "Low range" and skips the rest entirely. In Figure 5 all three <code>IF</code> conditions are always checked regardless of the number. Figure 4 therefore performs fewer comparisons and uses less processing time.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2024-q4b">
+        <div class="alabel yellow">✎ MARK SCHEME</div>
+        <div class="ms-box">
+          <div class="ms-title">2 MARKS</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Figure 4 uses ELSE so once one condition is true, remaining conditions are not evaluated / checked <em>(1)</em></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Figure 5 always evaluates / checks all three conditions even after a match is found — more comparisons / slower <em>(1)</em></div>
+          <div class="ms-point alt"><span class="ms-tick">→</span> Accept: "Figure 4 stops checking as soon as a match is found"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2024 Q5a — Animal Search Improvement -->
+  <div class="qcard analysis">
+    <div class="qh">
+      <span class="qnum red">Q05a</span>
+      <div class="qtitle">Animal Search Algorithm — Improvement <span class="type-tag tt-analysis">analysis</span></div>
+      <span class="marks">2 marks</span>
+    </div>
+    <div class="qbody">
+      <p>Figure 6 shows an algorithm that searches for an animal name in four variables using nested IF/ELSE:</p>
+      <div class="codeblock">
+<pre><span class="pl-num"> 1</span>  <span class="pl-kw">SET</span> <span class="pl-var">a1</span> <span class="pl-kw">TO</span> <span class="pl-str">'alpaca'</span>
+<span class="pl-num"> 2</span>  <span class="pl-kw">SET</span> <span class="pl-var">a2</span> <span class="pl-kw">TO</span> <span class="pl-str">'bear'</span>
+<span class="pl-num"> 3</span>  <span class="pl-kw">SET</span> <span class="pl-var">a3</span> <span class="pl-kw">TO</span> <span class="pl-str">'camel'</span>
+<span class="pl-num"> 4</span>  <span class="pl-kw">SET</span> <span class="pl-var">a4</span> <span class="pl-kw">TO</span> <span class="pl-str">'deer'</span>
+...
+<span class="pl-cmt"> [23 lines of nested IF checks for each variable]</span></pre>
+      </div>
+      <p><strong>Explain one improvement that would reduce the number of variables required and enable the algorithm to work with any number of animals.</strong></p>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2024-q5a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2024-q5a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2024-q5a">
+        <div class="alabel green">MODEL ANSWER</div>
+        <div class="notebox">
+          Store all the animal names in a single <strong>array / list</strong> instead of separate variables. Then use a <strong>loop</strong> to iterate through the array comparing each element to the target. This means only one variable (the array) is needed, and adding more animals simply means adding more elements to the array — the loop code does not need to change.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2024-q5a">
+        <div class="alabel yellow">✎ MARK SCHEME</div>
+        <div class="ms-box">
+          <div class="ms-title">2 MARKS</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Use an array / list to store all animal names (replaces individual variables) <em>(1)</em></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Use a loop to iterate through the array checking each element — works for any number of animals <em>(1)</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     2023 June
+══════════════════════════════ -->
+<div class="year-section">
+  <div class="year-label">📅 2023 June</div>
+
+  <!-- 2023 Q3a — Trace Table Characteristics -->
+  <div class="qcard theory">
+    <div class="qh">
+      <span class="qnum cyan">Q03a</span>
+      <div class="qtitle">Trace Table — Two Characteristics <span class="type-tag tt-theory">theory</span></div>
+      <span class="marks">2 marks</span>
+    </div>
+    <div class="qbody">
+      <p><strong>Give two characteristics of a trace table.</strong></p>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2023-q3a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2023-q3a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2023-q3a">
+        <div class="alabel green">MODEL ANSWER</div>
+        <div class="notebox">
+          <strong>1.</strong> Each column represents a variable (or output) in the algorithm — the variable name is written as the column heading.<br><br>
+          <strong>2.</strong> Each row represents one step / iteration of the algorithm — values are recorded every time a variable changes, allowing you to track the program's state at each point.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2023-q3a">
+        <div class="alabel yellow">✎ MARK SCHEME</div>
+        <div class="ms-box">
+          <div class="ms-title">1 MARK EACH — ANY TWO FROM:</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Each column represents a variable / output</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Each row represents a step / iteration / change in state</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Used to track / record values as the algorithm executes / runs</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Can be used to identify / find errors (logic errors) in an algorithm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2023 Q3b — Trace the Pseudocode -->
+  <div class="qcard analysis">
+    <div class="qh">
+      <span class="qnum red">Q03b</span>
+      <div class="qtitle">Validate Numbers — Trace the Pseudocode <span class="type-tag tt-analysis">analysis</span></div>
+      <span class="marks">3 marks</span>
+    </div>
+    <div class="qbody">
+      <p>Figure 2 shows a validation algorithm. Complete the table showing the output for each set of inputs.</p>
+      <div class="codeblock">
+<pre><span class="pl-num"> 1</span>  <span class="pl-kw">RECEIVE</span> <span class="pl-var">num1</span> <span class="pl-kw">FROM</span> (INTEGER) KEYBOARD
+<span class="pl-num"> 2</span>  <span class="pl-kw">RECEIVE</span> <span class="pl-var">num2</span> <span class="pl-kw">FROM</span> (INTEGER) KEYBOARD
+<span class="pl-num"> 3</span>  <span class="pl-kw">IF</span> ((<span class="pl-var">num1</span> &lt; <span class="pl-num">16</span>) <span class="pl-kw">AND</span> (<span class="pl-var">num2</span> &lt; <span class="pl-num">23</span>)) <span class="pl-kw">OR</span> (<span class="pl-var">num2</span> = <span class="pl-num">13</span>)) <span class="pl-kw">THEN</span>
+<span class="pl-num"> 4</span>      <span class="pl-kw">SEND</span> <span class="pl-str">"State 1"</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num"> 5</span>  <span class="pl-kw">ELSE</span>
+<span class="pl-num"> 6</span>      <span class="pl-kw">IF</span> ((<span class="pl-var">num2</span> &gt; <span class="pl-num">12</span>) <span class="pl-kw">AND</span> (<span class="pl-var">num1</span> &gt; <span class="pl-num">20</span>)) <span class="pl-kw">THEN</span>
+<span class="pl-num"> 7</span>          <span class="pl-kw">SEND</span> <span class="pl-str">"State 2"</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num"> 8</span>      <span class="pl-kw">ELSE</span>
+<span class="pl-num"> 9</span>          <span class="pl-kw">IF</span> ((<span class="pl-var">num1</span> = <span class="pl-num">88</span>) <span class="pl-kw">OR</span> <span class="pl-kw">NOT</span> (<span class="pl-var">num2</span> = <span class="pl-num">18</span>)) <span class="pl-kw">THEN</span>
+<span class="pl-num">10</span>              <span class="pl-kw">SEND</span> <span class="pl-str">"State 3"</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num">11</span>          <span class="pl-kw">ELSE</span>
+<span class="pl-num">12</span>              <span class="pl-kw">SEND</span> <span class="pl-str">"State 4"</span> <span class="pl-kw">TO</span> DISPLAY
+<span class="pl-num">13</span>          <span class="pl-kw">END IF</span>
+<span class="pl-num">14</span>      <span class="pl-kw">END IF</span>
+<span class="pl-num">15</span>  <span class="pl-kw">END IF</span></pre>
+      </div>
+
+      <table class="ttable">
+        <thead><tr><th>num1</th><th>num2</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td>88</td><td>18</td><td class="blank">?</td></tr>
+          <tr><td>17</td><td>18</td><td class="blank">?</td></tr>
+          <tr><td>12</td><td>19</td><td class="blank">?</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2023-q3b')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer + Working
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2023-q3b')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2023-q3b">
+        <div class="alabel green">ANSWERS + WORKING</div>
+        <div class="notebox">
+          <strong>Row 1: num1=88, num2=18</strong><br>
+          Line 3: (88&lt;16 AND 18&lt;23) OR (18=13) → (False AND True) OR False → False → go to ELSE<br>
+          Line 6: (18&gt;12 AND 88&gt;20) → True AND True → True → <strong>Output: State 2</strong><br><br>
+
+          <strong>Row 2: num1=17, num2=18</strong><br>
+          Line 3: (17&lt;16 AND 18&lt;23) OR (18=13) → (False AND True) OR False → False → ELSE<br>
+          Line 6: (18&gt;12 AND 17&gt;20) → True AND False → False → ELSE<br>
+          Line 9: (17=88 OR NOT(18=18)) → False OR NOT(True) → False OR False → False → ELSE<br>
+          <strong>Output: State 4</strong><br><br>
+
+          <strong>Row 3: num1=12, num2=19</strong><br>
+          Line 3: (12&lt;16 AND 19&lt;23) OR (19=13) → (True AND True) OR False → True → <strong>Output: State 1</strong>
+        </div>
+        <table class="ttable" style="margin-top:12px;">
+          <thead><tr><th>num1</th><th>num2</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>88</td><td>18</td><td style="color:var(--green); font-weight:600;">State 2</td></tr>
+            <tr><td>17</td><td>18</td><td style="color:var(--green); font-weight:600;">State 4</td></tr>
+            <tr><td>12</td><td>19</td><td style="color:var(--green); font-weight:600;">State 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ablock" id="m-2023-q3b">
+        <div class="alabel yellow">✎ MARK SCHEME</div>
+        <div class="ms-box">
+          <div class="ms-title">1 MARK EACH</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> num1=88, num2=18 → <strong>State 2</strong></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> num1=17, num2=18 → <strong>State 4</strong></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> num1=12, num2=19 → <strong>State 1</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2023 Q3c — Power Flowchart → Code -->
+  <div class="qcard coding">
+    <div class="qh">
+      <span class="qnum green">Q03c</span>
+      <div class="qtitle">Power Calculator — Implement the Flowchart <span class="type-tag tt-coding">coding</span></div>
+      <span class="marks">10 marks</span>
+    </div>
+    <div class="qbody">
+      <p>A program calculates base<sup>exponent</sup> without using a built-in power function. The flowchart (Figure 3) shows the algorithm:</p>
+      <ul class="rlist">
+        <li>Input <code>base</code> — if base = 0, stop</li>
+        <li>Input <code>exponent</code> — if exponent is negative, display error and loop back</li>
+        <li>Set <code>answer = 1</code>, <code>count = 0</code></li>
+        <li>While <code>count &lt; exponent</code>: set <code>answer = answer × base</code>, increment count</li>
+        <li>Display the result with base and exponent</li>
+      </ul>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2023-q3c')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn easy" onclick="tog(this,'e-2023-q3c')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ★ Easy Alternative
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2023-q3c')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2023-q3c">
+        <div class="alabel green">MODEL ANSWER — Python</div>
+        <div class="acode">
+          <button class="cpybtn" onclick="cp(this)">copy</button>
+<pre><span class="cc"># Q03c — Power Calculator (base to the power of exponent)</span>
+
+<span class="ck">while</span> <span class="cn">True</span>:
+    <span class="cv">base</span> <span class="co">=</span> int(input(<span class="cs">"Enter value for base (0 to quit): "</span>))
+    <span class="ck">if</span> base <span class="co">==</span> <span class="cn">0</span>:
+        <span class="ck">break</span>
+
+    <span class="cv">exponent</span> <span class="co">=</span> int(input(<span class="cs">"Enter value for exponent: "</span>))
+
+    <span class="ck">if</span> exponent <span class="co">&lt;</span> <span class="cn">0</span>:
+        print(<span class="cs">"Error: exponent cannot be negative"</span>)
+    <span class="ck">else</span>:
+        <span class="cv">answer</span> <span class="co">=</span> <span class="cn">1</span>
+        <span class="cv">count</span>  <span class="co">=</span> <span class="cn">0</span>
+
+        <span class="ck">while</span> count <span class="co">&lt;</span> exponent:
+            answer <span class="co">=</span> answer <span class="co">*</span> base
+            count  <span class="co">=</span> count <span class="co">+</span> <span class="cn">1</span>
+
+        print(base, <span class="cs">"to the power of"</span>, exponent, <span class="cs">"is"</span>, answer)</pre>
+        </div>
+        <div class="outlabel" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="outbox">Enter value for base (0 to quit): 3
+Enter value for exponent: 4
+3 to the power of 4 is 81
+
+Enter value for base (0 to quit): 5
+Enter value for exponent: -2
+Error: exponent cannot be negative
+
+Enter value for base (0 to quit): 0</div>
+        <div class="notebox">
+          <strong>Key points:</strong><br>
+          • The outer <code>while True: ... break</code> keeps looping until base = 0, exactly matching the flowchart.<br>
+          • <code>answer = 1</code> is the starting value — multiplying by base repeatedly gives the power.<br>
+          • The inner <code>while count &lt; exponent</code> loop multiplies <code>answer</code> by <code>base</code> exactly <em>exponent</em> times.<br>
+          • If exponent = 0, the inner loop never runs and <code>answer</code> stays 1, which is correct (anything<sup>0</sup> = 1).
+        </div>
+      </div>
+
+      <div class="ablock" id="e-2023-q3c">
+        <div class="alabel cyan">★ EASY ALTERNATIVE — for loop version</div>
+        <div class="acode easy-code">
+          <button class="cpybtn" onclick="cp(this)">copy</button>
+<pre><span class="cc"># Easy version — for loop is cleaner for counting iterations</span>
+
+<span class="cv">base</span> <span class="co">=</span> int(input(<span class="cs">"Enter value for base (0 to quit): "</span>))
+
+<span class="ck">while</span> base <span class="co">!=</span> <span class="cn">0</span>:
+    <span class="cv">exponent</span> <span class="co">=</span> int(input(<span class="cs">"Enter value for exponent: "</span>))
+
+    <span class="ck">if</span> exponent <span class="co">&lt;</span> <span class="cn">0</span>:
+        print(<span class="cs">"Error: exponent cannot be negative"</span>)
+    <span class="ck">else</span>:
+        <span class="cv">answer</span> <span class="co">=</span> <span class="cn">1</span>
+        <span class="ck">for</span> i <span class="ck">in</span> range(exponent):
+            answer <span class="co">=</span> answer <span class="co">*</span> base
+        print(base, <span class="cs">"to the power of"</span>, exponent, <span class="cs">"is"</span>, answer)
+
+    base <span class="co">=</span> int(input(<span class="cs">"Enter value for base (0 to quit): "</span>))</pre>
+        </div>
+        <div class="notebox cyan">
+          <strong>Why this is easier:</strong> <code>for i in range(exponent)</code> automatically loops exactly <em>exponent</em> times — no need to manage a <code>count</code> variable manually. The outer <code>while base != 0</code> is easier to read than <code>while True / break</code>.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2023-q3c">
+        <div class="alabel yellow">✎ MARK SCHEME POINTS</div>
+        <div class="ms-box">
+          <div class="ms-title">AWARD 1 MARK EACH — UP TO 10</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Input of base from user</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Loop that exits when base = 0</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Input of exponent</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Check if exponent is negative AND display meaningful error message</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Initialise <code>answer = 1</code></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Initialise <code>count = 0</code></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Loop while <code>count &lt; exponent</code></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> <code>answer = answer * base</code> inside the loop</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Increment count inside the loop</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Display result including base, exponent, and answer</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     2021 November
+══════════════════════════════ -->
+<div class="year-section">
+  <div class="year-label">📅 2021 November</div>
+
+  <!-- 2021 Nov Q2a — Binary Search pseudocode -->
+  <div class="qcard coding">
+    <div class="qh">
+      <span class="qnum green">Q02a</span>
+      <div class="qtitle">Binary Search — Complete the Program <span class="type-tag tt-coding">coding</span></div>
+      <span class="marks">10 marks</span>
+    </div>
+    <div class="qbody">
+      <p>Estelle has a partially completed binary search program. The pseudocode (lines 11–24) shows the logic to add:</p>
+      <div class="codeblock">
+<pre><span class="pl-num">11</span>  <span class="pl-kw">RECEIVE</span> <span class="pl-var">item</span> <span class="pl-kw">FROM</span> (INTEGER) KEYBOARD
+<span class="pl-num">12</span>  <span class="pl-kw">WHILE</span> start &lt;= end <span class="pl-kw">AND NOT</span> found <span class="pl-kw">DO</span>
+<span class="pl-num">13</span>      <span class="pl-kw">SET</span> <span class="pl-var">middle</span> <span class="pl-kw">TO</span> (start + end) DIV 2
+<span class="pl-num">14</span>      <span class="pl-kw">IF</span> numberList[middle] = item <span class="pl-kw">THEN</span>
+<span class="pl-num">15</span>          <span class="pl-kw">SET</span> found <span class="pl-kw">TO</span> TRUE
+<span class="pl-num">16</span>      <span class="pl-kw">ELSE</span>
+<span class="pl-num">17</span>          <span class="pl-kw">IF</span> item &lt; numberList[middle] <span class="pl-kw">THEN</span>
+<span class="pl-num">18</span>              end = middle - 1
+<span class="pl-num">19</span>          <span class="pl-kw">ELSE</span>
+<span class="pl-num">20</span>              start = middle + 1
+<span class="pl-num">21</span>          <span class="pl-kw">END IF</span>
+<span class="pl-num">22</span>      <span class="pl-kw">END IF</span>
+<span class="pl-num">23</span>      <span class="pl-kw">SET</span> count <span class="pl-kw">TO</span> count + 1
+<span class="pl-num">24</span>  <span class="pl-kw">END WHILE</span></pre>
+      </div>
+      <p>Write a complete Python program implementing a binary search on a sorted list.</p>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2021nov-q2a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn easy" onclick="tog(this,'e-2021nov-q2a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ★ Easy — Step by Step Explanation
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2021nov-q2a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2021nov-q2a">
+        <div class="alabel green">MODEL ANSWER — Python</div>
+        <div class="acode">
+          <button class="cpybtn" onclick="cp(this)">copy</button>
+<pre><span class="cc"># Q02a — Binary Search</span>
+
+<span class="cc"># sorted list to search</span>
+<span class="cv">numberList</span> <span class="co">=</span> [<span class="cn">4</span>, <span class="cn">8</span>, <span class="cn">15</span>, <span class="cn">16</span>, <span class="cn">23</span>, <span class="cn">42</span>, <span class="cn">55</span>, <span class="cn">67</span>, <span class="cn">88</span>, <span class="cn">99</span>]
+
+<span class="cc"># initialise variables</span>
+<span class="cv">start</span> <span class="co">=</span> <span class="cn">0</span>
+<span class="cv">end</span>   <span class="co">=</span> len(numberList) <span class="co">-</span> <span class="cn">1</span>
+<span class="cv">found</span> <span class="co">=</span> <span class="cn">False</span>
+<span class="cv">count</span> <span class="co">=</span> <span class="cn">0</span>
+
+<span class="cv">item</span> <span class="co">=</span> int(input(<span class="cs">"Enter number to search for: "</span>))
+
+<span class="ck">while</span> start <span class="co">&lt;=</span> end <span class="ck">and not</span> found:
+    <span class="cv">middle</span> <span class="co">=</span> (start <span class="co">+</span> end) <span class="co">//</span> <span class="cn">2</span>   <span class="cc"># integer division = DIV in pseudocode</span>
+
+    <span class="ck">if</span> numberList[middle] <span class="co">==</span> item:
+        found <span class="co">=</span> <span class="cn">True</span>
+    <span class="ck">else</span>:
+        <span class="ck">if</span> item <span class="co">&lt;</span> numberList[middle]:
+            end   <span class="co">=</span> middle <span class="co">-</span> <span class="cn">1</span>
+        <span class="ck">else</span>:
+            start <span class="co">=</span> middle <span class="co">+</span> <span class="cn">1</span>
+    count <span class="co">=</span> count <span class="co">+</span> <span class="cn">1</span>
+
+<span class="ck">if</span> found:
+    print(<span class="cs">"Found"</span>, item, <span class="cs">"at index"</span>, middle, <span class="cs">"after"</span>, count, <span class="cs">"comparisons"</span>)
+<span class="ck">else</span>:
+    print(item, <span class="cs">"not found"</span>)</pre>
+        </div>
+        <div class="notebox">
+          <strong>Key points:</strong><br>
+          • <code>//</code> in Python is integer division (same as DIV in pseudocode) — gives a whole number result.<br>
+          • The loop condition <code>start &lt;= end and not found</code> directly matches the pseudocode.<br>
+          • Each iteration either finds the item, or narrows the search to the left half (end = middle−1) or right half (start = middle+1).<br>
+          • <strong>Prerequisite:</strong> The list MUST be sorted for binary search to work correctly.
+        </div>
+      </div>
+
+      <div class="ablock" id="e-2021nov-q2a">
+        <div class="alabel cyan">★ EASY — How Binary Search Works (with trace)</div>
+        <div class="notebox cyan">
+          <strong>The idea:</strong> Instead of checking every element (linear search), binary search always looks at the <em>middle</em> element and halves the search space each time.<br><br>
+          <strong>Example — searching for 23 in [4, 8, 15, 16, 23, 42, 55, 67, 88, 99]:</strong><br><br>
+          <strong>Step 1:</strong> start=0, end=9, middle=4 → list[4]=23 → <strong>Found!</strong><br><br>
+          <strong>Example — searching for 67:</strong><br>
+          Step 1: start=0, end=9, middle=4 → list[4]=23 → 67&gt;23 → start=5<br>
+          Step 2: start=5, end=9, middle=7 → list[7]=67 → <strong>Found!</strong><br><br>
+          <strong>Key variables:</strong><br>
+          • <code>start</code> — left boundary of the remaining search area<br>
+          • <code>end</code> — right boundary<br>
+          • <code>middle</code> — the index we check each time (halfway between start and end)<br>
+          • <code>found</code> — flag set to True when the item is found, stopping the loop
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2021nov-q2a">
+        <div class="alabel yellow">✎ MARK SCHEME POINTS</div>
+        <div class="ms-box">
+          <div class="ms-title">AWARD 1 MARK EACH — UP TO 10</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Sorted list / array declared</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> <code>start</code> set to 0 (first index)</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> <code>end</code> set to last index (length − 1)</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> <code>found = False</code> initialised</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Input of item to search for</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> <code>while start &lt;= end and not found</code> loop condition</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> <code>middle = (start + end) // 2</code> (integer division)</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> <code>found = True</code> when middle element matches</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Correct update of <code>end = middle − 1</code> OR <code>start = middle + 1</code></div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Display result (found/not found message)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     2021 June
+══════════════════════════════ -->
+<div class="year-section">
+  <div class="year-label">📅 2021 June</div>
+
+  <!-- 2021 June Q2a — Login Flowchart -->
+  <div class="qcard coding">
+    <div class="qh">
+      <span class="qnum green">Q02a</span>
+      <div class="qtitle">Book Club Login System — Implement the Flowchart <span class="type-tag tt-coding">coding</span></div>
+      <span class="marks">11 marks</span>
+    </div>
+    <div class="qbody">
+      <p>A book club needs a login program. The flowchart shows:</p>
+      <ul class="rlist">
+        <li>Initialise variables (correct username = <code>bard423</code>, correct password = <code>nX29347</code>)</li>
+        <li>Ask user for username and password</li>
+        <li>If both are correct → display welcome message → stop</li>
+        <li>If either is wrong → display error message → loop back and ask again</li>
+      </ul>
+
+      <div class="tbtn-row">
+        <button class="tbtn" onclick="tog(this,'a-2021jun-q2a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Show Answer
+        </button>
+        <button class="tbtn easy" onclick="tog(this,'e-2021jun-q2a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ★ Easy Alternative
+        </button>
+        <button class="tbtn marks-btn" onclick="tog(this,'m-2021jun-q2a')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✎ Mark Scheme
+        </button>
+      </div>
+
+      <div class="ablock" id="a-2021jun-q2a">
+        <div class="alabel green">MODEL ANSWER — Python</div>
+        <div class="acode">
+          <button class="cpybtn" onclick="cp(this)">copy</button>
+<pre><span class="cc"># Q02a — Book Club Login System</span>
+
+<span class="cc"># initialise correct credentials</span>
+<span class="cv">correctUsername</span> <span class="co">=</span> <span class="cs">"bard423"</span>
+<span class="cv">correctPassword</span> <span class="co">=</span> <span class="cs">"nX29347"</span>
+<span class="cv">loggedIn</span>        <span class="co">=</span> <span class="cn">False</span>
+
+<span class="ck">while</span> loggedIn <span class="co">==</span> <span class="cn">False</span>:
+    <span class="cv">username</span> <span class="co">=</span> input(<span class="cs">"Enter username: "</span>)
+    <span class="cv">password</span> <span class="co">=</span> input(<span class="cs">"Enter password: "</span>)
+
+    <span class="ck">if</span> username <span class="co">==</span> correctUsername <span class="ck">and</span> password <span class="co">==</span> correctPassword:
+        print(<span class="cs">"Welcome to the book club!"</span>)
+        loggedIn <span class="co">=</span> <span class="cn">True</span>
+    <span class="ck">else</span>:
+        print(<span class="cs">"Invalid username or password. Please try again."</span>)</pre>
+        </div>
+        <div class="outlabel" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="outbox">Enter username: bard423
+Enter password: wrongpass
+Invalid username or password. Please try again.
+Enter username: bard423
+Enter password: nX29347
+Welcome to the book club!</div>
+        <div class="notebox">
+          <strong>Key points:</strong><br>
+          • <code>loggedIn = False</code> starts the loop — it only becomes <code>True</code> when both credentials match.<br>
+          • <code>while loggedIn == False</code> keeps asking until the user logs in successfully.<br>
+          • Both username AND password must be correct simultaneously — one wrong means the <code>else</code> branch runs.
+        </div>
+      </div>
+
+      <div class="ablock" id="e-2021jun-q2a">
+        <div class="alabel cyan">★ EASY ALTERNATIVE — while True / break pattern</div>
+        <div class="acode easy-code">
+          <button class="cpybtn" onclick="cp(this)">copy</button>
+<pre><span class="cc"># Easy version — while True keeps looping, break exits on success</span>
+
+<span class="cv">correctUsername</span> <span class="co">=</span> <span class="cs">"bard423"</span>
+<span class="cv">correctPassword</span> <span class="co">=</span> <span class="cs">"nX29347"</span>
+
+<span class="ck">while</span> <span class="cn">True</span>:
+    <span class="cv">username</span> <span class="co">=</span> input(<span class="cs">"Enter username: "</span>)
+    <span class="cv">password</span> <span class="co">=</span> input(<span class="cs">"Enter password: "</span>)
+
+    <span class="ck">if</span> username <span class="co">==</span> correctUsername <span class="ck">and</span> password <span class="co">==</span> correctPassword:
+        print(<span class="cs">"Welcome to the book club!"</span>)
+        <span class="ck">break</span>   <span class="cc"># exit the loop — login successful</span>
+    <span class="ck">else</span>:
+        print(<span class="cs">"Invalid username or password. Please try again."</span>)</pre>
+        </div>
+        <div class="notebox cyan">
+          <strong>Why this is easier:</strong> No flag variable needed — <code>while True</code> loops forever and <code>break</code> exits immediately when login is correct. Both versions give identical output.
+        </div>
+      </div>
+
+      <div class="ablock" id="m-2021jun-q2a">
+        <div class="alabel yellow">✎ MARK SCHEME POINTS</div>
+        <div class="ms-box">
+          <div class="ms-title">AWARD 1 MARK EACH — UP TO 11</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Correct username stored / initialised as a string variable</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Correct password stored / initialised as a string variable</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> A loop structure that repeats until correct login</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Input of username from user inside the loop</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Input of password from user inside the loop</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Both username AND password checked together in the condition</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Welcome message displayed on successful login</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Loop exits / program ends after successful login</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Error message displayed on failed login</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Loop continues (asks again) after failed login</div>
+          <div class="ms-point"><span class="ms-tick">✓</span> Program works correctly for valid test data</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Edexcel IGCSE Computer Science — Flowcharts, Algorithms &amp; Pseudocode · Past Papers 2021–2025 · Python Solutions + Mark Schemes</p>
+</footer>
+
+</div><!-- /container -->
+
+<script>
+function tog(btn, id) {
+  const block = document.getElementById(id);
+  const isOpen = block.classList.contains('visible');
+  block.classList.toggle('visible', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  const tn = btn.childNodes[btn.childNodes.length - 1];
+  if (!isOpen) {
+    tn.textContent = ' Hide';
+  } else {
+    const t = btn.textContent.trim();
+    if (btn.classList.contains('easy')) tn.textContent = ' ★ Easy Alternative';
+    else if (btn.classList.contains('marks-btn')) tn.textContent = ' ✎ Mark Scheme';
+    else tn.textContent = ' Show Answer';
+  }
+}
+
+function cp(btn) {
+  const code = btn.nextElementSibling.textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('ok'); }, 1800);
+  });
+}
+</script>
+</body>
+</html>

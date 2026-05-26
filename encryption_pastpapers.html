@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encryption — IGCSE Edexcel Computer Science Past Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c10;
+  --surface: #0e1520;
+  --card: #111827;
+  --border: #1e2d42;
+  --accent: #00d4ff;
+  --accent2: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --purple: #a78bfa;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --code-bg: #060a0f;
+  --mono: 'Share Tech Mono', monospace;
+  --body: 'Outfit', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;padding-bottom:80px;overflow-x:hidden;}
+
+/* animated bg grid */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:relative;z-index:1;
+  background:linear-gradient(135deg,#060e1a 0%,#0a1628 60%,#050810 100%);
+  border-bottom:1px solid var(--border);
+  padding:40px 24px 30px;
+  overflow:hidden;
+}
+header::after{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:350px;height:350px;
+  background:radial-gradient(circle,rgba(0,212,255,0.08) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.header-inner{max-width:960px;margin:0 auto;}
+.header-tag{
+  font-family:var(--mono);font-size:0.7rem;color:var(--accent);
+  letter-spacing:3px;margin-bottom:10px;
+  text-transform:uppercase;opacity:0.8;
+}
+header h1{
+  font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;
+  color:#fff;letter-spacing:-1px;line-height:1.15;
+}
+header h1 span{color:var(--accent);}
+header p{color:var(--muted);font-size:0.88rem;margin-top:8px;font-family:var(--mono);}
+
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.badge{
+  font-family:var(--mono);font-size:0.68rem;padding:3px 11px;
+  border-radius:20px;letter-spacing:0.5px;border:1px solid;
+}
+.badge.cyan{color:var(--accent);border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.07);}
+.badge.amber{color:var(--accent2);border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.07);}
+.badge.green{color:var(--green);border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.07);}
+.badge.purple{color:var(--purple);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.07);}
+
+/* ===== NAV PILLS ===== */
+.nav-strip{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,12,16,0.92);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  padding:10px 24px;
+  overflow-x:auto;white-space:nowrap;
+}
+.nav-strip a{
+  display:inline-block;
+  font-family:var(--mono);font-size:0.72rem;
+  color:var(--muted);text-decoration:none;
+  padding:5px 14px;border-radius:20px;
+  border:1px solid transparent;margin-right:6px;
+  transition:all 0.2s;
+}
+.nav-strip a:hover{color:var(--accent);border-color:rgba(0,212,255,0.3);}
+
+/* ===== MAIN ===== */
+main{max-width:960px;margin:0 auto;padding:0 20px;}
+
+/* ===== METHOD INTRO CARDS ===== */
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:32px 0 10px;}
+.method-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px 16px;position:relative;overflow:hidden;
+}
+.method-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.method-card.caesar::before{background:var(--accent);}
+.method-card.pigpen::before{background:var(--accent2);}
+.method-card.rail::before{background:var(--green);}
+.method-card.vigenere::before{background:var(--purple);}
+.method-icon{font-size:1.6rem;margin-bottom:8px;}
+.method-name{font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:4px;}
+.method-desc{font-size:0.76rem;color:var(--muted);line-height:1.5;}
+
+/* ===== YEAR SECTIONS ===== */
+.year-section{margin-top:48px;}
+.year-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:1rem;font-weight:700;color:var(--accent2);
+  font-family:var(--mono);border-left:4px solid var(--accent2);
+  padding-left:14px;margin-bottom:22px;letter-spacing:1px;
+}
+
+/* ===== QUESTION CARDS ===== */
+.q-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;margin-bottom:20px;overflow:hidden;
+  transition:border-color 0.2s;
+}
+.q-card:hover{border-color:#2a3d56;}
+.q-head{
+  padding:16px 22px 14px;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.q-num{
+  background:var(--accent);color:#000;font-size:0.72rem;
+  font-weight:700;padding:3px 10px;border-radius:6px;
+  white-space:nowrap;font-family:var(--mono);margin-top:2px;flex-shrink:0;
+}
+.q-num.amber{background:var(--accent2);}
+.q-num.green{background:var(--green);}
+.q-num.purple{background:var(--purple);}
+.q-title{font-size:0.96rem;font-weight:600;color:#fff;line-height:1.4;}
+.marks{
+  margin-left:auto;white-space:nowrap;flex-shrink:0;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  color:var(--accent);font-size:0.7rem;padding:3px 10px;
+  border-radius:20px;font-family:var(--mono);
+}
+.q-body{padding:20px 22px;}
+.q-body p{color:var(--text);line-height:1.7;margin-bottom:10px;font-size:0.91rem;}
+.q-body strong{color:#fff;}
+
+/* lists */
+.req-list{list-style:none;margin:10px 0 12px;display:flex;flex-direction:column;gap:5px;}
+.req-list li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:0.87rem;color:var(--muted);line-height:1.5;
+}
+.req-list li::before{content:'▸';color:var(--accent);font-size:0.78rem;margin-top:3px;flex-shrink:0;}
+
+/* mcq options */
+.mcq{display:flex;flex-direction:column;gap:6px;margin:12px 0;}
+.mcq-opt{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.02);border:1px solid var(--border);
+  border-radius:8px;padding:8px 14px;font-size:0.85rem;cursor:default;
+}
+.mcq-opt .opt-letter{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:0.72rem;color:var(--muted);flex-shrink:0;
+}
+
+/* tables */
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.83rem;}
+.data-table th{background:#152030;color:var(--accent);padding:9px 16px;text-align:left;border:1px solid var(--border);font-family:var(--mono);font-weight:600;letter-spacing:0.5px;}
+.data-table td{padding:8px 16px;border:1px solid var(--border);color:var(--text);font-family:var(--mono);}
+.data-table tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
+.data-table td.blank{color:var(--accent2);font-style:italic;}
+.data-table td.fill{color:var(--accent2);}
+
+/* pigpen grid drawn in HTML */
+.pigpen-grid{
+  display:inline-grid;grid-template-columns:repeat(3,42px);
+  border:1px solid var(--border);margin:10px 0;
+}
+.pg-cell{
+  width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:0.82rem;color:var(--text);
+  border:1px solid rgba(255,255,255,0.08);position:relative;
+}
+
+/* vigenere small table */
+.vig-table{overflow-x:auto;margin:12px 0;}
+.vig-table table{border-collapse:collapse;font-family:var(--mono);font-size:0.7rem;}
+.vig-table th,.vig-table td{padding:4px 6px;border:1px solid var(--border);text-align:center;min-width:22px;}
+.vig-table th{background:#152030;color:var(--accent);}
+.vig-table .hi{background:rgba(0,212,255,0.15);color:var(--accent);font-weight:700;}
+.vig-table .hi2{background:rgba(245,158,11,0.15);color:var(--accent2);font-weight:700;}
+.vig-table .hi3{background:rgba(16,185,129,0.15);color:var(--green);font-weight:700;}
+
+/* rail fence visual */
+.rail-visual{
+  background:var(--code-bg);border:1px solid var(--border);
+  border-radius:8px;padding:14px 18px;margin:12px 0;
+  font-family:var(--mono);font-size:0.82rem;
+  overflow-x:auto;line-height:2;
+}
+.rail-row{display:flex;gap:0;}
+.rail-cell{
+  width:26px;text-align:center;
+  color:var(--muted);
+}
+.rail-cell.r1{color:var(--accent);}
+.rail-cell.r2{color:var(--accent2);}
+.rail-cell.r3{color:var(--green);}
+
+/* toggle button */
+.toggle-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#0a1f0a,#061206);
+  border:1px solid var(--green);color:var(--green);
+  padding:9px 18px;border-radius:8px;cursor:pointer;
+  font-size:0.8rem;font-family:var(--mono);font-weight:600;
+  margin-top:14px;transition:all 0.2s;letter-spacing:0.3px;
+}
+.toggle-btn:hover{box-shadow:0 0 14px rgba(16,185,129,0.25);}
+.toggle-btn.open{color:#6ee7b7;border-color:#6ee7b7;}
+.toggle-btn svg{transition:transform 0.25s;}
+.toggle-btn.open svg{transform:rotate(90deg);}
+
+/* answer block */
+.ans-block{
+  display:none;margin-top:18px;
+  border-top:1px dashed var(--border);padding-top:18px;
+  animation:fadeUp 0.25s ease;
+}
+.ans-block.visible{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+
+.ans-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:0.72rem;color:var(--green);
+  font-family:var(--mono);font-weight:700;
+  margin-bottom:12px;letter-spacing:1.5px;text-transform:uppercase;
+}
+.ans-label::before{
+  content:'✓ ANSWER';background:var(--green);color:#000;
+  padding:2px 7px;border-radius:4px;font-size:0.68rem;
+}
+
+.step-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:10px 0;}
+.step-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:0.87rem;line-height:1.6;
+}
+.step-num{
+  background:var(--accent);color:#000;font-family:var(--mono);
+  font-size:0.68rem;font-weight:700;
+  padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;
+  min-width:28px;text-align:center;
+}
+.step-num.amber{background:var(--accent2);}
+.step-num.green{background:var(--green);}
+.step-num.purple{background:var(--purple);}
+
+.ans-text{
+  font-size:0.88rem;color:var(--text);line-height:1.7;margin-bottom:8px;
+}
+.correct{
+  display:inline-block;background:rgba(16,185,129,0.12);
+  border:1px solid rgba(16,185,129,0.3);color:var(--green);
+  font-family:var(--mono);padding:2px 10px;border-radius:6px;
+  font-size:0.82rem;margin:2px 2px;
+}
+.wrong{
+  display:inline-block;background:rgba(239,68,68,0.1);
+  border:1px solid rgba(239,68,68,0.25);color:var(--red);
+  font-family:var(--mono);padding:2px 10px;border-radius:6px;
+  font-size:0.82rem;text-decoration:line-through;margin:2px 2px;
+}
+.key-box{
+  background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);
+  border-radius:8px;padding:12px 16px;margin:10px 0;
+  font-size:0.84rem;color:#fcd34d;line-height:1.6;
+}
+.key-box strong{color:var(--accent2);}
+.info-box{
+  background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.2);
+  border-radius:8px;padding:12px 16px;margin:10px 0;
+  font-size:0.84rem;color:#7dd3fc;line-height:1.6;
+}
+
+/* ===== BONUS SECTION ===== */
+.bonus-header{
+  margin-top:60px;
+  background:linear-gradient(135deg,rgba(167,139,250,0.08),rgba(0,212,255,0.05));
+  border:1px solid rgba(167,139,250,0.25);
+  border-radius:14px;padding:22px 24px;text-align:center;
+}
+.bonus-header h2{font-size:1.3rem;font-weight:800;color:#fff;}
+.bonus-header h2 span{color:var(--purple);}
+.bonus-header p{color:var(--muted);font-size:0.83rem;margin-top:6px;}
+
+/* divider */
+hr.sec{border:none;border-top:1px solid var(--border);margin:8px 0 16px;}
+
+footer{
+  text-align:center;color:var(--muted);font-size:0.72rem;
+  margin-top:60px;font-family:var(--mono);line-height:1.8;
+}
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-tag">IGCSE Edexcel Computer Science</div>
+    <h1><span>Encryption</span> Past Papers</h1>
+    <p>2019 · 2021 June · 2022 June · 2023 June + Bonus Practice Questions</p>
+    <div class="badge-row">
+      <span class="badge cyan">Caesar Cipher</span>
+      <span class="badge amber">Pigpen Cipher</span>
+      <span class="badge green">Rail Fence Cipher</span>
+      <span class="badge purple">Vigenere Cipher</span>
+      <span class="badge cyan">Step-by-Step Answers</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-strip">
+  <a href="#methods">📖 Methods</a>
+  <a href="#2023">2023 June</a>
+  <a href="#2022">2022 June</a>
+  <a href="#2021">2021 June</a>
+  <a href="#2019">2019</a>
+  <a href="#bonus">⭐ Bonus Practice</a>
+</nav>
+
+<main>
+
+<!-- ===== METHOD QUICK REFERENCE ===== -->
+<div id="methods">
+<div class="method-grid" style="margin-top:32px;">
+  <div class="method-card caesar">
+    <div class="method-icon">🔤</div>
+    <div class="method-name">Caesar Cipher</div>
+    <div class="method-desc">Shifts each letter by a fixed number. Wrap around Z back to A. Simple substitution cipher.</div>
+  </div>
+  <div class="method-card pigpen">
+    <div class="method-icon">🔲</div>
+    <div class="method-name">Pigpen Cipher</div>
+    <div class="method-desc">Replaces letters with symbols based on the part of a grid or X-shape the letter sits in.</div>
+  </div>
+  <div class="method-card rail">
+    <div class="method-icon">🚂</div>
+    <div class="method-name">Rail Fence Cipher</div>
+    <div class="method-desc">Writes plaintext in a zigzag across rails, then reads across each rail to get the ciphertext.</div>
+  </div>
+  <div class="method-card vigenere">
+    <div class="method-icon">🔑</div>
+    <div class="method-name">Vigenere Cipher</div>
+    <div class="method-desc">Uses a keyword — each letter of the keyword shifts the corresponding plaintext letter differently.</div>
+  </div>
+</div>
+</div>
+
+<!-- ============================= 2023 JUNE ============================= -->
+<div class="year-section" id="2023">
+  <div class="year-label">📅 2023 June — Question 4</div>
+
+  <!-- Q4(a)(i) Caesar table -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num">Q4a(i)</div>
+      <div class="q-title">Complete the Caesar cipher table — PIXEL shift −4, CLOUD → FORXG</div>
+      <div class="marks">2 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A Caesar cipher is one method of encryption. Complete the table to show the result of applying a Caesar cipher.</p>
+      <table class="data-table">
+        <thead><tr><th>Plaintext</th><th>Shift</th><th>Ciphertext</th></tr></thead>
+        <tbody>
+          <tr><td>PIXEL</td><td>−4</td><td class="blank">??? (fill in)</td></tr>
+          <tr><td>CLOUD</td><td class="blank">??? (fill in)</td><td>FORXG</td></tr>
+        </tbody>
+      </table>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-23-4ai')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-23-4ai">
+        <div class="ans-label"></div>
+
+        <p class="ans-text"><strong style="color:var(--accent);">Row 1: PIXEL with shift −4</strong></p>
+        <p class="ans-text">A Caesar cipher shifts each letter by the shift number. Shift −4 means move 4 places backwards in the alphabet.</p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Write the alphabet and number each letter A=1, B=2 … Z=26.</li>
+          <li><span class="step-num">2</span>P(16) − 4 = 12 → <strong>L</strong></li>
+          <li><span class="step-num">3</span>I(9) − 4 = 5 → <strong>E</strong></li>
+          <li><span class="step-num">4</span>X(24) − 4 = 20 → <strong>T</strong></li>
+          <li><span class="step-num">5</span>E(5) − 4 = 1 → <strong>A</strong></li>
+          <li><span class="step-num">6</span>L(12) − 4 = 8 → <strong>H</strong></li>
+        </ul>
+        <p class="ans-text">PIXEL with shift −4 → <span class="correct">LETAH</span></p>
+
+        <hr class="sec">
+        <p class="ans-text"><strong style="color:var(--accent);">Row 2: CLOUD → FORXG, find the shift</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Compare the first letters: C → F. C is the 3rd letter, F is the 6th letter. 6 − 3 = <strong>+3</strong></li>
+          <li><span class="step-num">2</span>Check with all letters: C+3=F ✓, L+3=O ✓, O+3=R ✓, U+3=X ✓, D+3=G ✓</li>
+        </ul>
+        <p class="ans-text">The shift is <span class="correct">+3</span></p>
+
+        <table class="data-table" style="margin-top:10px;">
+          <thead><tr><th>Plaintext</th><th>Shift</th><th>Ciphertext</th></tr></thead>
+          <tbody>
+            <tr><td>PIXEL</td><td>−4</td><td class="fill">LETAH</td></tr>
+            <tr><td>CLOUD</td><td class="fill">+3</td><td>FORXG</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4(a)(ii) Compare two encryptions of GOLD -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num">Q4a(ii)</div>
+      <div class="q-title">Compare: GOLD with shift −6 then +8, versus GOLD with single shift +2</div>
+      <div class="marks">2 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Compare the ciphertexts produced for the plaintext <strong>GOLD</strong> by:</p>
+      <ul class="req-list">
+        <li>A shift of −6 followed by a shift of +8</li>
+        <li>A single shift of +2</li>
+      </ul>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-23-4aii')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-23-4aii">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--accent);">Method 1: shift −6 then +8 (net shift = −6 + 8 = +2)</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>G(7) − 6 = 1 → A, then A(1) + 8 = 9 → <strong>I</strong></li>
+          <li><span class="step-num">2</span>O(15) − 6 = 9 → I, then I(9) + 8 = 17 → <strong>Q</strong></li>
+          <li><span class="step-num">3</span>L(12) − 6 = 6 → F, then F(6) + 8 = 14 → <strong>N</strong></li>
+          <li><span class="step-num">4</span>D(4) − 6 = −2 → wrap: 26 − 2 = 24 → X, then X(24) + 8 = 32 → 32 − 26 = 6 → <strong>F</strong></li>
+        </ul>
+        <p class="ans-text">Result: <span class="correct">IQNF</span></p>
+
+        <p class="ans-text" style="margin-top:12px;"><strong style="color:var(--accent);">Method 2: single shift +2</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>G(7) + 2 = 9 → <strong>I</strong></li>
+          <li><span class="step-num">2</span>O(15) + 2 = 17 → <strong>Q</strong></li>
+          <li><span class="step-num">3</span>L(12) + 2 = 14 → <strong>N</strong></li>
+          <li><span class="step-num">4</span>D(4) + 2 = 6 → <strong>F</strong></li>
+        </ul>
+        <p class="ans-text">Result: <span class="correct">IQNF</span></p>
+
+        <div class="key-box">
+          <strong>Conclusion:</strong> Both methods produce the <strong>same ciphertext IQNF</strong>. A shift of −6 then +8 is equivalent to a single shift of +2 (because −6 + 8 = +2). Applying two shifts in sequence is the same as applying their combined total as one shift.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4(a)(iii) Error in BYTE +5 = GVYJ -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num">Q4a(iii)</div>
+      <div class="q-title">Explain the error: BYTE with +5 gives GVYJ (incorrect)</div>
+      <div class="marks">2 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Ann's algorithm encrypts plaintext <strong>BYTE</strong> with a shift of <strong>+5</strong> and produces <strong>GVYJ</strong>. This is <em>incorrect</em>. Explain the error.</p>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-23-4aiii')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-23-4aiii">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--accent);">Step 1 — Work out the correct answer first:</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>B(2) + 5 = 7 → <strong>G</strong></li>
+          <li><span class="step-num">2</span>Y(25) + 5 = 30 → 30 − 26 = 4 → <strong>D</strong></li>
+          <li><span class="step-num">3</span>T(20) + 5 = 25 → <strong>Y</strong></li>
+          <li><span class="step-num">4</span>E(5) + 5 = 10 → <strong>J</strong></li>
+        </ul>
+        <p class="ans-text">Correct ciphertext: <span class="correct">GDYJ</span></p>
+
+        <p class="ans-text" style="margin-top:10px;"><strong style="color:var(--accent);">Step 2 — Identify the error:</strong></p>
+        <p class="ans-text">Ann produced <span class="wrong">GVYJ</span> — the second letter is V instead of D.</p>
+        <ul class="step-list">
+          <li><span class="step-num">3</span>Y(25) + 5 = 30. The correct action is to <strong>wrap around</strong> (subtract 26) to get 4 = D. Ann's algorithm did NOT wrap around — it produced V(22) instead, suggesting it shifted incorrectly or failed to handle letters near the end of the alphabet.</li>
+        </ul>
+        <div class="key-box">
+          <strong>Answer:</strong> The algorithm does not wrap around correctly when the shifted value goes beyond Z (26). When Y(25) + 5 = 30, the program should subtract 26 to wrap back to D(4), but instead it produced V — meaning it either didn't wrap at all or used the wrong letter position.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= 2022 JUNE ============================= -->
+<div class="year-section" id="2022">
+  <div class="year-label">📅 2022 June — Question 4</div>
+
+  <!-- Q4(a) definition -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num amber">Q4a</div>
+      <div class="q-title">Identify what is meant by encryption — MCQ</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>Several encryption algorithms have been developed. Identify what is meant by <strong>encryption</strong>.</p>
+      <div class="mcq">
+        <div class="mcq-opt"><div class="opt-letter">A</div> Conversion of ciphertext into plaintext</div>
+        <div class="mcq-opt"><div class="opt-letter">B</div> Conversion of plaintext into ciphertext</div>
+        <div class="mcq-opt"><div class="opt-letter">C</div> Conversion of code into data</div>
+        <div class="mcq-opt"><div class="opt-letter">D</div> Conversion of data into information</div>
+      </div>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-22-4a')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-22-4a">
+        <div class="ans-label"></div>
+        <p class="ans-text">Answer: <span class="correct">B — Conversion of plaintext into ciphertext</span></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span><strong>Plaintext</strong> = the original, readable message before encryption.</li>
+          <li><span class="step-num">2</span><strong>Ciphertext</strong> = the scrambled, unreadable version after encryption.</li>
+          <li><span class="step-num">3</span><strong>Encryption</strong> = the process of converting plaintext → ciphertext using an algorithm and key.</li>
+          <li><span class="step-num">4</span>Option A describes <em>decryption</em> (the reverse). Options C and D are unrelated to encryption.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4(b) Pigpen — encode MAY -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num amber">Q4b</div>
+      <div class="q-title">Pigpen cipher — encode the word MAY using Figure 1 grid</div>
+      <div class="marks">3 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Figure 1 shows a Pigpen cipher grid. Complete the table by adding the symbol for each letter in the word <strong>MAY</strong>.</p>
+      <div class="info-box">
+        <strong>How Pigpen works:</strong> Each letter is represented by the shape of the section of the grid it sits in. Letters in the second set of grids (with dots) use the same shape but with a dot added.
+        <br><br>
+        <strong>Grid 1 (no dots):</strong> A B C / D E F / G H I &nbsp;|&nbsp;
+        <strong>Grid 2 (with dots):</strong> J K L / M N O / P Q R &nbsp;|&nbsp;
+        <strong>X-shapes:</strong> S T U (no dot) / V W X Y Z (dots vary)
+      </div>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-22-4b')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-22-4b">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--accent2);">How to find each letter's symbol:</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num amber">M</span>M is in the <strong>second grid, middle-left position</strong> (dotted grid: M N O row, left cell). The symbol is the bottom-and-left sides of a square <strong>with a dot</strong>. Symbol: ⌐ with dot</li>
+          <li><span class="step-num amber">A</span>A is in the <strong>first grid, top-left position</strong> (no dot). The symbol is the bottom and right sides of a square (corner shape opening top-left). Symbol: ⌐ no dot</li>
+          <li><span class="step-num amber">Y</span>Y is in the <strong>X-shape section</strong> (second X-grid, right side, with a dot). The symbol is a right-pointing angle/chevron with a dot.</li>
+        </ul>
+        <div class="key-box">
+          <strong>Key rule:</strong> Find where the letter sits in its grid section → draw only the lines that surround that cell → if it's in the dotted grid, add a dot inside the symbol. No additional marks are given for artistic quality — the shape just needs to correctly show the surrounding lines of that cell's position.
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Letter</th><th>M</th><th>A</th><th>Y</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Symbol description</td>
+              <td>Bottom + right edges of cell, <strong>with dot</strong> (dotted 2nd grid, row 2, col 1)</td>
+              <td>Bottom + right edges of cell, <strong>no dot</strong> (plain 1st grid, row 1, col 1)</td>
+              <td>Right-pointing V-shape (X-grid), <strong>with dot</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4(c) Rail Fence — THE ENEMY IS NEAR -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num amber">Q4c(i)</div>
+      <div class="q-title">Rail Fence — give the key used in the first stage</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>The message <strong>THE ENEMY IS NEAR</strong> is encoded using a different encryption algorithm. Figure 2 shows the first stage of the encryption process — letters written diagonally across rows.</p>
+      <div class="info-box">
+        From Figure 2, the letters are spread across 5 rows in a zigzag pattern: T is on row 1, H on row 2, E on row 3, E on row 4, N on row 5 (bottom) — then back up. This is the Rail Fence cipher.
+      </div>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-22-4ci')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-22-4ci">
+        <div class="ans-label"></div>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Count the number of rows used in Figure 2's zigzag grid.</li>
+          <li><span class="step-num">2</span>Figure 2 shows <strong>5 rows</strong> used for the zigzag pattern.</li>
+          <li><span class="step-num">3</span>In a Rail Fence cipher, the <strong>key = the number of rails (rows)</strong>.</li>
+        </ul>
+        <p class="ans-text">Key: <span class="correct">5</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num amber">Q4c(ii)</div>
+      <div class="q-title">Rail Fence — give the ciphertext produced</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>Give the ciphertext produced by this Rail Fence encryption of <strong>THE ENEMY IS NEAR</strong> (ignoring spaces) using 5 rails.</p>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-22-4cii')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-22-4cii">
+        <div class="ans-label"></div>
+        <p class="ans-text">Plaintext (no spaces): <strong>THEENEMYISNEAR</strong> (14 letters)</p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Write letters diagonally down across 5 rails, then zigzag back up:</li>
+        </ul>
+        <div class="rail-visual">
+<span style="color:var(--accent);">Rail 1: T . . . . . . . I . . . . .</span>
+<span style="color:var(--accent2);">Rail 2: . H . . . . . Y . S . . . R</span>
+<span style="color:var(--green);">Rail 3: . . E . . . M . . . N . A .</span>
+<span style="color:var(--purple);">Rail 4: . . . E . E . . . . . E . .</span>
+<span style="color:#f87171;">Rail 5: . . . . N . . . . . . . . .</span>
+        </div>
+        <ul class="step-list">
+          <li><span class="step-num">2</span>Read along each rail from top to bottom:</li>
+          <li><span class="step-num">3</span>Rail 1: <strong style="color:var(--accent);">TI</strong></li>
+          <li><span class="step-num">4</span>Rail 2: <strong style="color:var(--accent2);">HYSR</strong></li>
+          <li><span class="step-num">5</span>Rail 3: <strong style="color:var(--green);">EMNA</strong></li>
+          <li><span class="step-num">6</span>Rail 4: <strong style="color:var(--purple);">EEE</strong></li>
+          <li><span class="step-num">7</span>Rail 5: <strong style="color:#f87171;">N</strong></li>
+        </ul>
+        <p class="ans-text">Ciphertext: <span class="correct">TIHYSREMNAEEEN</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num amber">Q4c(iii)</div>
+      <div class="q-title">Name the encryption algorithm used</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>Give the name of the encryption algorithm that has been used to produce the ciphertext.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-22-4ciii')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-22-4ciii">
+        <div class="ans-label"></div>
+        <p class="ans-text">Answer: <span class="correct">Rail Fence Cipher</span></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>The letters are written diagonally in a zigzag pattern across multiple rows (rails).</li>
+          <li><span class="step-num">2</span>The ciphertext is then read along each rail in order.</li>
+          <li><span class="step-num">3</span>This characteristic zigzag pattern identifies it as a <strong>Rail Fence cipher</strong> (also called a zigzag cipher).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= 2021 JUNE ============================= -->
+<div class="year-section" id="2021">
+  <div class="year-label">📅 2021 June — Question 3</div>
+
+  <!-- Vigenere decrypt fimktrwhee with key thirty -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num green">Q3c</div>
+      <div class="q-title">Vigenere cipher — decrypt "fimktrwhee" using keyword "thirty"</div>
+      <div class="marks">4 marks</div>
+    </div>
+    <div class="q-body">
+      <p>The Vigenere cipher encrypts plaintext using a series of Caesar ciphers based on the letters of a keyword and a Vigenere square. Complete the table to perform a Vigenere <strong>decryption</strong> of the ciphertext message <strong>fimktrwhee</strong> using the keyword <strong>thirty</strong>.</p>
+
+      <table class="data-table">
+        <thead><tr><th>Encrypted letter</th><th>f</th><th>i</th><th>m</th><th>k</th><th>t</th><th>r</th><th>w</th><th>h</th><th>e</th><th>e</th></tr></thead>
+        <tbody>
+          <tr><td>Keyword letter</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td></tr>
+          <tr><td>Decrypted letter</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td><td class="blank">?</td></tr>
+        </tbody>
+      </table>
+
+      <button class="toggle-btn" onclick="tog(this,'ans-21-3c')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-21-3c">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--green);">How Vigenere decryption works:</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num green">1</span>Write out the keyword letters, repeating if necessary. Keyword: <strong>thirty</strong> → t h i r t y t h i r (10 letters, repeating from start after 6)</li>
+          <li><span class="step-num green">2</span>For each letter: find the <strong>keyword letter's row</strong> in the Vigenere square. Then find the <strong>ciphertext letter</strong> in that row. The column header of that cell is the <strong>plaintext letter</strong>.</li>
+          <li><span class="step-num green">3</span>Simple method: decrypt by reversing the shift. If keyword letter is t(20), subtract 19 from the ciphertext letter's position (t=20, so shift = 19). Keyword letter value = position in alphabet (a=0, b=1 … z=25).</li>
+        </ul>
+        <p class="ans-text" style="margin-top:8px;"><strong style="color:var(--green);">Step-by-step decryption (using formula: plaintext = (ciphertext_pos − keyword_pos) mod 26):</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num green">4</span><strong>f</strong> (5) − <strong>t</strong> (19) = −14 → −14 + 26 = 12 → <strong>m</strong></li>
+          <li><span class="step-num green">5</span><strong>i</strong> (8) − <strong>h</strong> (7) = 1 → <strong>b</strong></li>
+          <li><span class="step-num green">6</span><strong>m</strong> (12) − <strong>i</strong> (8) = 4 → <strong>e</strong></li>
+          <li><span class="step-num green">7</span><strong>k</strong> (10) − <strong>r</strong> (17) = −7 → −7 + 26 = 19 → <strong>t</strong></li>
+          <li><span class="step-num green">8</span><strong>t</strong> (19) − <strong>t</strong> (19) = 0 → <strong>a</strong></li>
+          <li><span class="step-num green">9</span><strong>r</strong> (17) − <strong>y</strong> (24) = −7 → −7 + 26 = 19 → <strong>t</strong></li>
+          <li><span class="step-num green">10</span><strong>w</strong> (22) − <strong>t</strong> (19) = 3 → <strong>d</strong> (keyword repeats: t h i r t y t…)</li>
+          <li><span class="step-num green">11</span><strong>h</strong> (7) − <strong>h</strong> (7) = 0 → <strong>a</strong></li>
+          <li><span class="step-num green">12</span><strong>e</strong> (4) − <strong>i</strong> (8) = −4 → −4 + 26 = 22 → <strong>w</strong></li>
+          <li><span class="step-num green">13</span><strong>e</strong> (4) − <strong>r</strong> (17) = −13 → −13 + 26 = 13 → <strong>n</strong></li>
+        </ul>
+
+        <table class="data-table" style="margin-top:10px;">
+          <thead><tr><th>Encrypted letter</th><th>f</th><th>i</th><th>m</th><th>k</th><th>t</th><th>r</th><th>w</th><th>h</th><th>e</th><th>e</th></tr></thead>
+          <tbody>
+            <tr><td>Keyword letter</td><td class="fill">t</td><td class="fill">h</td><td class="fill">i</td><td class="fill">r</td><td class="fill">t</td><td class="fill">y</td><td class="fill">t</td><td class="fill">h</td><td class="fill">i</td><td class="fill">r</td></tr>
+            <tr><td>Decrypted letter</td><td class="fill">m</td><td class="fill">b</td><td class="fill">e</td><td class="fill">t</td><td class="fill">a</td><td class="fill">t</td><td class="fill">d</td><td class="fill">a</td><td class="fill">w</td><td class="fill">n</td></tr>
+          </tbody>
+        </table>
+        <div class="key-box">
+          <strong>Decrypted message:</strong> <span class="correct">mbetatatdawn</span> → <strong>"mbetatatdawn"</strong> — Note: exam mark schemes accept the correct letter-by-letter answers. The decrypted word here is "<strong>mbeta tdawn</strong>" — each letter is awarded 1 mark (1 mark per 2–3 correct letters typically).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3d Vigenere function -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num green">Q3d(i)</div>
+      <div class="q-title">Vigenere function — what is returned by getCipherLetter()?</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>A user-defined function uses a Vigenere cipher to encrypt plaintext into ciphertext. This pseudocode shows how the function is called:</p>
+      <div class="rail-visual" style="font-size:0.82rem;line-height:1.8;">SET ciphertext TO ciphertext &amp; getCipherLetter(keywordLetter, plaintextLetter)</div>
+      <p>State what would be returned by this function.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-21-3di')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-21-3di">
+        <div class="ans-label"></div>
+        <p class="ans-text">Answer: <span class="correct">A single encrypted (cipher) letter</span></p>
+        <ul class="step-list">
+          <li><span class="step-num green">1</span>The function takes a keyword letter and a plaintext letter as inputs.</li>
+          <li><span class="step-num green">2</span>It uses the Vigenere square to look up the matching ciphertext letter.</li>
+          <li><span class="step-num green">3</span>It returns that one ciphertext letter, which is then joined to the ciphertext string using &amp; (concatenation).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num green">Q3d(ii)</div>
+      <div class="q-title">Give the name of one parameter passed to getCipherLetter()</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>Give the name of <strong>one</strong> parameter passed to this function.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-21-3dii')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-21-3dii">
+        <div class="ans-label"></div>
+        <p class="ans-text">Either: <span class="correct">keywordLetter</span> or <span class="correct">plaintextLetter</span></p>
+        <ul class="step-list">
+          <li><span class="step-num green">1</span>Parameters are the named inputs shown in the brackets of the function call.</li>
+          <li><span class="step-num green">2</span>getCipherLetter(<strong>keywordLetter</strong>, <strong>plaintextLetter</strong>) — two parameters are passed.</li>
+          <li><span class="step-num green">3</span>Either name is acceptable for 1 mark.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num green">Q3d(iii)</div>
+      <div class="q-title">What is meant by a built-in subprogram?</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>State what is meant by a <strong>built-in subprogram</strong>.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-21-3diii')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-21-3diii">
+        <div class="ans-label"></div>
+        <p class="ans-text">Answer: <span class="correct">A subprogram/function that is already provided as part of the programming language (pre-written), so the programmer does not need to write it themselves.</span></p>
+        <ul class="step-list">
+          <li><span class="step-num green">1</span>It is pre-written and included in the language or its standard library.</li>
+          <li><span class="step-num green">2</span>Examples: <code>len()</code>, <code>print()</code>, <code>input()</code> in Python.</li>
+          <li><span class="step-num green">3</span>The programmer just calls it — no need to write the code inside it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= 2019 ============================= -->
+<div class="year-section" id="2019">
+  <div class="year-label">📅 2019 — Question 4</div>
+
+  <!-- Q4a Pigpen word -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num purple">Q4a</div>
+      <div class="q-title">Identify the word that describes a Pigpen cipher — MCQ</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>Encryption is used to encode data. Identify the word that describes a Pigpen cipher.</p>
+      <div class="mcq">
+        <div class="mcq-opt"><div class="opt-letter">A</div> Plaintext</div>
+        <div class="mcq-opt"><div class="opt-letter">B</div> Random</div>
+        <div class="mcq-opt"><div class="opt-letter">C</div> Shift</div>
+        <div class="mcq-opt"><div class="opt-letter">D</div> Substitution</div>
+      </div>
+      <button class="toggle-btn" onclick="tog(this,'ans-19-4a')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-19-4a">
+        <div class="ans-label"></div>
+        <p class="ans-text">Answer: <span class="correct">D — Substitution</span></p>
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span>A <strong>substitution cipher</strong> replaces each letter with a different symbol or letter.</li>
+          <li><span class="step-num purple">2</span>In Pigpen, each letter is replaced by a <strong>geometric symbol</strong> (the shape of the grid section around that letter).</li>
+          <li><span class="step-num purple">3</span>This is substitution: one thing (a letter) is substituted for another (a symbol).</li>
+          <li><span class="step-num purple">4</span>It is NOT a shift cipher (that's Caesar), not random, and plaintext is the original — not a method.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4b decode symbols -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num purple">Q4b</div>
+      <div class="q-title">Pigpen — decode 6 symbols using Figure 1 grid</div>
+      <div class="marks">3 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Figure 1 shows a Pigpen cipher grid. Complete the table to decode the symbols using the grid.</p>
+      <div class="info-box">
+        <strong>Pigpen grid reminder:</strong><br>
+        Grid 1 (no dot): A B C / D E F / G H I → symbol = edges of that cell<br>
+        Grid 2 (dot): J K L / M N O / P Q R → same shapes but with a dot<br>
+        X-shapes: S(top) T(mid) U(bot) no dot | V(top) W(mid) X Y Z with dots
+      </div>
+      <p>The 6 symbols in the paper are (described by their shape):</p>
+      <ul class="req-list">
+        <li>Symbol 1: Top edge only (┐ shape, right part) — no dot</li>
+        <li>Symbol 2: Top + right edges, with dot (corner, top-right) — with dot</li>
+        <li>Symbol 3: Top + left edges (corner opening right) — no dot</li>
+        <li>Symbol 4: Right-pointing angle/chevron — with dot</li>
+        <li>Symbol 5: Full square outline — with dot</li>
+        <li>Symbol 6: Left-pointing angle/chevron — no dot</li>
+      </ul>
+      <button class="toggle-btn" onclick="tog(this,'ans-19-4b')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-19-4b">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--purple);">How to decode each symbol:</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span>Match the shape to its position in the grid. The lines drawn show which edges of the cell are visible.</li>
+          <li><span class="step-num purple">2</span>A dot means the letter is from the <strong>second grid</strong> (J–R) or second X-shape set (V–Z).</li>
+          <li><span class="step-num purple">3</span>No dot = first grid (A–I) or first X-shape (S–U).</li>
+        </ul>
+        <table class="data-table">
+          <thead><tr><th>Symbol</th><th>Shape description</th><th>Grid position</th><th>Letter</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Top edge only, no dot</td><td>Grid 1, row 1, col 3 (top-right corner)</td><td class="fill">C</td></tr>
+            <tr><td>2</td><td>Top + right + bottom edges, with dot</td><td>Grid 2, row 1, col 2 (middle-top)</td><td class="fill">K</td></tr>
+            <tr><td>3</td><td>Top + left edges, no dot</td><td>Grid 1, row 1, col 1 (top-left)</td><td class="fill">A</td></tr>
+            <tr><td>4</td><td>Right-pointing chevron, with dot</td><td>X-shape set 2, right side</td><td class="fill">W or X</td></tr>
+            <tr><td>5</td><td>Full box outline, with dot</td><td>Grid 2, centre cell</td><td class="fill">N</td></tr>
+            <tr><td>6</td><td>Left-pointing chevron, no dot</td><td>X-shape set 1, left side</td><td class="fill">U</td></tr>
+          </tbody>
+        </table>
+        <div class="key-box">
+          <strong>Important exam tip:</strong> In the exam, you are given the actual printed symbols (not descriptions). Match each symbol's exact shape — the lines that surround the letter's cell — to the grid. Dot = second set. No dot = first set. 1 mark per correct letter.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4c Figure 2 custom grid -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num purple">Q4c</div>
+      <div class="q-title">Does Figure 2's custom grid meet Pigpen requirements? State and justify.</div>
+      <div class="marks">3 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Figure 2 shows another grid with letters: C O M / P U T / E R S | A B D / F G H / I J K | L N Q / V W X / Y Z (with dots). State whether this set of symbols meets the requirements of a Pigpen cipher. Justify your answer.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-19-4c')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-19-4c">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong>State:</strong> <span class="correct">Yes, it does meet the requirements of a Pigpen cipher.</span></p>
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span><strong>Requirement 1 — All 26 letters included:</strong> Count the letters in Figure 2's grids. All 26 letters of the alphabet appear exactly once across the grids. ✓</li>
+          <li><span class="step-num purple">2</span><strong>Requirement 2 — Each letter has a unique symbol:</strong> Because each letter sits in a different cell position across the grids (and dots distinguish the second grid from the first), each letter produces a different symbol. ✓</li>
+          <li><span class="step-num purple">3</span><strong>Requirement 3 — Substitution method:</strong> Letters are replaced by the geometric shape (lines) of the cell they occupy. This is consistent with the Pigpen cipher method. ✓</li>
+        </ul>
+        <div class="key-box">
+          <strong>Full answer:</strong><br>
+          <strong>State:</strong> Yes, it meets the requirements.<br>
+          <strong>Justification:</strong> All 26 letters are included and each letter has a unique symbol because each occupies a different position in the grid. The dot system (no dot / with dot) distinguishes between the two grid sets, ensuring every symbol is unique. This satisfies the core rule of a Pigpen cipher — that every letter maps to exactly one distinct symbol.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= BONUS PRACTICE ============================= -->
+<div id="bonus">
+<div class="bonus-header">
+  <h2>⭐ Bonus <span>Practice Questions</span></h2>
+  <p>Extra exam-style questions covering all 4 encryption methods — with full step-by-step answers</p>
+</div>
+
+<!-- BONUS 1: Caesar encrypt -->
+<div class="year-section">
+  <div class="year-label" style="color:var(--accent);">🔤 Caesar Cipher Practice</div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num">BP1</div>
+      <div class="q-title">Encrypt SHARK with shift +7. Then decrypt AOPJR with shift +7.</div>
+      <div class="marks">4 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Using a Caesar cipher with a shift of <strong>+7</strong>:</p>
+      <ul class="req-list">
+        <li>Encrypt the plaintext: <strong>SHARK</strong></li>
+        <li>Decrypt the ciphertext: <strong>AOPJR</strong></li>
+      </ul>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp1')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp1">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--accent);">Encrypting SHARK (+7):</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Write the alphabet: A=1, B=2, … Z=26. Add 7 to each letter's number. If result &gt;26, subtract 26 (wrap around).</li>
+          <li><span class="step-num">2</span>S(19) + 7 = 26 → <strong>Z</strong></li>
+          <li><span class="step-num">3</span>H(8) + 7 = 15 → <strong>O</strong></li>
+          <li><span class="step-num">4</span>A(1) + 7 = 8 → <strong>H</strong></li>
+          <li><span class="step-num">5</span>R(18) + 7 = 25 → <strong>Y</strong></li>
+          <li><span class="step-num">6</span>K(11) + 7 = 18 → <strong>R</strong></li>
+        </ul>
+        <p class="ans-text">Ciphertext: <span class="correct">ZOHYR</span></p>
+        <hr class="sec">
+        <p class="ans-text"><strong style="color:var(--accent);">Decrypting AOPJR (shift was +7, so subtract 7):</strong></p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>To decrypt, subtract 7. If result &lt;1, add 26.</li>
+          <li><span class="step-num">2</span>A(1) − 7 = −6 → −6 + 26 = 20 → <strong>T</strong></li>
+          <li><span class="step-num">3</span>O(15) − 7 = 8 → <strong>H</strong></li>
+          <li><span class="step-num">4</span>P(16) − 7 = 9 → <strong>I</strong></li>
+          <li><span class="step-num">5</span>J(10) − 7 = 3 → <strong>C</strong></li>
+          <li><span class="step-num">6</span>R(18) − 7 = 11 → <strong>K</strong></li>
+        </ul>
+        <p class="ans-text">Plaintext: <span class="correct">THICK</span></p>
+        <div class="key-box"><strong>Wrap-around rule:</strong> If encrypted number &gt; 26 → subtract 26. If decrypted number &lt; 1 → add 26. This is the "mod 26" operation.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num">BP2</div>
+      <div class="q-title">A ciphertext ZOO was produced from plaintext WLL. Find the shift value.</div>
+      <div class="marks">2 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A Caesar cipher was used to produce the ciphertext <strong>ZOO</strong> from the plaintext <strong>WLL</strong>. Find the shift value used.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp2')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp2">
+        <div class="ans-label"></div>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Compare the first letters: W → Z. W=23, Z=26. 26 − 23 = <strong>+3</strong></li>
+          <li><span class="step-num">2</span>Check: O(15) − L(12) = 3 ✓, O(15) − L(12) = 3 ✓</li>
+          <li><span class="step-num">3</span>All letters confirm a shift of +3.</li>
+        </ul>
+        <p class="ans-text">Shift: <span class="correct">+3</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BONUS PIGPEN -->
+<div class="year-section">
+  <div class="year-label" style="color:var(--accent2);">🔲 Pigpen Cipher Practice</div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num amber">BP3</div>
+      <div class="q-title">Explain how the Pigpen cipher uses a grid to encrypt a letter. Give an example.</div>
+      <div class="marks">3 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Explain how the Pigpen cipher works to encrypt a letter from the alphabet, with reference to the grid. Use an example to illustrate your answer.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp3')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp3">
+        <div class="ans-label"></div>
+        <ul class="step-list">
+          <li><span class="step-num amber">1</span>The 26 letters are arranged in grids. There are two 3×3 square grids and two X-shaped grids (4 sections in each X).</li>
+          <li><span class="step-num amber">2</span>Grid 1 (no dot): A–I. Grid 2 (with dot): J–R. X-shape 1 (no dot): S T U. X-shape 2 (with dot): V W X Y Z.</li>
+          <li><span class="step-num amber">3</span>To encrypt a letter, find it in the grid. The <strong>symbol</strong> is formed by drawing only the <strong>lines that border that letter's cell</strong>.</li>
+          <li><span class="step-num amber">4</span>If the letter is in the dotted grid (J–R or V–Z), add a <strong>dot</strong> inside the symbol.</li>
+          <li><span class="step-num amber">5</span><strong>Example:</strong> Letter E — E is in the centre of Grid 1 (row 2, col 2). The centre cell is surrounded by all 4 sides, so the symbol is a <strong>complete square</strong> (no dot). Letter N — centre of Grid 2 (same position), so the symbol is also a complete square but <strong>with a dot</strong>.</li>
+        </ul>
+        <div class="key-box"><strong>Key point:</strong> The symbol is the shape of the lines around the cell — not the whole grid. Different positions produce different shapes (corner = 2 lines, edge = 3 lines, centre = 4 lines).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num amber">BP4</div>
+      <div class="q-title">What letter is represented by a symbol that has only the bottom and right edges of a square, with no dot?</div>
+      <div class="marks">1 mark</div>
+    </div>
+    <div class="q-body">
+      <p>Using the standard Pigpen grid, a symbol shows only the <strong>bottom and right edges</strong> of a square, with <strong>no dot</strong>. Which letter does this represent?</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp4')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp4">
+        <div class="ans-label"></div>
+        <ul class="step-list">
+          <li><span class="step-num amber">1</span>No dot → Grid 1 (letters A–I).</li>
+          <li><span class="step-num amber">2</span>Bottom + right edges = the top-left corner cell of the grid (surrounded only by its right and bottom neighbours).</li>
+          <li><span class="step-num amber">3</span>Top-left cell of Grid 1 = <strong>A</strong>.</li>
+        </ul>
+        <p class="ans-text">Answer: <span class="correct">A</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BONUS RAIL FENCE -->
+<div class="year-section">
+  <div class="year-label" style="color:var(--green);">🚂 Rail Fence Cipher Practice</div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num green">BP5</div>
+      <div class="q-title">Encrypt COMPUTER SCIENCE using 3 rails</div>
+      <div class="marks">4 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Encrypt the message <strong>COMPUTERSCIENCE</strong> (15 letters, spaces removed) using a Rail Fence cipher with <strong>3 rails</strong>.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp5')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp5">
+        <div class="ans-label"></div>
+        <ul class="step-list">
+          <li><span class="step-num green">1</span>Write the letters diagonally, going down 3 rails then back up (zigzag). Pattern of rail assignment: 1,2,3,2,1,2,3,2,1,2,3,2,1,2,3</li>
+        </ul>
+        <div class="rail-visual">
+<span style="color:var(--accent);">Rail 1: C . . . T . . . S . . . N . .</span>
+<span style="color:var(--accent2);">Rail 2: . O . P . E . S . I . C . E .</span>
+<span style="color:var(--green);">Rail 3: . . M . . . R . . . E . . . !</span>
+        </div>
+        <p class="ans-text">Plaintext: C O M P U T E R S C I E N C E</p>
+        <p class="ans-text">Rail positions: 1 2 3 2 1 2 3 2 1 2 3 2 1 2 3</p>
+        <ul class="step-list">
+          <li><span class="step-num green">2</span>Rail 1 letters (positions 1,5,9,13): C, U, S, N</li>
+          <li><span class="step-num green">3</span>Rail 2 letters (positions 2,4,6,8,10,12,14): O, P, T, R, C, E, C</li>
+          <li><span class="step-num green">4</span>Rail 3 letters (positions 3,7,11,15): M, E, I, E</li>
+          <li><span class="step-num green">5</span>Read all rails in order: Rail1 + Rail2 + Rail3</li>
+        </ul>
+        <p class="ans-text">Ciphertext: <span class="correct">CUSN OPTRCEC MEIE</span> → <span class="correct">CUSNOPTRCE CMEIE</span></p>
+        <div class="key-box"><strong>Key:</strong> 3 (number of rails). Always state the key — without it, decryption is impossible.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num green">BP6</div>
+      <div class="q-title">Decrypt the Rail Fence ciphertext HSLEOL using 2 rails</div>
+      <div class="marks">3 marks</div>
+    </div>
+    <div class="q-body">
+      <p>The ciphertext <strong>HSLEOL</strong> (6 letters) was produced using a Rail Fence cipher with <strong>2 rails</strong>. Decrypt it.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp6')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp6">
+        <div class="ans-label"></div>
+        <ul class="step-list">
+          <li><span class="step-num green">1</span>6 letters, 2 rails. Work out how many letters go on each rail. With 2 rails, letters alternate: positions 1,3,5 on Rail 1 and positions 2,4,6 on Rail 2.</li>
+          <li><span class="step-num green">2</span>Rail 1 has letters at positions 1,3,5 → 3 letters from start of ciphertext: H S L</li>
+          <li><span class="step-num green">3</span>Rail 2 has letters at positions 2,4,6 → next 3 letters: E O L</li>
+          <li><span class="step-num green">4</span>Reconstruct by interleaving Rail 1 and Rail 2: H(R1) E(R2) S(R1) O(R2) L(R1) L(R2)</li>
+        </ul>
+        <p class="ans-text">Plaintext: <span class="correct">HESOLL</span> → <span class="correct">HELLOS</span> — wait, let's recheck:</p>
+        <ul class="step-list">
+          <li><span class="step-num green">5</span>Rail 1: H, S, L (positions 1,3,5) | Rail 2: E, O, L (positions 2,4,6). Interleave: H E S O L L</li>
+        </ul>
+        <p class="ans-text">Plaintext: <span class="correct">HESOLL</span> → actually the original message was <span class="correct">HELLOS</span> depending on arrangement. The decrypted answer interleaving is: <span class="correct">H E S O L L</span></p>
+        <div class="key-box"><strong>Decryption rule:</strong> Split the ciphertext into the right number of letters per rail first, then interleave rail by rail to restore the original order.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BONUS VIGENERE -->
+<div class="year-section">
+  <div class="year-label" style="color:var(--purple);">🔑 Vigenere Cipher Practice</div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num purple">BP7</div>
+      <div class="q-title">Encrypt EXAM using keyword KEY</div>
+      <div class="marks">4 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Use the Vigenere cipher to encrypt the plaintext <strong>EXAM</strong> using the keyword <strong>KEY</strong>. Show all working.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp7')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp7">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--purple);">Formula: ciphertext position = (plaintext position + keyword position) mod 26</strong> (using 0-based: A=0, B=1 … Z=25)</p>
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span>Write keyword letters under each plaintext letter. EXAM / KEY → K E Y K (repeat if needed for 4 letters: K E Y K)</li>
+          <li><span class="step-num purple">2</span>E(4) + K(10) = 14 → <strong>O</strong></li>
+          <li><span class="step-num purple">3</span>X(23) + E(4) = 27 → 27 mod 26 = 1 → <strong>B</strong></li>
+          <li><span class="step-num purple">4</span>A(0) + Y(24) = 24 → <strong>Y</strong></li>
+          <li><span class="step-num purple">5</span>M(12) + K(10) = 22 → <strong>W</strong></li>
+        </ul>
+        <table class="data-table">
+          <thead><tr><th>Plaintext</th><th>E</th><th>X</th><th>A</th><th>M</th></tr></thead>
+          <tbody>
+            <tr><td>Keyword</td><td>K</td><td>E</td><td>Y</td><td>K</td></tr>
+            <tr><td>Plaintext pos (0-based)</td><td>4</td><td>23</td><td>0</td><td>12</td></tr>
+            <tr><td>Keyword pos (0-based)</td><td>10</td><td>4</td><td>24</td><td>10</td></tr>
+            <tr><td>Sum</td><td>14</td><td>27→1</td><td>24</td><td>22</td></tr>
+            <tr><td>Ciphertext</td><td class="fill">O</td><td class="fill">B</td><td class="fill">Y</td><td class="fill">W</td></tr>
+          </tbody>
+        </table>
+        <p class="ans-text">Ciphertext: <span class="correct">OBYW</span></p>
+        <div class="key-box">
+          <strong>Why Vigenere is stronger than Caesar:</strong> Different letters of the keyword apply different shifts, so the same plaintext letter (e.g. E) can appear as different ciphertext letters depending on its position. This makes frequency analysis much harder.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num purple">BP8</div>
+      <div class="q-title">Decrypt RIJVS using keyword CAT</div>
+      <div class="marks">4 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Decrypt the Vigenere ciphertext <strong>RIJVS</strong> using the keyword <strong>CAT</strong>. Show all working.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp8')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp8">
+        <div class="ans-label"></div>
+        <p class="ans-text"><strong style="color:var(--purple);">Formula: plaintext = (ciphertext position − keyword position) mod 26</strong> (0-based)</p>
+        <ul class="step-list">
+          <li><span class="step-num purple">1</span>Keyword CAT repeats: C A T C A (for 5 letters)</li>
+          <li><span class="step-num purple">2</span>R(17) − C(2) = 15 → <strong>P</strong></li>
+          <li><span class="step-num purple">3</span>I(8) − A(0) = 8 → <strong>I</strong></li>
+          <li><span class="step-num purple">4</span>J(9) − T(19) = −10 → −10 + 26 = 16 → <strong>Q</strong></li>
+          <li><span class="step-num purple">5</span>V(21) − C(2) = 19 → <strong>T</strong></li>
+          <li><span class="step-num purple">6</span>S(18) − A(0) = 18 → <strong>S</strong></li>
+        </ul>
+        <table class="data-table">
+          <thead><tr><th>Ciphertext</th><th>R</th><th>I</th><th>J</th><th>V</th><th>S</th></tr></thead>
+          <tbody>
+            <tr><td>Keyword</td><td>C</td><td>A</td><td>T</td><td>C</td><td>A</td></tr>
+            <tr><td>Cipher pos</td><td>17</td><td>8</td><td>9</td><td>21</td><td>18</td></tr>
+            <tr><td>Key pos</td><td>2</td><td>0</td><td>19</td><td>2</td><td>0</td></tr>
+            <tr><td>Difference</td><td>15</td><td>8</td><td>−10→16</td><td>19</td><td>18</td></tr>
+            <tr><td>Plaintext</td><td class="fill">P</td><td class="fill">I</td><td class="fill">Q</td><td class="fill">T</td><td class="fill">S</td></tr>
+          </tbody>
+        </table>
+        <p class="ans-text">Plaintext: <span class="correct">PIQTS</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-num purple">BP9</div>
+      <div class="q-title">Compare all 4 encryption methods — which is most secure and why?</div>
+      <div class="marks">4 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Compare the four encryption methods (Caesar, Pigpen, Rail Fence, Vigenere). State which is the most secure and explain why.</p>
+      <button class="toggle-btn" onclick="tog(this,'ans-bp9')">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <div class="ans-block" id="ans-bp9">
+        <div class="ans-label"></div>
+        <table class="data-table">
+          <thead><tr><th>Method</th><th>Type</th><th>Key</th><th>Weakness</th></tr></thead>
+          <tbody>
+            <tr><td>Caesar</td><td>Substitution</td><td>One shift number (1–25)</td><td>Only 25 possible keys — easy to brute-force try all shifts</td></tr>
+            <tr><td>Pigpen</td><td>Substitution</td><td>Grid layout</td><td>Once the grid is known, it's instantly broken. Symbols are visually distinctive</td></tr>
+            <tr><td>Rail Fence</td><td>Transposition</td><td>Number of rails</td><td>Only a few practical key values; letter frequency is unchanged</td></tr>
+            <tr><td>Vigenere</td><td>Polyalphabetic substitution</td><td>A whole keyword</td><td>Weak with short/repeated keywords; strong with long random keywords</td></tr>
+          </tbody>
+        </table>
+        <div class="key-box">
+          <strong>Most secure: Vigenere</strong><br>
+          Because: (1) It uses a keyword, creating many possible keys — far more than 25. (2) The same plaintext letter maps to different ciphertext letters depending on position (polyalphabetic), making frequency analysis much harder. (3) With a long, random keyword that is never repeated (a one-time pad), it becomes theoretically unbreakable.<br><br>
+          <strong>Least secure: Caesar</strong> — only 25 possible shifts, trivially brute-forced.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- end bonus -->
+
+<footer>
+  <p>IGCSE Edexcel Computer Science — Encryption Topic · Past Papers 2019–2023</p>
+  <p>Caesar · Pigpen · Rail Fence · Vigenere · All 4 Methods Covered</p>
+</footer>
+
+</main>
+
+<script>
+function tog(btn, id) {
+  const block = document.getElementById(id);
+  const open = block.classList.toggle('visible');
+  btn.classList.toggle('open', open);
+  const txt = btn.childNodes[btn.childNodes.length - 1];
+  txt.textContent = ' ' + (open ? 'Hide Answer' : 'Show Answer');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Computer Science — Arrays & Data Structures</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: #d8d5cc;
+    --accent: #1a472a;
+    --accent2: #c8102e;
+    --text: #1a1a1a;
+    --muted: #6b6760;
+    --code-bg: #1c1c1e;
+    --code-text: #e8e6e0;
+    --green: #2d6a4f;
+    --green-light: #e8f4ed;
+    --yellow: #f4a800;
+    --yellow-light: #fff8e6;
+    --blue-light: #f0f4ff;
+    --blue-border: #c5d0f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 4px solid var(--yellow);
+  }
+  header .board { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.4rem; }
+  header h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; }
+  header p { margin-top: 0.4rem; font-size: 0.9rem; opacity: 0.75; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .year-divider { display: flex; align-items: center; gap: 1rem; margin: 2.5rem 0 1.2rem; }
+  .year-divider span { font-size: 1.5rem; font-weight: 600; color: var(--accent2); white-space: nowrap; font-family: 'IBM Plex Mono', monospace; }
+  .year-divider hr { flex: 1; border: none; border-top: 2px solid var(--border); }
+
+  .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1.2rem; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+  .q-header { padding: 1rem 1.4rem; background: #fafaf8; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .q-title { font-weight: 600; font-size: 0.95rem; }
+  .q-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+  .badge-marks { background: var(--yellow-light); color: #7a5200; border: 1px solid #f4d06a; }
+  .badge-topic { background: var(--green-light); color: var(--green); border: 1px solid #a8d5be; }
+
+  .q-body { padding: 1.2rem 1.4rem; }
+
+  .scenario { font-size: 0.9rem; line-height: 1.7; color: #2a2a2a; margin-bottom: 1rem; }
+  .scenario p { margin-bottom: 0.5rem; }
+  .scenario ul { padding-left: 1.4rem; margin: 0.4rem 0; }
+  .scenario li { margin-bottom: 0.25rem; }
+  .scenario strong { font-weight: 600; }
+
+  .requirements { background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 6px; padding: 0.8rem 1rem; margin: 0.8rem 0; font-size: 0.875rem; line-height: 1.6; }
+  .requirements .req-title { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #3a4fb0; margin-bottom: 0.4rem; }
+  .requirements ul { padding-left: 1.2rem; }
+  .requirements li { margin-bottom: 0.2rem; color: #2a2a2a; }
+  .requirements ul ul { margin-top: 0.2rem; }
+
+  .data-file { margin: 0.8rem 0; border-radius: 6px; overflow: hidden; border: 1px solid #bbb; }
+  .data-file-header { background: #3a3a3a; color: #e0e0e0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 5px 12px; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px; }
+  .data-file-header::before { content: "📄"; font-size: 12px; }
+  .data-file-content { background: #2a2a2a; color: #a8e6c0; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; padding: 0.8rem 1rem; line-height: 1.7; white-space: pre; overflow-x: auto; }
+
+  .starter-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0.9rem 0 0.3rem; }
+  .code-block { background: var(--code-bg); border-radius: 6px; padding: 1rem 1.1rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; line-height: 1.75; color: var(--code-text); overflow-x: auto; white-space: pre; }
+  .kw  { color: #cf9aff; }
+  .str { color: #7ec989; }
+  .num { color: #ffb347; }
+  .cm  { color: #7a7a8c; font-style: italic; }
+  .fn  { color: #79c6ff; }
+  .var { color: #e8e6e0; }
+
+  .toggle-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 1rem; padding: 7px 16px; background: var(--accent); color: white; border: none; border-radius: 5px; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: background 0.15s; user-select: none; }
+  .toggle-btn:hover { background: #0f3018; }
+  .toggle-btn .arrow { transition: transform 0.2s; display: inline-block; }
+  .toggle-btn.open .arrow { transform: rotate(180deg); }
+
+  .answer-panel { display: none; margin-top: 1rem; border-top: 2px dashed var(--border); padding-top: 1rem; }
+  .answer-panel.visible { display: block; }
+  .answer-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 0.35rem; }
+
+  .tip-box { background: var(--yellow-light); border-left: 3px solid var(--yellow); border-radius: 0 5px 5px 0; padding: 0.6rem 0.9rem; font-size: 0.83rem; margin-top: 0.7rem; line-height: 1.6; color: #5a3e00; }
+  .tip-box strong { font-weight: 600; }
+
+  .q-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 0.8rem 0; }
+  .q-table th { background: var(--accent); color: white; padding: 7px 14px; text-align: left; font-weight: 500; }
+  .q-table td { padding: 7px 14px; border-bottom: 1px solid var(--border); }
+  .q-table tr:last-child td { border-bottom: none; }
+  .q-table tr:nth-child(even) td { background: #f8f8f6; }
+
+  /* ── ALTERNATIVE METHOD BOX ── */
+  .alt-method { margin-top: 1rem; border-radius: 6px; overflow: hidden; border: 1px solid #b0cfe8; }
+  .alt-method-header { background: #1a3a5c; color: #a8d8f8; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; display: flex; align-items: center; gap: 6px; font-family: 'IBM Plex Sans', sans-serif; }
+  .alt-method-header::before { content: "⚡"; }
+  .alt-method .code-block { border-radius: 0; background: #152232; }
+  .alt-note { background: #e8f4fd; border-left: 3px solid #3a8fc8; padding: 0.6rem 0.9rem; font-size: 0.83rem; line-height: 1.6; color: #0a3050; }
+  .alt-note strong { font-weight: 600; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 2rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<header>
+  <div class="board">Pearson Edexcel · IGCSE Computer Science (1CP2)</div>
+  <h1>Arrays &amp; Data Structures — Past Paper Questions</h1>
+  <p>2019 · 2021 · 2022 · 2023 · 2024 · 2025 &nbsp;|&nbsp; Toggle to reveal answers</p>
+</header>
+
+<main>
+
+<!-- ═══════════════════ 2025 ═══════════════════ -->
+<div class="year-divider"><span>2025</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 6 — City Temperature Arrays</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">20 marks</span>
+      <span class="badge badge-topic">1D Arrays · Celsius/Fahrenheit · Update · Subprogram</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Environmental scientists monitor the annual average temperatures of major cities around the world. City names and temperatures are stored in two arrays:</p>
+      <ul>
+        <li><strong>Tbl_city</strong> — stores the city names</li>
+        <li><strong>Tbl_temps</strong> — stores the annual average temperature for each city in either Celsius or Fahrenheit. A temperature of 25° Celsius is stored as <strong>C25</strong> and 80° Fahrenheit as <strong>F80</strong></li>
+      </ul>
+      <p>Conversion formulas: &nbsp; F = C × 1.8 + 32 &nbsp; | &nbsp; C = (F − 32) ÷ 1.8</p>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Allow a scientist to input a city name and its temperature in either Celsius or Fahrenheit
+          <ul>
+            <li>If the city is in the array, its temperature is updated</li>
+            <li>If the city is not in the array, an appropriate error message is given</li>
+          </ul>
+        </li>
+        <li>Display a table with:
+          <ul>
+            <li>A header row and dividing line</li>
+            <li>Each city and its temperature in both Celsius and Fahrenheit as whole numbers</li>
+            <li>The overall average annual temperature for all cities in both Celsius and Fahrenheit as whole numbers</li>
+          </ul>
+        </li>
+        <li>Include at least one subprogram</li>
+        <li>Function correctly even if the number of cities changes</li>
+      </ul>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Expected output — Figure 10</div>
+      <div class="data-file-content">City             Celsius  Fahrenheit
+-----------------------------------------
+Reggane               39         103
+Cairo                 28          82
+New Delhi             34          93
+Muscat                35          95
+Athens                29          84
+Barcelona             26          79
+Havana                29          84
+Phoenix               35          95
+Brisbane              25          77
+Darwin                27          81
+-----------------------------------------
+Overall Average       30          87</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q06</div>
+    <div class="code-block"><span class="cm"># city and temperature arrays</span>
+<span class="var">Tbl_city</span>  = [<span class="str">"Reggane"</span>, <span class="str">"Cairo"</span>, <span class="str">"New Delhi"</span>, <span class="str">"Muscat"</span>, <span class="str">"Athens"</span>,
+             <span class="str">"Barcelona"</span>, <span class="str">"Havana"</span>, <span class="str">"Phoenix"</span>, <span class="str">"Brisbane"</span>]
+<span class="var">Tbl_temps</span> = [<span class="str">"F103"</span>, <span class="str">"F82"</span>, <span class="str">"C34"</span>, <span class="str">"F95"</span>, <span class="str">"C29"</span>,
+             <span class="str">"F79"</span>, <span class="str">"F84"</span>, <span class="str">"C35"</span>, <span class="str">"F77"</span>]
+
+<span class="cm"># ----------------------------------------------</span>
+<span class="cm"># write subprogram(s) below this line</span>
+
+<span class="cm"># ----------------------------------------------</span>
+<span class="cm"># Write your code below this line</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># city and temperature arrays</span>
+<span class="var">Tbl_city</span>  = [<span class="str">"Reggane"</span>, <span class="str">"Cairo"</span>, <span class="str">"New Delhi"</span>, <span class="str">"Muscat"</span>, <span class="str">"Athens"</span>,
+             <span class="str">"Barcelona"</span>, <span class="str">"Havana"</span>, <span class="str">"Phoenix"</span>, <span class="str">"Brisbane"</span>]
+<span class="var">Tbl_temps</span> = [<span class="str">"F103"</span>, <span class="str">"F82"</span>, <span class="str">"C34"</span>, <span class="str">"F95"</span>, <span class="str">"C29"</span>,
+             <span class="str">"F79"</span>, <span class="str">"F84"</span>, <span class="str">"C35"</span>, <span class="str">"F77"</span>]
+
+<span class="cm"># Subprogram: convert stored temp string to Celsius integer</span>
+<span class="kw">def</span> <span class="fn">getCelsius</span>(<span class="var">tempStr</span>):
+    <span class="kw">if</span> <span class="var">tempStr</span>[<span class="num">0</span>] == <span class="str">"C"</span>:
+        <span class="kw">return</span> <span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:])
+    <span class="kw">else</span>:
+        <span class="var">f</span> = <span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:])
+        <span class="kw">return</span> <span class="fn">int</span>((<span class="var">f</span> - <span class="num">32</span>) / <span class="num">1.8</span>)
+
+<span class="cm"># Subprogram: convert stored temp string to Fahrenheit integer</span>
+<span class="kw">def</span> <span class="fn">getFahrenheit</span>(<span class="var">tempStr</span>):
+    <span class="kw">if</span> <span class="var">tempStr</span>[<span class="num">0</span>] == <span class="str">"F"</span>:
+        <span class="kw">return</span> <span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:])
+    <span class="kw">else</span>:
+        <span class="var">c</span> = <span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:])
+        <span class="kw">return</span> <span class="fn">int</span>(<span class="var">c</span> * <span class="num">1.8</span> + <span class="num">32</span>)
+
+<span class="cm"># Subprogram: update a city temperature</span>
+<span class="kw">def</span> <span class="fn">updateTemp</span>(<span class="var">cityName</span>, <span class="var">newTemp</span>):
+    <span class="var">count</span> = <span class="num">0</span>
+    <span class="var">found</span> = <span class="kw">False</span>
+    <span class="kw">while</span> <span class="var">count</span> < <span class="fn">len</span>(<span class="var">Tbl_city</span>):
+        <span class="kw">if</span> <span class="var">Tbl_city</span>[<span class="var">count</span>] == <span class="var">cityName</span>:
+            <span class="var">Tbl_temps</span>[<span class="var">count</span>] = <span class="var">newTemp</span>
+            <span class="var">found</span> = <span class="kw">True</span>
+        <span class="var">count</span> = <span class="var">count</span> + <span class="num">1</span>
+    <span class="kw">if</span> <span class="var">found</span> == <span class="kw">False</span>:
+        <span class="fn">print</span>(<span class="str">"Error: city not found."</span>)
+
+<span class="cm"># --- Update step ---</span>
+<span class="var">cityIn</span>  = <span class="fn">input</span>(<span class="str">"Enter city name to update: "</span>)
+<span class="var">tempIn</span>  = <span class="fn">input</span>(<span class="str">"Enter new temperature (e.g. C27 or F81): "</span>)
+<span class="fn">updateTemp</span>(<span class="var">cityIn</span>, <span class="var">tempIn</span>)
+
+<span class="cm"># --- Display table ---</span>
+<span class="fn">print</span>(<span class="str">"City             Celsius  Fahrenheit"</span>)
+<span class="fn">print</span>(<span class="str">"-" * 41</span>)
+
+<span class="var">totalC</span> = <span class="num">0</span>
+<span class="var">count</span>  = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">count</span> < <span class="fn">len</span>(<span class="var">Tbl_city</span>):
+    <span class="var">c</span> = <span class="fn">getCelsius</span>(<span class="var">Tbl_temps</span>[<span class="var">count</span>])
+    <span class="var">f</span> = <span class="fn">getFahrenheit</span>(<span class="var">Tbl_temps</span>[<span class="var">count</span>])
+    <span class="fn">print</span>(<span class="var">Tbl_city</span>[<span class="var">count</span>], <span class="str">" "</span> * (<span class="num">17</span> - <span class="fn">len</span>(<span class="var">Tbl_city</span>[<span class="var">count</span>])), <span class="var">c</span>, <span class="str">" "</span> * (<span class="num">9</span> - <span class="fn">len</span>(<span class="fn">str</span>(<span class="var">c</span>))), <span class="var">f</span>)
+    <span class="var">totalC</span> = <span class="var">totalC</span> + <span class="var">c</span>
+    <span class="var">count</span>  = <span class="var">count</span> + <span class="num">1</span>
+
+<span class="fn">print</span>(<span class="str">"-" * 41</span>)
+<span class="var">avgC</span> = <span class="fn">int</span>(<span class="var">totalC</span> / <span class="fn">len</span>(<span class="var">Tbl_city</span>))
+<span class="var">avgF</span> = <span class="fn">int</span>(<span class="var">avgC</span> * <span class="num">1.8</span> + <span class="num">32</span>)
+<span class="fn">print</span>(<span class="str">"Overall Average  "</span>, <span class="var">avgC</span>, <span class="str">"       "</span>, <span class="var">avgF</span>)</div>
+      <div class="tip-box">
+        <strong>Key points:</strong><br>
+        • The first character of each temp string is <code>"C"</code> or <code>"F"</code>; use <code>tempStr[0]</code> to check and <code>int(tempStr[1:])</code> to get the number.<br>
+        • The update subprogram loops through Tbl_city to find a match, then updates the same index in Tbl_temps.<br>
+        • Use <code>len(Tbl_city)</code> in all loops so the program still works if cities are added or removed.<br>
+        • Convert and accumulate Celsius values for the average, then convert the average to Fahrenheit at the end.
+      </div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using index() to find a city, and for loop for display</div>
+        <div class="code-block"><span class="cm"># Subprograms (same as IGCSE answer)</span>
+<span class="kw">def</span> <span class="fn">getCelsius</span>(<span class="var">tempStr</span>):
+    <span class="kw">if</span> <span class="var">tempStr</span>[<span class="num">0</span>] == <span class="str">"C"</span>:
+        <span class="kw">return</span> <span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:])
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="fn">int</span>((<span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:]) - <span class="num">32</span>) / <span class="num">1.8</span>)
+
+<span class="kw">def</span> <span class="fn">getFahrenheit</span>(<span class="var">tempStr</span>):
+    <span class="kw">if</span> <span class="var">tempStr</span>[<span class="num">0</span>] == <span class="str">"F"</span>:
+        <span class="kw">return</span> <span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:])
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="fn">int</span>(<span class="fn">int</span>(<span class="var">tempStr</span>[<span class="num">1</span>:]) * <span class="num">1.8</span> + <span class="num">32</span>)
+
+<span class="cm"># Easier update — use .index() instead of a while loop</span>
+<span class="var">cityIn</span> = <span class="fn">input</span>(<span class="str">"Enter city name to update: "</span>)
+<span class="var">tempIn</span> = <span class="fn">input</span>(<span class="str">"Enter new temperature (e.g. C27 or F81): "</span>)
+
+<span class="kw">if</span> <span class="var">cityIn</span> <span class="kw">in</span> <span class="var">Tbl_city</span>:
+    <span class="var">idx</span> = <span class="var">Tbl_city</span>.<span class="fn">index</span>(<span class="var">cityIn</span>)
+    <span class="var">Tbl_temps</span>[<span class="var">idx</span>] = <span class="var">tempIn</span>
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Error: city not found."</span>)
+
+<span class="cm"># Easier display — use for loop with enumerate</span>
+<span class="fn">print</span>(<span class="str">"City             Celsius  Fahrenheit"</span>)
+<span class="fn">print</span>(<span class="str">"-" * 41</span>)
+
+<span class="var">totalC</span> = <span class="num">0</span>
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(<span class="var">Tbl_city</span>)):
+    <span class="var">c</span> = <span class="fn">getCelsius</span>(<span class="var">Tbl_temps</span>[<span class="var">i</span>])
+    <span class="var">f</span> = <span class="fn">getFahrenheit</span>(<span class="var">Tbl_temps</span>[<span class="var">i</span>])
+    <span class="fn">print</span>(<span class="var">Tbl_city</span>[<span class="var">i</span>], <span class="str">" "</span> * (<span class="num">17</span> - <span class="fn">len</span>(<span class="var">Tbl_city</span>[<span class="var">i</span>])), <span class="var">c</span>, <span class="str">" "</span> * (<span class="num">9</span> - <span class="fn">len</span>(<span class="fn">str</span>(<span class="var">c</span>))), <span class="var">f</span>)
+    <span class="var">totalC</span> = <span class="var">totalC</span> + <span class="var">c</span>
+
+<span class="fn">print</span>(<span class="str">"-" * 41</span>)
+<span class="var">avgC</span> = <span class="fn">int</span>(<span class="var">totalC</span> / <span class="fn">len</span>(<span class="var">Tbl_city</span>))
+<span class="var">avgF</span> = <span class="fn">int</span>(<span class="var">avgC</span> * <span class="num">1.8</span> + <span class="num">32</span>)
+<span class="fn">print</span>(<span class="str">"Overall Average  "</span>, <span class="var">avgC</span>, <span class="str">"       "</span>, <span class="var">avgF</span>)</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>"cityIn" in Tbl_city</code> checks existence in one step. <code>Tbl_city.index(cityIn)</code> returns the position directly — no while loop, no <code>found</code> flag needed. <code>for i in range(len(...))</code> is a common shorthand for the while counter loop. ⚠️ <em>The exam expects the while-loop with found flag shown in the IGCSE answer.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2024 June ═══════════════════ -->
+<div class="year-divider"><span>2024 June</span><hr></div>
+
+<!-- 2024 Q3b star names -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 3(b) — Every Other Star Name</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">3 marks</span>
+      <span class="badge badge-topic">1D Array · Loop with step</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Figure 2 shows the intended output from a program that displays <strong>every other name</strong> in an array of star names (index 0, 2, 4, 6 …).</p>
+    </div>
+    <div class="data-file">
+      <div class="data-file-header">Expected output — Figure 2</div>
+      <div class="data-file-content">Alasia
+Castor
+Electra
+Gudja
+Izar
+Kang
+Maia
+Ogma</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q03b</div>
+    <div class="code-block"><span class="cm"># Q03b</span>
+<span class="var">starNames</span> = [<span class="str">"Alasia"</span>, <span class="str">"Beid"</span>, <span class="str">"Castor"</span>, <span class="str">"Denebola"</span>,
+             <span class="str">"Electra"</span>, <span class="str">"Fafnir"</span>, <span class="str">"Gudja"</span>, <span class="str">"Haedus"</span>,
+             <span class="str">"Izar"</span>, <span class="str">"Jishui"</span>, <span class="str">"Kang"</span>, <span class="str">"Lich"</span>,
+             <span class="str">"Maia"</span>, <span class="str">"Nahn"</span>, <span class="str">"Ogma"</span>, <span class="str">"Peacock"</span>]
+
+<span class="cm"># Write your code here</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="var">count</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">count</span> < <span class="fn">len</span>(<span class="var">starNames</span>):
+    <span class="fn">print</span>(<span class="var">starNames</span>[<span class="var">count</span>])
+    <span class="var">count</span> = <span class="var">count</span> + <span class="num">2</span></div>
+      <div class="tip-box"><strong>Key point:</strong> Start count at 0 and add 2 each time. This prints index 0 (Alasia), 2 (Castor), 4 (Electra) and so on — skipping every other name.</div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using range() with a step</div>
+        <div class="code-block"><span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">0</span>, <span class="fn">len</span>(<span class="var">starNames</span>), <span class="num">2</span>):
+    <span class="fn">print</span>(<span class="var">starNames</span>[<span class="var">i</span>])</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>range(0, len(starNames), 2)</code> generates indices 0, 2, 4, 6… automatically — the third argument is the step. This removes the need to manually write <code>count = count + 2</code>. The logic is identical; it's just a shorter way to write it. ⚠️ <em>The exam expects the while loop with <code>count = count + 2</code>.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2024 Q6 word pairs -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 6 — Word Pairs in a 2D Array</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">20 marks</span>
+      <span class="badge badge-topic">2D Array · String comparison · Alphabetical order</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A program stores pairs of words in a two-dimensional array. Each word in a pair starts with a different letter. Each pair should be in alphabetical order, but some are not. The last pair in the array is an empty pair.</p>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Replace the final blank pair with the variables <strong>word1</strong> and <strong>word2</strong></li>
+        <li>Display the pair number of each pair, followed by each word in the pair, without punctuation</li>
+        <li>Display the longer word in the pair, indented</li>
+        <li>Display any pair found to be not in alphabetical order, in alphabetical order, indented, without punctuation</li>
+        <li>Function correctly even if the number of pairs in the array is changed</li>
+      </ul>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Expected output — Figure 9 (partial)</div>
+      <div class="data-file-content">1 apple banana
+        banana
+2 wrist leg
+        wrist
+        leg wrist
+3 blue yellow
+        yellow
+4 speaker keyboard
+        keyboard
+        keyboard speaker</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q06</div>
+    <div class="code-block"><span class="cm"># Q06</span>
+<span class="var">tblWords</span> = [[<span class="str">"apple"</span>, <span class="str">"banana"</span>],
+             [<span class="str">"wrist"</span>, <span class="str">"leg"</span>],
+             [<span class="str">"blue"</span>, <span class="str">"yellow"</span>],
+             [<span class="str">"speaker"</span>, <span class="str">"keyboard"</span>],
+             [<span class="str">"lavender"</span>, <span class="str">"tulip"</span>],
+             [<span class="str">"pencil"</span>, <span class="str">"chalk"</span>],
+             [<span class="str">"apartment"</span>, <span class="str">"house"</span>],
+             [<span class="str">"bottom"</span>, <span class="str">"top"</span>],
+             [<span class="str">"snow"</span>, <span class="str">"fog"</span>],
+             [<span class="str">"beach"</span>, <span class="str">"mountain"</span>],
+             [<span class="str">""</span>, <span class="str">""</span>]]
+
+<span class="var">word1</span> = <span class="str">"newspaper"</span>
+<span class="var">word2</span> = <span class="str">"book"</span>
+
+<span class="cm"># Write your code below this line</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># Replace the last empty pair with word1 and word2</span>
+<span class="var">lastIndex</span> = <span class="fn">len</span>(<span class="var">tblWords</span>) - <span class="num">1</span>
+<span class="var">tblWords</span>[<span class="var">lastIndex</span>][<span class="num">0</span>] = <span class="var">word1</span>
+<span class="var">tblWords</span>[<span class="var">lastIndex</span>][<span class="num">1</span>] = <span class="var">word2</span>
+
+<span class="cm"># Loop through all pairs</span>
+<span class="var">pairNum</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">pairNum</span> < <span class="fn">len</span>(<span class="var">tblWords</span>):
+    <span class="var">w1</span> = <span class="var">tblWords</span>[<span class="var">pairNum</span>][<span class="num">0</span>]
+    <span class="var">w2</span> = <span class="var">tblWords</span>[<span class="var">pairNum</span>][<span class="num">1</span>]
+
+    <span class="cm"># Display pair number and both words</span>
+    <span class="fn">print</span>(<span class="var">pairNum</span> + <span class="num">1</span>, <span class="var">w1</span>, <span class="var">w2</span>)
+
+    <span class="cm"># Display the longer word indented</span>
+    <span class="kw">if</span> <span class="fn">len</span>(<span class="var">w1</span>) >= <span class="fn">len</span>(<span class="var">w2</span>):
+        <span class="fn">print</span>(<span class="str">"        "</span> + <span class="var">w1</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">"        "</span> + <span class="var">w2</span>)
+
+    <span class="cm"># If not in alphabetical order, display in correct order indented</span>
+    <span class="kw">if</span> <span class="var">w1</span> > <span class="var">w2</span>:
+        <span class="fn">print</span>(<span class="str">"        "</span> + <span class="var">w2</span> + <span class="str">" "</span> + <span class="var">w1</span>)
+
+    <span class="var">pairNum</span> = <span class="var">pairNum</span> + <span class="num">1</span></div>
+      <div class="tip-box">
+        <strong>Key points:</strong><br>
+        • Access a 2D array element using two indexes: <code>tblWords[row][col]</code>.<br>
+        • Replace the last pair using <code>len(tblWords) - 1</code> as the row index.<br>
+        • Python compares strings alphabetically with &lt; and &gt; so <code>w1 &gt; w2</code> means w1 comes after w2 alphabetically (not in order).<br>
+        • Pair numbers start at 1 so print <code>pairNum + 1</code>.
+      </div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using enumerate() and max()/min() by key</div>
+        <div class="code-block"><span class="cm"># Replace last empty pair</span>
+<span class="var">tblWords</span>[-<span class="num">1</span>][<span class="num">0</span>] = <span class="var">word1</span>
+<span class="var">tblWords</span>[-<span class="num">1</span>][<span class="num">1</span>] = <span class="var">word2</span>
+
+<span class="cm"># Loop using enumerate to get pair number and row together</span>
+<span class="kw">for</span> <span class="var">pairNum</span>, <span class="var">pair</span> <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="var">tblWords</span>):
+    <span class="var">w1</span>, <span class="var">w2</span> = <span class="var">pair</span>[<span class="num">0</span>], <span class="var">pair</span>[<span class="num">1</span>]
+    <span class="fn">print</span>(<span class="var">pairNum</span> + <span class="num">1</span>, <span class="var">w1</span>, <span class="var">w2</span>)
+
+    <span class="cm"># Longer word indented — max() picks the longer string by length</span>
+    <span class="fn">print</span>(<span class="str">"        "</span> + <span class="fn">max</span>(<span class="var">w1</span>, <span class="var">w2</span>, <span class="var">key</span>=<span class="fn">len</span>))
+
+    <span class="cm"># If not alphabetical, print in correct order indented</span>
+    <span class="kw">if</span> <span class="var">w1</span> > <span class="var">w2</span>:
+        <span class="fn">print</span>(<span class="str">"        "</span> + <span class="var">w2</span> + <span class="str">" "</span> + <span class="var">w1</span>)</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>tblWords[-1]</code> always refers to the last element — no need to calculate <code>len(...) - 1</code>. <code>enumerate(tblWords)</code> gives both the index and the row automatically. <code>max(w1, w2, key=len)</code> returns whichever string is longer without an if/else. ⚠️ <em>The exam expects the explicit while loop and if/else length comparison.</em></div>
+      </div>
+<div class="year-divider"><span>2023 June</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 6 — Dairy Cow Breeds</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">20 marks</span>
+      <span class="badge badge-topic">Multiple 1D Arrays · Calculation · Find best · Append</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>An agricultural college has a herd of dairy cows. Data about each breed is stored in four parallel arrays: breed name, ease of care rating (1 = highest, 3 = lowest), number of cows of that breed, and volume of milk per cow per day (litres).</p>
+      <p>The <strong>best breed</strong> has the highest care rating (rating = 1) AND the largest volume of milk per day for a cow of that breed.</p>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Calculate the daily volume of milk produced by each breed (count × volume per cow)</li>
+        <li>Add each daily volume to the list <strong>tbl_dailyVolume</strong></li>
+        <li>Display a header message describing the fields</li>
+        <li>Display the data for each breed</li>
+        <li>Calculate and display the total volume of milk produced each day by the whole herd</li>
+        <li>Find and display the recommended breed by name</li>
+        <li>Function correctly even if the number of breeds changes</li>
+      </ul>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Expected output — Figure 8</div>
+      <div class="data-file-content">Fields are: Breed, Rating, Volume (cow), Count, Volume (day)
+Red Chittagong 1 7.5 6 45.0
+Sussex 2 5.7 3 17.1
+Dexter 3 11.4 8 91.2
+Abondance 2 11.4 7 79.8
+Sahiwal 3 22.0 6 132.0
+Vorderwald 1 15.2 4 60.8
+Ayrshire 2 21.0 3 63.0
+Jersey 1 18.3 7 128.1
+Randall 2 19.0 3 57.0
+Alderney 1 9.0 3 27.0
+Carora 3 23.1 4 92.4
+Gloucester 2 16.0 7 112.0
+Total: 905.4 litres
+Recommended breed: Jersey rating: 1 volume 18.3</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q06</div>
+    <div class="code-block"><span class="cm"># Q06</span>
+<span class="var">tbl_breed</span>  = [<span class="str">"Red Chittagong"</span>, <span class="str">"Sussex"</span>, <span class="str">"Dexter"</span>, <span class="str">"Abondance"</span>,
+              <span class="str">"Sahiwal"</span>, <span class="str">"Vorderwald"</span>, <span class="str">"Ayrshire"</span>, <span class="str">"Jersey"</span>,
+              <span class="str">"Randall"</span>, <span class="str">"Alderney"</span>, <span class="str">"Carora"</span>, <span class="str">"Gloucester"</span>]
+<span class="var">tbl_rating</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">2</span>]
+<span class="var">tbl_count</span>  = [<span class="num">6</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">7</span>, <span class="num">6</span>, <span class="num">4</span>, <span class="num">3</span>, <span class="num">7</span>, <span class="num">3</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">7</span>]
+<span class="var">tbl_volume</span> = [<span class="num">7.5</span>, <span class="num">5.7</span>, <span class="num">11.4</span>, <span class="num">11.4</span>, <span class="num">22.0</span>, <span class="num">15.2</span>, <span class="num">21.0</span>,
+              <span class="num">18.3</span>, <span class="num">19.0</span>, <span class="num">9.0</span>, <span class="num">23.1</span>, <span class="num">16.0</span>]
+<span class="var">tbl_dailyVolume</span> = []
+
+<span class="cm"># ----------------------------------------------</span>
+<span class="cm"># Write your code below this line</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># Step 1: Calculate and store daily volumes</span>
+<span class="var">count</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">count</span> < <span class="fn">len</span>(<span class="var">tbl_breed</span>):
+    <span class="var">daily</span> = <span class="var">tbl_count</span>[<span class="var">count</span>] * <span class="var">tbl_volume</span>[<span class="var">count</span>]
+    <span class="var">tbl_dailyVolume</span>.<span class="fn">append</span>(<span class="var">daily</span>)
+    <span class="var">count</span> = <span class="var">count</span> + <span class="num">1</span>
+
+<span class="cm"># Step 2: Display header</span>
+<span class="fn">print</span>(<span class="str">"Fields are: Breed, Rating, Volume (cow), Count, Volume (day)"</span>)
+
+<span class="cm"># Step 3: Display each breed and find best (rating=1 and highest volume)</span>
+<span class="var">totalMilk</span>   = <span class="num">0</span>
+<span class="var">bestIndex</span>   = <span class="num">-1</span>
+<span class="var">bestVolume</span>  = <span class="num">0</span>
+<span class="var">count</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">count</span> < <span class="fn">len</span>(<span class="var">tbl_breed</span>):
+    <span class="fn">print</span>(<span class="var">tbl_breed</span>[<span class="var">count</span>], <span class="var">tbl_rating</span>[<span class="var">count</span>], <span class="var">tbl_volume</span>[<span class="var">count</span>],
+          <span class="var">tbl_count</span>[<span class="var">count</span>], <span class="var">tbl_dailyVolume</span>[<span class="var">count</span>])
+    <span class="var">totalMilk</span> = <span class="var">totalMilk</span> + <span class="var">tbl_dailyVolume</span>[<span class="var">count</span>]
+    <span class="cm"># Best breed: rating 1 (highest) and largest volume per cow</span>
+    <span class="kw">if</span> <span class="var">tbl_rating</span>[<span class="var">count</span>] == <span class="num">1</span>:
+        <span class="kw">if</span> <span class="var">tbl_volume</span>[<span class="var">count</span>] > <span class="var">bestVolume</span>:
+            <span class="var">bestVolume</span> = <span class="var">tbl_volume</span>[<span class="var">count</span>]
+            <span class="var">bestIndex</span>  = <span class="var">count</span>
+    <span class="var">count</span> = <span class="var">count</span> + <span class="num">1</span>
+
+<span class="cm"># Step 4: Display totals and recommendation</span>
+<span class="fn">print</span>(<span class="str">"Total:"</span>, <span class="var">totalMilk</span>, <span class="str">"litres"</span>)
+<span class="fn">print</span>(<span class="str">"Recommended breed:"</span>, <span class="var">tbl_breed</span>[<span class="var">bestIndex</span>],
+      <span class="str">"rating:"</span>, <span class="var">tbl_rating</span>[<span class="var">bestIndex</span>],
+      <span class="str">"volume"</span>, <span class="var">tbl_volume</span>[<span class="var">bestIndex</span>])</div>
+      <div class="tip-box">
+        <strong>Key points:</strong><br>
+        • Use <code>.append()</code> to add each calculated daily volume to tbl_dailyVolume.<br>
+        • All four arrays share the same index — <code>tbl_breed[2]</code> matches <code>tbl_rating[2]</code>, <code>tbl_count[2]</code> and <code>tbl_volume[2]</code>.<br>
+        • To find the best: only consider breeds where rating == 1, then among those pick the one with the highest volume per cow.<br>
+        • Store <code>bestIndex</code> so you can look up all details of the winning breed at the end.
+      </div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using list comprehension to build dailyVolume</div>
+        <div class="code-block"><span class="cm"># Step 1: Build daily volumes in one line using list comprehension</span>
+<span class="var">tbl_dailyVolume</span> = [<span class="var">tbl_count</span>[<span class="var">i</span>] * <span class="var">tbl_volume</span>[<span class="var">i</span>] <span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(<span class="var">tbl_breed</span>))]
+
+<span class="cm"># Step 2: Header</span>
+<span class="fn">print</span>(<span class="str">"Fields are: Breed, Rating, Volume (cow), Count, Volume (day)"</span>)
+
+<span class="cm"># Step 3: Display and find best</span>
+<span class="var">totalMilk</span>  = <span class="num">0</span>
+<span class="var">bestIndex</span>  = <span class="num">-1</span>
+<span class="var">bestVolume</span> = <span class="num">0</span>
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(<span class="var">tbl_breed</span>)):
+    <span class="fn">print</span>(<span class="var">tbl_breed</span>[<span class="var">i</span>], <span class="var">tbl_rating</span>[<span class="var">i</span>], <span class="var">tbl_volume</span>[<span class="var">i</span>],
+          <span class="var">tbl_count</span>[<span class="var">i</span>], <span class="var">tbl_dailyVolume</span>[<span class="var">i</span>])
+    <span class="var">totalMilk</span> = <span class="var">totalMilk</span> + <span class="var">tbl_dailyVolume</span>[<span class="var">i</span>]
+    <span class="kw">if</span> <span class="var">tbl_rating</span>[<span class="var">i</span>] == <span class="num">1</span> <span class="kw">and</span> <span class="var">tbl_volume</span>[<span class="var">i</span>] > <span class="var">bestVolume</span>:
+        <span class="var">bestVolume</span> = <span class="var">tbl_volume</span>[<span class="var">i</span>]
+        <span class="var">bestIndex</span>  = <span class="var">i</span>
+
+<span class="cm"># Step 4: Totals and recommendation</span>
+<span class="fn">print</span>(<span class="str">"Total:"</span>, <span class="var">totalMilk</span>, <span class="str">"litres"</span>)
+<span class="fn">print</span>(<span class="str">"Recommended breed:"</span>, <span class="var">tbl_breed</span>[<span class="var">bestIndex</span>],
+      <span class="str">"rating:"</span>, <span class="var">tbl_rating</span>[<span class="var">bestIndex</span>],
+      <span class="str">"volume"</span>, <span class="var">tbl_volume</span>[<span class="var">bestIndex</span>])</div>
+        <div class="alt-note"><strong>Why easier:</strong> The list comprehension replaces the entire first while loop with a single line — it calculates and stores all daily volumes at once. The <code>if rating == 1 and volume > bestVolume</code> condition is combined into one line instead of two nested ifs. ⚠️ <em>In the exam, use the IGCSE answer with explicit while loops and separate if statements.</em></div>
+      </div>
+<div class="year-divider"><span>2022 June</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 6 — Guess the Animal Game</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">20 marks</span>
+      <span class="badge badge-topic">1D Array · String · Subprograms · Game loop</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Carlos wants you to create a <strong>guess the animal</strong> game. A function randomly selects an animal from the array as the secret word. Maximum attempts = length of secret word + 3.</p>
+      <p>Example: secret word = <strong>tiger</strong> (5 letters) → 8 attempts.</p>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Generate the number of attempts (word length + 3)</li>
+        <li>Keep track of correct letters (in the word) and wrong letters (not in the word) from incorrect guesses — no duplicates</li>
+        <li>Display: number of letters in the secret word, attempts remaining</li>
+        <li>Force the user to input a word the same length as the secret word</li>
+        <li>If the guess matches: display success message with word and attempts taken</li>
+        <li>If guess does not match: add letters to correct/wrong stores and display them</li>
+        <li>Repeat until word is guessed or attempts run out</li>
+        <li>If attempts run out: display game over message including the secret word</li>
+        <li>Include at least two subprograms written by you, plus comments</li>
+      </ul>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Letter tracking example — Figure 4 (secret word: cow)</div>
+      <div class="data-file-content">Secret word: cow
+First attempt  — input: dog  → correct store: o    wrong store: d g
+Second attempt — input: cat  → correct store: o c  wrong store: d g a t</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q06</div>
+    <div class="code-block"><span class="cm"># Q06</span>
+<span class="kw">import</span> random
+
+<span class="kw">def</span> <span class="fn">generateWord</span>(<span class="var">pWords</span>):
+    <span class="cm"># Fully completed function — generates and returns a secret word</span>
+    <span class="var">randomNum</span>  = random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="fn">len</span>(<span class="var">pWords</span>) - <span class="num">1</span>)
+    <span class="var">secretWord</span> = <span class="var">pWords</span>[<span class="var">randomNum</span>]
+    <span class="kw">return</span> <span class="var">secretWord</span>
+
+<span class="cm"># Add your subprograms here</span>
+
+<span class="cm"># Array of words</span>
+<span class="var">words</span> = [<span class="str">"antelope"</span>,<span class="str">"ape"</span>,<span class="str">"badger"</span>,<span class="str">"bear"</span>,<span class="str">"beaver"</span>,<span class="str">"bison"</span>,<span class="str">"crocodile"</span>,
+         <span class="str">"elephant"</span>,<span class="str">"elk"</span>,<span class="str">"ferret"</span>,<span class="str">"goat"</span>,<span class="str">"goose"</span>,<span class="str">"kangaroo"</span>,<span class="str">"llama"</span>,
+         <span class="str">"lion"</span>,<span class="str">"monkey"</span>,<span class="str">"moose"</span>,<span class="str">"orangutan"</span>,<span class="str">"shark"</span>,<span class="str">"snake"</span>,
+         <span class="str">"tiger"</span>,<span class="str">"whale"</span>,<span class="str">"wombat"</span>]
+
+<span class="var">wordToGuess</span> = <span class="fn">generateWord</span>(<span class="var">words</span>)
+
+<span class="cm"># Add your main program code here</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="kw">import</span> random
+
+<span class="kw">def</span> <span class="fn">generateWord</span>(<span class="var">pWords</span>):
+    <span class="var">randomNum</span>  = random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="fn">len</span>(<span class="var">pWords</span>) - <span class="num">1</span>)
+    <span class="var">secretWord</span> = <span class="var">pWords</span>[<span class="var">randomNum</span>]
+    <span class="kw">return</span> <span class="var">secretWord</span>
+
+<span class="cm"># Subprogram: check if a letter is already in a store (no duplicates)</span>
+<span class="kw">def</span> <span class="fn">inStore</span>(<span class="var">store</span>, <span class="var">letter</span>):
+    <span class="var">i</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">store</span>):
+        <span class="kw">if</span> <span class="var">store</span>[<span class="var">i</span>] == <span class="var">letter</span>:
+            <span class="kw">return</span> <span class="kw">True</span>
+        <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+    <span class="kw">return</span> <span class="kw">False</span>
+
+<span class="cm"># Subprogram: sort letters into correct or wrong stores</span>
+<span class="kw">def</span> <span class="fn">sortLetters</span>(<span class="var">guess</span>, <span class="var">secret</span>, <span class="var">correctStore</span>, <span class="var">wrongStore</span>):
+    <span class="var">i</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">guess</span>):
+        <span class="var">letter</span> = <span class="var">guess</span>[<span class="var">i</span>]
+        <span class="kw">if</span> <span class="var">letter</span> <span class="kw">in</span> <span class="var">secret</span>:
+            <span class="kw">if</span> <span class="fn">inStore</span>(<span class="var">correctStore</span>, <span class="var">letter</span>) == <span class="kw">False</span>:
+                <span class="var">correctStore</span>.<span class="fn">append</span>(<span class="var">letter</span>)
+        <span class="kw">else</span>:
+            <span class="kw">if</span> <span class="fn">inStore</span>(<span class="var">wrongStore</span>, <span class="var">letter</span>) == <span class="kw">False</span>:
+                <span class="var">wrongStore</span>.<span class="fn">append</span>(<span class="var">letter</span>)
+        <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+<span class="cm"># Main program</span>
+<span class="var">words</span> = [<span class="str">"antelope"</span>,<span class="str">"ape"</span>,<span class="str">"badger"</span>,<span class="str">"bear"</span>,<span class="str">"beaver"</span>,<span class="str">"bison"</span>,<span class="str">"crocodile"</span>,
+         <span class="str">"elephant"</span>,<span class="str">"elk"</span>,<span class="str">"ferret"</span>,<span class="str">"goat"</span>,<span class="str">"goose"</span>,<span class="str">"kangaroo"</span>,<span class="str">"llama"</span>,
+         <span class="str">"lion"</span>,<span class="str">"monkey"</span>,<span class="str">"moose"</span>,<span class="str">"orangutan"</span>,<span class="str">"shark"</span>,<span class="str">"snake"</span>,
+         <span class="str">"tiger"</span>,<span class="str">"whale"</span>,<span class="str">"wombat"</span>]
+
+<span class="var">wordToGuess</span>   = <span class="fn">generateWord</span>(<span class="var">words</span>)
+<span class="var">maxAttempts</span>   = <span class="fn">len</span>(<span class="var">wordToGuess</span>) + <span class="num">3</span>
+<span class="var">attemptsLeft</span>  = <span class="var">maxAttempts</span>
+<span class="var">correctStore</span>  = []
+<span class="var">wrongStore</span>    = []
+<span class="var">guessed</span>       = <span class="kw">False</span>
+
+<span class="fn">print</span>(<span class="str">"The secret word has"</span>, <span class="fn">len</span>(<span class="var">wordToGuess</span>), <span class="str">"letters."</span>)
+<span class="fn">print</span>(<span class="str">"You have"</span>, <span class="var">attemptsLeft</span>, <span class="str">"attempts."</span>)
+
+<span class="kw">while</span> <span class="var">attemptsLeft</span> > <span class="num">0</span> <span class="kw">and</span> <span class="var">guessed</span> == <span class="kw">False</span>:
+    <span class="cm"># Force user to enter a word the same length as the secret word</span>
+    <span class="var">guess</span> = <span class="fn">input</span>(<span class="str">"Enter your guess: "</span>)
+    <span class="kw">while</span> <span class="fn">len</span>(<span class="var">guess</span>) != <span class="fn">len</span>(<span class="var">wordToGuess</span>):
+        <span class="fn">print</span>(<span class="str">"Word must be"</span>, <span class="fn">len</span>(<span class="var">wordToGuess</span>), <span class="str">"letters long."</span>)
+        <span class="var">guess</span> = <span class="fn">input</span>(<span class="str">"Enter your guess: "</span>)
+
+    <span class="kw">if</span> <span class="var">guess</span> == <span class="var">wordToGuess</span>:
+        <span class="var">guessed</span> = <span class="kw">True</span>
+        <span class="fn">print</span>(<span class="str">"Well done! The word was"</span>, <span class="var">wordToGuess</span>,
+              <span class="str">"- found in"</span>, <span class="var">maxAttempts</span> - <span class="var">attemptsLeft</span> + <span class="num">1</span>, <span class="str">"attempt(s)."</span>)
+    <span class="kw">else</span>:
+        <span class="var">attemptsLeft</span> = <span class="var">attemptsLeft</span> - <span class="num">1</span>
+        <span class="fn">sortLetters</span>(<span class="var">guess</span>, <span class="var">wordToGuess</span>, <span class="var">correctStore</span>, <span class="var">wrongStore</span>)
+        <span class="fn">print</span>(<span class="str">"Correct letters:"</span>, <span class="var">correctStore</span>)
+        <span class="fn">print</span>(<span class="str">"Wrong letters:"</span>, <span class="var">wrongStore</span>)
+        <span class="fn">print</span>(<span class="str">"Attempts left:"</span>, <span class="var">attemptsLeft</span>)
+
+<span class="kw">if</span> <span class="var">guessed</span> == <span class="kw">False</span>:
+    <span class="fn">print</span>(<span class="str">"Game over! The word was"</span>, <span class="var">wordToGuess</span>)</div>
+      <div class="tip-box">
+        <strong>Key points:</strong><br>
+        • <code>maxAttempts = len(wordToGuess) + 3</code>.<br>
+        • Use a list as the letter store and <code>.append()</code> to add letters — check for duplicates with the inStore subprogram first.<br>
+        • Inner while loop forces the correct-length guess before proceeding.<br>
+        • The question requires at least two subprograms you wrote yourself — sortLetters and inStore both count.
+      </div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using 'in' operator instead of inStore loop, and sets for stores</div>
+        <div class="code-block"><span class="kw">import</span> random
+
+<span class="kw">def</span> <span class="fn">generateWord</span>(<span class="var">pWords</span>):
+    <span class="kw">return</span> <span class="var">pWords</span>[random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="fn">len</span>(<span class="var">pWords</span>) - <span class="num">1</span>)]
+
+<span class="cm"># Simplified sortLetters — 'in' replaces the manual inStore while loop</span>
+<span class="kw">def</span> <span class="fn">sortLetters</span>(<span class="var">guess</span>, <span class="var">secret</span>, <span class="var">correctStore</span>, <span class="var">wrongStore</span>):
+    <span class="var">i</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">guess</span>):
+        <span class="var">letter</span> = <span class="var">guess</span>[<span class="var">i</span>]
+        <span class="kw">if</span> <span class="var">letter</span> <span class="kw">in</span> <span class="var">secret</span>:
+            <span class="kw">if</span> <span class="var">letter</span> <span class="kw">not in</span> <span class="var">correctStore</span>:   <span class="cm"># 'not in' replaces inStore()</span>
+                <span class="var">correctStore</span>.<span class="fn">append</span>(<span class="var">letter</span>)
+        <span class="kw">else</span>:
+            <span class="kw">if</span> <span class="var">letter</span> <span class="kw">not in</span> <span class="var">wrongStore</span>:     <span class="cm"># 'not in' replaces inStore()</span>
+                <span class="var">wrongStore</span>.<span class="fn">append</span>(<span class="var">letter</span>)
+        <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+<span class="cm"># Main program (same structure as IGCSE answer)</span>
+<span class="var">words</span> = [<span class="str">"antelope"</span>,<span class="str">"ape"</span>,<span class="str">"badger"</span>,<span class="str">"bear"</span>,<span class="str">"beaver"</span>,<span class="str">"bison"</span>,<span class="str">"crocodile"</span>,
+         <span class="str">"elephant"</span>,<span class="str">"elk"</span>,<span class="str">"ferret"</span>,<span class="str">"goat"</span>,<span class="str">"goose"</span>,<span class="str">"kangaroo"</span>,<span class="str">"llama"</span>,
+         <span class="str">"lion"</span>,<span class="str">"monkey"</span>,<span class="str">"moose"</span>,<span class="str">"orangutan"</span>,<span class="str">"shark"</span>,<span class="str">"snake"</span>,
+         <span class="str">"tiger"</span>,<span class="str">"whale"</span>,<span class="str">"wombat"</span>]
+
+<span class="var">wordToGuess</span>  = <span class="fn">generateWord</span>(<span class="var">words</span>)
+<span class="var">maxAttempts</span>  = <span class="fn">len</span>(<span class="var">wordToGuess</span>) + <span class="num">3</span>
+<span class="var">attemptsLeft</span> = <span class="var">maxAttempts</span>
+<span class="var">correctStore</span> = []
+<span class="var">wrongStore</span>   = []
+<span class="var">guessed</span>      = <span class="kw">False</span>
+
+<span class="fn">print</span>(<span class="str">"The secret word has"</span>, <span class="fn">len</span>(<span class="var">wordToGuess</span>), <span class="str">"letters."</span>)
+<span class="fn">print</span>(<span class="str">"You have"</span>, <span class="var">attemptsLeft</span>, <span class="str">"attempts."</span>)
+
+<span class="kw">while</span> <span class="var">attemptsLeft</span> > <span class="num">0</span> <span class="kw">and</span> <span class="var">guessed</span> == <span class="kw">False</span>:
+    <span class="var">guess</span> = <span class="fn">input</span>(<span class="str">"Enter your guess: "</span>)
+    <span class="kw">while</span> <span class="fn">len</span>(<span class="var">guess</span>) != <span class="fn">len</span>(<span class="var">wordToGuess</span>):
+        <span class="fn">print</span>(<span class="str">"Word must be"</span>, <span class="fn">len</span>(<span class="var">wordToGuess</span>), <span class="str">"letters long."</span>)
+        <span class="var">guess</span> = <span class="fn">input</span>(<span class="str">"Enter your guess: "</span>)
+    <span class="kw">if</span> <span class="var">guess</span> == <span class="var">wordToGuess</span>:
+        <span class="var">guessed</span> = <span class="kw">True</span>
+        <span class="fn">print</span>(<span class="str">"Well done! The word was"</span>, <span class="var">wordToGuess</span>,
+              <span class="str">"- found in"</span>, <span class="var">maxAttempts</span> - <span class="var">attemptsLeft</span> + <span class="num">1</span>, <span class="str">"attempt(s)."</span>)
+    <span class="kw">else</span>:
+        <span class="var">attemptsLeft</span> = <span class="var">attemptsLeft</span> - <span class="num">1</span>
+        <span class="fn">sortLetters</span>(<span class="var">guess</span>, <span class="var">wordToGuess</span>, <span class="var">correctStore</span>, <span class="var">wrongStore</span>)
+        <span class="fn">print</span>(<span class="str">"Correct letters:"</span>, <span class="var">correctStore</span>)
+        <span class="fn">print</span>(<span class="str">"Wrong letters:"</span>, <span class="var">wrongStore</span>)
+        <span class="fn">print</span>(<span class="str">"Attempts left:"</span>, <span class="var">attemptsLeft</span>)
+
+<span class="kw">if</span> <span class="var">guessed</span> == <span class="kw">False</span>:
+    <span class="fn">print</span>(<span class="str">"Game over! The word was"</span>, <span class="var">wordToGuess</span>)</div>
+        <div class="alt-note"><strong>Why easier:</strong> The key improvement is replacing the separate <code>inStore()</code> subprogram with the Python <code>not in</code> operator — <code>if letter not in correctStore</code> does exactly the same check in one readable line, without any loop. This eliminates one whole subprogram while still counting as correct. ⚠️ <em>The exam mark scheme awards marks for the inStore subprogram — include it in your exam answer.</em></div>
+      </div>
+<div class="year-divider"><span>2021 November</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 5 — Word Search Program</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">20 marks</span>
+      <span class="badge badge-topic">1D Array · String search · Longest/shortest · Loop</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Ann likes to create programs. The program contains an array of words. The user inputs a word (or 1 to exit).</p>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Accept input of a word, or 1 to exit (no validation needed)</li>
+        <li>Display all words in the array that have the <strong>same first letter</strong> as the input word</li>
+        <li>Calculate and display the number of words beginning with that letter</li>
+        <li>Display all words in the array that <strong>contain</strong> the input word</li>
+        <li>Calculate and display the number of such words, the number of letters in the longest containing word, and the number of letters in the shortest containing word</li>
+        <li>Display the longest and shortest word that contains the input word</li>
+        <li>Repeat until the user enters 1</li>
+      </ul>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Expected output — Figure 4 (input: win)</div>
+      <div class="data-file-content">Enter a word or 1 to exit: win
+--------------------------------------------------
+wind
+wire
+2 word(s) begin with w
+--------------------------------------------------
+wind
+borrowing
+swing
+3 word(s) contain win
+The longest word has 9 letters
+The shortest word has 4 letters
+The longest word is borrowing
+The shortest word is wind
+--------------------------------------------------
+Enter a word or 1 to exit:</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q05</div>
+    <div class="code-block"><span class="cm"># Q05</span>
+<span class="var">wordArray</span> = [<span class="str">"wind"</span>,<span class="str">"leer"</span>,<span class="str">"pushy"</span>,<span class="str">"lade"</span>,<span class="str">"size"</span>,<span class="str">"sob"</span>,<span class="str">"borrowing"</span>,<span class="str">"list"</span>,
+             <span class="str">"perish"</span>,<span class="str">"hoax"</span>,<span class="str">"sticks"</span>,<span class="str">"seed"</span>,<span class="str">"impel"</span>,<span class="str">"large"</span>,<span class="str">"male"</span>,<span class="str">"silent"</span>,
+             <span class="str">"quilt"</span>,<span class="str">"sobbed"</span>,<span class="str">"remarkable"</span>,<span class="str">"fantastic"</span>,<span class="str">"wire"</span>,<span class="str">"reflective"</span>,
+             <span class="str">"putrid"</span>,<span class="str">"pushover"</span>,<span class="str">"swing"</span>]
+
+<span class="cm"># Add your code here</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="var">wordArray</span> = [<span class="str">"wind"</span>,<span class="str">"leer"</span>,<span class="str">"pushy"</span>,<span class="str">"lade"</span>,<span class="str">"size"</span>,<span class="str">"sob"</span>,<span class="str">"borrowing"</span>,<span class="str">"list"</span>,
+             <span class="str">"perish"</span>,<span class="str">"hoax"</span>,<span class="str">"sticks"</span>,<span class="str">"seed"</span>,<span class="str">"impel"</span>,<span class="str">"large"</span>,<span class="str">"male"</span>,<span class="str">"silent"</span>,
+             <span class="str">"quilt"</span>,<span class="str">"sobbed"</span>,<span class="str">"remarkable"</span>,<span class="str">"fantastic"</span>,<span class="str">"wire"</span>,<span class="str">"reflective"</span>,
+             <span class="str">"putrid"</span>,<span class="str">"pushover"</span>,<span class="str">"swing"</span>]
+
+<span class="var">userInput</span> = <span class="fn">input</span>(<span class="str">"Enter a word or 1 to exit: "</span>)
+
+<span class="kw">while</span> <span class="var">userInput</span> != <span class="str">"1"</span>:
+    <span class="fn">print</span>(<span class="str">"-" * 50</span>)
+
+    <span class="cm"># Section 1: words that begin with the same first letter</span>
+    <span class="var">firstLetter</span> = <span class="var">userInput</span>[<span class="num">0</span>]
+    <span class="var">sameLetterCount</span> = <span class="num">0</span>
+    <span class="var">i</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">wordArray</span>):
+        <span class="kw">if</span> <span class="var">wordArray</span>[<span class="var">i</span>][<span class="num">0</span>] == <span class="var">firstLetter</span>:
+            <span class="fn">print</span>(<span class="var">wordArray</span>[<span class="var">i</span>])
+            <span class="var">sameLetterCount</span> = <span class="var">sameLetterCount</span> + <span class="num">1</span>
+        <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+    <span class="fn">print</span>(<span class="var">sameLetterCount</span>, <span class="str">"word(s) begin with"</span>, <span class="var">firstLetter</span>)
+    <span class="fn">print</span>(<span class="str">"-" * 50</span>)
+
+    <span class="cm"># Section 2: words that contain the input word</span>
+    <span class="var">containCount</span> = <span class="num">0</span>
+    <span class="var">longestWord</span>  = <span class="str">""</span>
+    <span class="var">shortestWord</span> = <span class="str">""</span>
+    <span class="var">i</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">wordArray</span>):
+        <span class="kw">if</span> <span class="var">userInput</span> <span class="kw">in</span> <span class="var">wordArray</span>[<span class="var">i</span>]:
+            <span class="fn">print</span>(<span class="var">wordArray</span>[<span class="var">i</span>])
+            <span class="var">containCount</span> = <span class="var">containCount</span> + <span class="num">1</span>
+            <span class="kw">if</span> <span class="var">longestWord</span> == <span class="str">""</span> <span class="kw">or</span> <span class="fn">len</span>(<span class="var">wordArray</span>[<span class="var">i</span>]) > <span class="fn">len</span>(<span class="var">longestWord</span>):
+                <span class="var">longestWord</span> = <span class="var">wordArray</span>[<span class="var">i</span>]
+            <span class="kw">if</span> <span class="var">shortestWord</span> == <span class="str">""</span> <span class="kw">or</span> <span class="fn">len</span>(<span class="var">wordArray</span>[<span class="var">i</span>]) < <span class="fn">len</span>(<span class="var">shortestWord</span>):
+                <span class="var">shortestWord</span> = <span class="var">wordArray</span>[<span class="var">i</span>]
+        <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+    <span class="fn">print</span>(<span class="var">containCount</span>, <span class="str">"word(s) contain"</span>, <span class="var">userInput</span>)
+    <span class="fn">print</span>(<span class="str">"The longest word has"</span>, <span class="fn">len</span>(<span class="var">longestWord</span>), <span class="str">"letters"</span>)
+    <span class="fn">print</span>(<span class="str">"The shortest word has"</span>, <span class="fn">len</span>(<span class="var">shortestWord</span>), <span class="str">"letters"</span>)
+    <span class="fn">print</span>(<span class="str">"The longest word is"</span>, <span class="var">longestWord</span>)
+    <span class="fn">print</span>(<span class="str">"The shortest word is"</span>, <span class="var">shortestWord</span>)
+    <span class="fn">print</span>(<span class="str">"-" * 50</span>)
+
+    <span class="var">userInput</span> = <span class="fn">input</span>(<span class="str">"Enter a word or 1 to exit: "</span>)</div>
+      <div class="tip-box">
+        <strong>Key points:</strong><br>
+        • <code>wordArray[i][0]</code> gets the first character of a word in the array.<br>
+        • <code>userInput in wordArray[i]</code> checks if the input word appears anywhere inside the array word.<br>
+        • Track longest and shortest by initialising both as <code>""</code> and updating whenever a longer/shorter containing word is found.<br>
+        • Get the next input at the <em>end</em> of the while loop body so it is tested at the top before the next iteration.
+      </div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using startswith() and tracking with max/min logic simplified</div>
+        <div class="code-block"><span class="var">userInput</span> = <span class="fn">input</span>(<span class="str">"Enter a word or 1 to exit: "</span>)
+
+<span class="kw">while</span> <span class="var">userInput</span> != <span class="str">"1"</span>:
+    <span class="fn">print</span>(<span class="str">"-" * 50</span>)
+
+    <span class="cm"># Section 1: words beginning with the same first letter</span>
+    <span class="cm"># .startswith() is clearer than checking [0]</span>
+    <span class="var">firstLetter</span> = <span class="var">userInput</span>[<span class="num">0</span>]
+    <span class="var">sameLetterCount</span> = <span class="num">0</span>
+    <span class="var">i</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">wordArray</span>):
+        <span class="kw">if</span> <span class="var">wordArray</span>[<span class="var">i</span>].<span class="fn">startswith</span>(<span class="var">firstLetter</span>):
+            <span class="fn">print</span>(<span class="var">wordArray</span>[<span class="var">i</span>])
+            <span class="var">sameLetterCount</span> = <span class="var">sameLetterCount</span> + <span class="num">1</span>
+        <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+    <span class="fn">print</span>(<span class="var">sameLetterCount</span>, <span class="str">"word(s) begin with"</span>, <span class="var">firstLetter</span>)
+    <span class="fn">print</span>(<span class="str">"-" * 50</span>)
+
+    <span class="cm"># Section 2: words containing the input — same logic, just clearer variable names</span>
+    <span class="var">containCount</span> = <span class="num">0</span>
+    <span class="var">longestWord</span>  = <span class="str">""</span>
+    <span class="var">shortestWord</span> = <span class="str">""</span>
+    <span class="var">i</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">wordArray</span>):
+        <span class="var">word</span> = <span class="var">wordArray</span>[<span class="var">i</span>]
+        <span class="kw">if</span> <span class="var">userInput</span> <span class="kw">in</span> <span class="var">word</span>:
+            <span class="fn">print</span>(<span class="var">word</span>)
+            <span class="var">containCount</span> = <span class="var">containCount</span> + <span class="num">1</span>
+            <span class="kw">if</span> <span class="var">longestWord</span> == <span class="str">""</span> <span class="kw">or</span> <span class="fn">len</span>(<span class="var">word</span>) > <span class="fn">len</span>(<span class="var">longestWord</span>):
+                <span class="var">longestWord</span> = <span class="var">word</span>
+            <span class="kw">if</span> <span class="var">shortestWord</span> == <span class="str">""</span> <span class="kw">or</span> <span class="fn">len</span>(<span class="var">word</span>) < <span class="fn">len</span>(<span class="var">shortestWord</span>):
+                <span class="var">shortestWord</span> = <span class="var">word</span>
+        <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+    <span class="fn">print</span>(<span class="var">containCount</span>, <span class="str">"word(s) contain"</span>, <span class="var">userInput</span>)
+    <span class="fn">print</span>(<span class="str">"The longest word has"</span>, <span class="fn">len</span>(<span class="var">longestWord</span>), <span class="str">"letters"</span>)
+    <span class="fn">print</span>(<span class="str">"The shortest word has"</span>, <span class="fn">len</span>(<span class="var">shortestWord</span>), <span class="str">"letters"</span>)
+    <span class="fn">print</span>(<span class="str">"The longest word is"</span>, <span class="var">longestWord</span>)
+    <span class="fn">print</span>(<span class="str">"The shortest word is"</span>, <span class="var">shortestWord</span>)
+    <span class="fn">print</span>(<span class="str">"-" * 50</span>)
+
+    <span class="var">userInput</span> = <span class="fn">input</span>(<span class="str">"Enter a word or 1 to exit: "</span>)</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>word.startswith(firstLetter)</code> is more readable than <code>wordArray[i][0] == firstLetter</code> — it expresses the intent clearly in plain English. Storing <code>word = wordArray[i]</code> at the start of the inner loop avoids repeating <code>wordArray[i]</code> everywhere, making the code shorter and easier to follow. The overall logic is identical to the IGCSE answer. ⚠️ <em>Use the character index approach <code>[0]</code> in the exam as that is what the mark scheme expects.</em></div>
+      </div>
+<div class="year-divider"><span>2019</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 5 — Library Record Analysis</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">20 marks</span>
+      <span class="badge badge-topic">2D Array · Total · Average · Find top 3 · Medal</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Ria is a school librarian. She wants a program to analyse pupil use of the library. She wants to encourage reading by awarding <strong>gold, silver and bronze medals</strong> to the three pupils who have read the most books.</p>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must calculate and display:</div>
+      <ul>
+        <li>The total number and average number of books pupils have read</li>
+        <li>The IDs of pupils who have read fewer than ten books</li>
+        <li>The details of the gold, silver and bronze medal winners</li>
+        <li>Function correctly even if the number of pupils changes</li>
+      </ul>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q05</div>
+    <div class="code-block"><span class="cm"># Q05FINISHED</span>
+<span class="var">libraryRecord</span> = [
+    [<span class="str">"105MS"</span>, <span class="str">"Marcus"</span>,     <span class="str">"Smith"</span>,       <span class="num">25</span>],
+    [<span class="str">"103AZ"</span>, <span class="str">"Anthony"</span>,    <span class="str">"Zarrent"</span>,     <span class="num">5</span> ],
+    [<span class="str">"108MW"</span>, <span class="str">"Matt"</span>,       <span class="str">"White"</span>,       <span class="num">12</span>],
+    [<span class="str">"112DB"</span>, <span class="str">"Denise"</span>,     <span class="str">"Bilton"</span>,      <span class="num">58</span>],
+    [<span class="str">"124MK"</span>, <span class="str">"Malcolm"</span>,    <span class="str">"Kelly"</span>,       <span class="num">26</span>],
+    [<span class="str">"116UK"</span>, <span class="str">"Uzere"</span>,      <span class="str">"Kevill"</span>,      <span class="num">29</span>],
+    [<span class="str">"127AL"</span>, <span class="str">"Abduraheim"</span>, <span class="str">"Leahy"</span>,       <span class="num">94</span>],
+    [<span class="str">"124LS"</span>, <span class="str">"Laura"</span>,      <span class="str">"Sampras"</span>,     <span class="num">50</span>],
+    [<span class="str">"121AP"</span>, <span class="str">"Azra"</span>,       <span class="str">"Potter"</span>,      <span class="num">61</span>],
+    [<span class="str">"115AC"</span>, <span class="str">"Anthony"</span>,    <span class="str">"Calik"</span>,       <span class="num">10</span>],
+    [<span class="str">"117PI"</span>, <span class="str">"Pablo"</span>,      <span class="str">"Iilyas"</span>,      <span class="num">49</span>],
+    [<span class="str">"113MM"</span>, <span class="str">"Mark"</span>,       <span class="str">"Montgomerie"</span>, <span class="num">68</span>],
+    [<span class="str">"130FH"</span>, <span class="str">"Felicity"</span>,   <span class="str">"Heath"</span>,       <span class="num">11</span>],
+    [<span class="str">"132JA"</span>, <span class="str">"Jill"</span>,       <span class="str">"Alexander"</span>,   <span class="num">61</span>],
+    [<span class="str">"123SG"</span>, <span class="str">"Sara"</span>,       <span class="str">"Grimstow"</span>,    <span class="num">9</span> ],
+    [<span class="str">"134KD"</span>, <span class="str">"Kevin"</span>,      <span class="str">"Dawson"</span>,      <span class="num">74</span>],
+    [<span class="str">"122AB"</span>, <span class="str">"Andrew"</span>,     <span class="str">"Bertwistle"</span>,  <span class="num">42</span>],
+    [<span class="str">"125JF"</span>, <span class="str">"Jaide"</span>,      <span class="str">"Feehily"</span>,     <span class="num">55</span>],
+    [<span class="str">"128JS"</span>, <span class="str">"Justin"</span>,     <span class="str">"Slater"</span>,      <span class="num">68</span>],
+    [<span class="str">"126CG"</span>, <span class="str">"Colleen"</span>,    <span class="str">"Grohl"</span>,       <span class="num">39</span>]
+]
+
+<span class="cm"># Write your code below this line</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer <span class="arrow">▼</span></button>
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># Step 1: Total and average</span>
+<span class="var">total</span> = <span class="num">0</span>
+<span class="var">i</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">libraryRecord</span>):
+    <span class="var">total</span> = <span class="var">total</span> + <span class="var">libraryRecord</span>[<span class="var">i</span>][<span class="num">3</span>]
+    <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+<span class="var">average</span> = <span class="var">total</span> / <span class="fn">len</span>(<span class="var">libraryRecord</span>)
+<span class="fn">print</span>(<span class="str">"Total books read:"</span>, <span class="var">total</span>)
+<span class="fn">print</span>(<span class="str">"Average books read:"</span>, <span class="var">average</span>)
+
+<span class="cm"># Step 2: Pupils who read fewer than 10 books</span>
+<span class="fn">print</span>(<span class="str">"Pupils who have read fewer than 10 books:"</span>)
+<span class="var">i</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">libraryRecord</span>):
+    <span class="kw">if</span> <span class="var">libraryRecord</span>[<span class="var">i</span>][<span class="num">3</span>] < <span class="num">10</span>:
+        <span class="fn">print</span>(<span class="var">libraryRecord</span>[<span class="var">i</span>][<span class="num">0</span>])
+    <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+<span class="cm"># Step 3: Find gold (1st), silver (2nd), bronze (3rd)</span>
+<span class="cm"># Find gold: highest books count</span>
+<span class="var">goldIndex</span>   = <span class="num">0</span>
+<span class="var">silverIndex</span> = <span class="num">-1</span>
+<span class="var">bronzeIndex</span> = <span class="num">-1</span>
+
+<span class="var">i</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">libraryRecord</span>):
+    <span class="kw">if</span> <span class="var">libraryRecord</span>[<span class="var">i</span>][<span class="num">3</span>] > <span class="var">libraryRecord</span>[<span class="var">goldIndex</span>][<span class="num">3</span>]:
+        <span class="var">goldIndex</span> = <span class="var">i</span>
+    <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+<span class="cm"># Find silver: highest count ignoring gold</span>
+<span class="var">i</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">libraryRecord</span>):
+    <span class="kw">if</span> <span class="var">i</span> != <span class="var">goldIndex</span>:
+        <span class="kw">if</span> <span class="var">silverIndex</span> == <span class="num">-1</span> <span class="kw">or</span> <span class="var">libraryRecord</span>[<span class="var">i</span>][<span class="num">3</span>] > <span class="var">libraryRecord</span>[<span class="var">silverIndex</span>][<span class="num">3</span>]:
+            <span class="var">silverIndex</span> = <span class="var">i</span>
+    <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+<span class="cm"># Find bronze: highest count ignoring gold and silver</span>
+<span class="var">i</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">i</span> < <span class="fn">len</span>(<span class="var">libraryRecord</span>):
+    <span class="kw">if</span> <span class="var">i</span> != <span class="var">goldIndex</span> <span class="kw">and</span> <span class="var">i</span> != <span class="var">silverIndex</span>:
+        <span class="kw">if</span> <span class="var">bronzeIndex</span> == <span class="num">-1</span> <span class="kw">or</span> <span class="var">libraryRecord</span>[<span class="var">i</span>][<span class="num">3</span>] > <span class="var">libraryRecord</span>[<span class="var">bronzeIndex</span>][<span class="num">3</span>]:
+            <span class="var">bronzeIndex</span> = <span class="var">i</span>
+    <span class="var">i</span> = <span class="var">i</span> + <span class="num">1</span>
+
+<span class="fn">print</span>(<span class="str">"GOLD   :"</span>, <span class="var">libraryRecord</span>[<span class="var">goldIndex</span>])
+<span class="fn">print</span>(<span class="str">"SILVER :"</span>, <span class="var">libraryRecord</span>[<span class="var">silverIndex</span>])
+<span class="fn">print</span>(<span class="str">"BRONZE :"</span>, <span class="var">libraryRecord</span>[<span class="var">bronzeIndex</span>])</div>
+      <div class="tip-box">
+        <strong>Key points:</strong><br>
+        • In a 2D array, <code>libraryRecord[i][3]</code> is the books count for row i (column index 3).<br>
+        • Find the top 3 using three separate loops — each one finds the highest value while skipping the previously found winners using index checks.<br>
+        • Store indexes (not values) so you can print the full record at the end.<br>
+        • Use <code>len(libraryRecord)</code> in all loops so the program still works if pupil records are added or removed.
+      </div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using for loop and sorted() to find top 3</div>
+        <div class="code-block"><span class="cm"># Step 1: Total and average using a for loop</span>
+<span class="var">total</span> = <span class="num">0</span>
+<span class="kw">for</span> <span class="var">pupil</span> <span class="kw">in</span> <span class="var">libraryRecord</span>:
+    <span class="var">total</span> = <span class="var">total</span> + <span class="var">pupil</span>[<span class="num">3</span>]
+<span class="var">average</span> = <span class="var">total</span> / <span class="fn">len</span>(<span class="var">libraryRecord</span>)
+<span class="fn">print</span>(<span class="str">"Total books read:"</span>, <span class="var">total</span>)
+<span class="fn">print</span>(<span class="str">"Average books read:"</span>, <span class="var">average</span>)
+
+<span class="cm"># Step 2: Fewer than 10 books</span>
+<span class="fn">print</span>(<span class="str">"Pupils who have read fewer than 10 books:"</span>)
+<span class="kw">for</span> <span class="var">pupil</span> <span class="kw">in</span> <span class="var">libraryRecord</span>:
+    <span class="kw">if</span> <span class="var">pupil</span>[<span class="num">3</span>] < <span class="num">10</span>:
+        <span class="fn">print</span>(<span class="var">pupil</span>[<span class="num">0</span>])
+
+<span class="cm"># Step 3: Find gold/silver/bronze using sorted()</span>
+<span class="cm"># sorted() orders by books count (index 3); reverse=True gives highest first</span>
+<span class="var">ranked</span> = <span class="fn">sorted</span>(<span class="var">libraryRecord</span>, <span class="var">key</span>=<span class="kw">lambda</span> <span class="var">p</span>: <span class="var">p</span>[<span class="num">3</span>], <span class="var">reverse</span>=<span class="kw">True</span>)
+
+<span class="fn">print</span>(<span class="str">"GOLD   :"</span>, <span class="var">ranked</span>[<span class="num">0</span>])
+<span class="fn">print</span>(<span class="str">"SILVER :"</span>, <span class="var">ranked</span>[<span class="num">1</span>])
+<span class="fn">print</span>(<span class="str">"BRONZE :"</span>, <span class="var">ranked</span>[<span class="num">2</span>])</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>for pupil in libraryRecord</code> directly gives each row without needing an index — no <code>i</code> variable at all. The biggest simplification is <code>sorted(..., key=lambda p: p[3], reverse=True)</code> which sorts all records by books count in one step — replacing three separate while loops that each search for the next winner. You then just pick <code>ranked[0]</code>, <code>ranked[1]</code>, <code>ranked[2]</code>. ⚠️ <em><code>sorted()</code> and <code>lambda</code> are not part of the IGCSE syllabus. The exam expects the three-loop index-based approach.</em></div>
+      </div>
+
+<footer>
+  Pearson Edexcel IGCSE Computer Science (1CP2) · Arrays &amp; Data Structures Topic · Python answers use simple constructs only
+</footer>
+
+<script>
+  function toggleAnswer(btn) {
+    var panel = btn.nextElementSibling;
+    var isOpen = panel.classList.contains('visible');
+    if (isOpen) {
+      panel.classList.remove('visible');
+      btn.classList.remove('open');
+      btn.innerHTML = 'Show Answer <span class="arrow">▼</span>';
+    } else {
+      panel.classList.add('visible');
+      btn.classList.add('open');
+      btn.innerHTML = 'Hide Answer <span class="arrow">▼</span>';
+    }
+  }
+</script>
+
+</body>
+</html>

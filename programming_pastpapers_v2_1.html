@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Techniques & Problem Solving — Past Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --card: #1e2333;
+    --border: #2a3050;
+    --accent: #e84040;
+    --accent2: #f97316;
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --purple: #a78bfa;
+    --text: #e8eaf0;
+    --muted: #8892b0;
+    --code-bg: #0d1117;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Sora', sans-serif; min-height: 100vh; padding: 0 0 80px; }
+
+  header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0f1117 50%, #0a1128 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 36px 40px 28px;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(232,64,64,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  header h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.5px; color: #fff; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); font-size: 0.85rem; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+
+  .badge {
+    display: inline-block;
+    background: rgba(232,64,64,0.15); border: 1px solid var(--accent); color: var(--accent);
+    font-size: 0.7rem; font-family: 'JetBrains Mono', monospace;
+    padding: 2px 10px; border-radius: 20px; margin-right: 6px; margin-top: 12px; letter-spacing: 0.5px;
+  }
+  .badge.blue  { background: rgba(59,130,246,0.12);  border-color: var(--blue);   color: var(--blue);   }
+  .badge.green { background: rgba(34,197,94,0.12);   border-color: var(--green);  color: var(--green);  }
+  .badge.new   { background: rgba(167,139,250,0.15); border-color: var(--purple); color: var(--purple); }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  .year-section { margin-top: 44px; }
+  .year-label {
+    font-size: 1.1rem; font-weight: 700; color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    border-left: 4px solid var(--accent2); padding-left: 12px;
+    margin-bottom: 20px; letter-spacing: 1px;
+  }
+  .year-label.new-section { color: var(--purple); border-color: var(--purple); }
+
+  .question-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 24px; overflow: hidden; transition: border-color 0.2s;
+  }
+  .question-card:hover { border-color: #3a4060; }
+  .question-card.new-q { border-color: rgba(167,139,250,0.3); }
+  .question-card.new-q:hover { border-color: var(--purple); }
+
+  .q-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 14px; }
+  .q-num {
+    background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace; margin-top: 2px;
+  }
+  .q-num.new { background: var(--purple); }
+  .q-title { font-size: 1rem; font-weight: 600; color: #fff; line-height: 1.4; }
+  .marks {
+    margin-left: auto; white-space: nowrap;
+    background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
+    color: var(--blue); font-size: 0.72rem; padding: 3px 10px; border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .marks.new { background: rgba(167,139,250,0.15); border-color: rgba(167,139,250,0.3); color: var(--purple); }
+
+  .q-body { padding: 20px 22px; }
+  .q-body p { color: var(--text); line-height: 1.7; margin-bottom: 10px; font-size: 0.93rem; }
+
+  .req-list { list-style: none; margin: 10px 0 14px 0; display: flex; flex-direction: column; gap: 6px; }
+  .req-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .req-list li::before { content: '▸'; color: var(--accent); font-size: 0.8rem; margin-top: 2px; flex-shrink: 0; }
+
+  .trace-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.82rem; font-family: 'JetBrains Mono', monospace; }
+  .trace-table th { background: #252a3d; color: var(--blue); padding: 8px 14px; text-align: left; border: 1px solid var(--border); font-weight: 600; }
+  .trace-table td { padding: 7px 14px; border: 1px solid var(--border); color: var(--text); }
+  .trace-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .price-table { border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; min-width: 260px; }
+  .price-table th { background: #252a3d; color: var(--blue); padding: 8px 20px; border: 1px solid var(--border); font-weight: 600; }
+  .price-table td { padding: 7px 20px; border: 1px solid var(--border); color: var(--text); text-align: center; }
+  .price-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .starter-code { background: var(--code-bg); border: 1px solid #2a3050; border-radius: 8px; padding: 16px 18px; margin: 14px 0; overflow-x: auto; }
+  .starter-code pre { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.7; color: #cdd6f4; }
+
+  .c-comment { color: #6272a4; }
+  .c-keyword { color: #bd93f9; }
+  .c-string  { color: #f1fa8c; }
+  .c-number  { color: #ff79c6; }
+  .c-var     { color: #8be9fd; }
+  .c-blank   { color: var(--accent); font-style: italic; }
+
+  .menu-box {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 18px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    color: #cdd6f4; margin: 12px 0; white-space: pre; line-height: 1.6;
+  }
+
+  /* ── Toggle buttons ── */
+  .toggle-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #1a2a1a, #0d1f0d);
+    border: 1px solid var(--green); color: var(--green);
+    padding: 9px 18px; border-radius: 8px; cursor: pointer;
+    font-size: 0.83rem; font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; margin-top: 14px; transition: all 0.2s; letter-spacing: 0.3px;
+  }
+  .toggle-btn:hover { background: linear-gradient(135deg, #1f351f, #0f280f); box-shadow: 0 0 12px rgba(34,197,94,0.2); }
+  .toggle-btn.open  { background: linear-gradient(135deg, #1f2a10, #111a08); border-color: #86efac; color: #86efac; }
+  .toggle-btn svg   { transition: transform 0.2s; }
+  .toggle-btn.open svg { transform: rotate(90deg); }
+
+  /* easy answer toggle - blue */
+  .toggle-btn.easy {
+    background: linear-gradient(135deg, #0a1a2a, #08111f);
+    border-color: var(--blue); color: var(--blue); margin-left: 10px;
+  }
+  .toggle-btn.easy:hover { background: linear-gradient(135deg, #0f2035, #0a1828); box-shadow: 0 0 12px rgba(59,130,246,0.2); }
+  .toggle-btn.easy.open  { border-color: #93c5fd; color: #93c5fd; }
+
+  .answer-block { display: none; margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 16px; animation: fadeIn 0.25s ease; }
+  .answer-block.visible { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .answer-label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; color: var(--green); font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; margin-bottom: 10px; letter-spacing: 1px;
+  }
+  .answer-label::before { content: '✓'; background: var(--green); color: #000; padding: 1px 5px; border-radius: 4px; font-size: 0.7rem; }
+  .answer-label.easy-lbl { color: var(--blue); }
+  .answer-label.easy-lbl::before { content: '★'; background: var(--blue); color: #fff; }
+
+  .answer-code { background: var(--code-bg); border: 1px solid #1a3a1a; border-radius: 8px; padding: 16px 18px; overflow-x: auto; position: relative; }
+  .answer-code.easy-code { border-color: #1a2a4a; }
+  .answer-code pre { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.75; color: #cdd6f4; }
+
+  .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; border-radius: 5px; font-size: 0.7rem; cursor: pointer; font-family: 'JetBrains Mono', monospace; transition: all 0.2s; }
+  .copy-btn:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+  .note-box { background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.3); border-radius: 8px; padding: 12px 16px; margin-top: 12px; font-size: 0.83rem; color: #fdba74; line-height: 1.6; }
+  .note-box strong { color: var(--accent2); }
+  .note-box.easy-note { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.3); color: #93c5fd; }
+  .note-box.easy-note strong { color: var(--blue); }
+
+  .output-box { background: #0a0f0a; border: 1px solid #1a3020; border-radius: 6px; padding: 12px 16px; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #86efac; line-height: 1.7; }
+  .output-label { font-size: 0.7rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-bottom: 6px; letter-spacing: 1px; }
+
+  /* easy version badge pill */
+  .easy-pill {
+    display: inline-block; background: rgba(59,130,246,0.12); border: 1px solid var(--blue);
+    color: var(--blue); font-size: 0.68rem; font-family: 'JetBrains Mono', monospace;
+    padding: 2px 9px; border-radius: 20px; margin-left: 6px; vertical-align: middle;
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 10px 0 16px; }
+
+  /* new questions section banner */
+  .new-banner {
+    background: linear-gradient(135deg, #1a1040, #0f0a2a);
+    border: 1px solid rgba(167,139,250,0.4);
+    border-radius: 12px; padding: 20px 24px; margin: 48px 0 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .new-banner-icon { font-size: 2rem; flex-shrink: 0; }
+  .new-banner h2 { color: var(--purple); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+  .new-banner p  { color: var(--muted); font-size: 0.83rem; line-height: 1.5; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 60px; font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<header>
+  <div class="container">
+    <h1>Programming Techniques <span>&</span> Problem Solving</h1>
+    <p>Edexcel IGCSE Computer Science — Paper 2 Python Solutions + Easy Alternatives + New Practice Questions</p>
+    <div>
+      <span class="badge">2025</span>
+      <span class="badge">2022 June</span>
+      <span class="badge">2021 Nov</span>
+      <span class="badge">2021 June</span>
+      <span class="badge blue">Python 3</span>
+      <span class="badge green">Toggle Answers</span>
+      <span class="badge new">★ New Questions</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ==================== 2025 Q04c ==================== -->
+<div class="year-section">
+  <div class="year-label">📅 2025 — Q04c</div>
+
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">Q04c</div>
+      <div class="q-title">Eli's Dice Game — Booster Score Program</div>
+      <div class="marks">8 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Eli's program has the following requirements:</p>
+      <ul class="req-list">
+        <li>A roll of the dice is a random number between 1 and 6.</li>
+        <li>The dice is rolled three times.</li>
+        <li>The numbers rolled are added to a subtotal.</li>
+        <li>The final score is calculated by multiplying the subtotal by a booster value.</li>
+        <li>The booster value starts at 1.</li>
+        <li>Each time a 3 or 6 is rolled, the booster value is incremented by 1.</li>
+        <li>The game outputs the value of each roll, and the final score.</li>
+      </ul>
+
+      <p style="margin-top:12px; color:var(--muted);">Example trace table (Figure 6):</p>
+      <table class="trace-table">
+        <thead><tr><th>Output</th><th>Subtotal</th><th>Booster</th></tr></thead>
+        <tbody>
+          <tr><td>Rolled: 3</td><td>0 + 3 = 3</td><td>3 rolled, so incremented to 2</td></tr>
+          <tr><td>Rolled: 2</td><td>3 + 2 = 5</td><td>Neither 3 nor 6 rolled</td></tr>
+          <tr><td>Rolled: 6</td><td>5 + 6 = 11</td><td>6 rolled, so incremented to 3</td></tr>
+          <tr><td>Score 33</td><td colspan="2">Subtotal (11) × Booster (3) = 33</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:12px; color:var(--muted); font-size:0.82rem;">Starter code provided in Q04c:</p>
+      <div class="starter-code">
+<pre><span class="c-comment"># Q04c</span>
+<span class="c-keyword">import</span> random
+<span class="c-var">SIDES</span> = <span class="c-number">6</span>
+<span class="c-var">THROWS</span> = <span class="c-number">3</span>
+<span class="c-var">roll</span> = <span class="c-blank">___</span>
+<span class="c-var">subtotal</span> = <span class="c-blank">___</span>
+<span class="c-var">booster</span> = <span class="c-blank">___</span>
+<span class="c-var">finalScore</span> = <span class="c-blank">___</span>
+<span class="c-comment"># roll dice 3 times</span>
+    <span class="c-comment"># display number rolled</span>
+    <span class="c-comment"># update subtotal</span>
+    <span class="c-comment"># check for roll of 3 or 6 and increment booster if needed</span>
+<span class="c-comment"># calculate and output final score</span></pre>
+      </div>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-2025-q4c')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-2025-q4c')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-2025-q4c">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Q04c — Dice Booster Game</span>
+
+<span class="c-keyword">import</span> random
+
+<span class="c-var">SIDES</span>  = <span class="c-number">6</span>
+<span class="c-var">THROWS</span> = <span class="c-number">3</span>
+
+<span class="c-var">roll</span>       = <span class="c-number">0</span>
+<span class="c-var">subtotal</span>   = <span class="c-number">0</span>
+<span class="c-var">booster</span>    = <span class="c-number">1</span>
+<span class="c-var">finalScore</span> = <span class="c-number">0</span>
+
+<span class="c-keyword">for</span> i <span class="c-keyword">in</span> range(THROWS):
+    roll = random.randint(<span class="c-number">1</span>, SIDES)
+    print(<span class="c-string">"Rolled:"</span>, roll)
+    subtotal = subtotal + roll
+    <span class="c-keyword">if</span> roll == <span class="c-number">3</span> <span class="c-keyword">or</span> roll == <span class="c-number">6</span>:
+        booster = booster + <span class="c-number">1</span>
+
+finalScore = subtotal * booster
+print(<span class="c-string">"Score"</span>, finalScore)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="output-box">Rolled: 3
+Rolled: 2
+Rolled: 6
+Score 33</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • <code>roll = 0</code>, <code>subtotal = 0</code> start at zero; <code>booster = 1</code> starts at 1.<br>
+          • <code>for i in range(THROWS):</code> loops exactly 3 times using the constant.<br>
+          • <code>random.randint(1, SIDES)</code> gives a number from 1 to 6 inclusive.<br>
+          • The <code>if roll == 3 or roll == 6:</code> check happens inside the loop after each roll.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-2025-q4c">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — Step by Step</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — no constants, no loop counter variable needed</span>
+
+<span class="c-keyword">import</span> random
+
+<span class="c-comment"># start values</span>
+<span class="c-var">subtotal</span> = <span class="c-number">0</span>
+<span class="c-var">booster</span>  = <span class="c-number">1</span>
+
+<span class="c-comment"># roll 1</span>
+<span class="c-var">roll1</span> = random.randint(<span class="c-number">1</span>, <span class="c-number">6</span>)
+print(<span class="c-string">"Rolled:"</span>, roll1)
+subtotal = subtotal + roll1
+<span class="c-keyword">if</span> roll1 == <span class="c-number">3</span> <span class="c-keyword">or</span> roll1 == <span class="c-number">6</span>:
+    booster = booster + <span class="c-number">1</span>
+
+<span class="c-comment"># roll 2</span>
+<span class="c-var">roll2</span> = random.randint(<span class="c-number">1</span>, <span class="c-number">6</span>)
+print(<span class="c-string">"Rolled:"</span>, roll2)
+subtotal = subtotal + roll2
+<span class="c-keyword">if</span> roll2 == <span class="c-number">3</span> <span class="c-keyword">or</span> roll2 == <span class="c-number">6</span>:
+    booster = booster + <span class="c-number">1</span>
+
+<span class="c-comment"># roll 3</span>
+<span class="c-var">roll3</span> = random.randint(<span class="c-number">1</span>, <span class="c-number">6</span>)
+print(<span class="c-string">"Rolled:"</span>, roll3)
+subtotal = subtotal + roll3
+<span class="c-keyword">if</span> roll3 == <span class="c-number">3</span> <span class="c-keyword">or</span> roll3 == <span class="c-number">6</span>:
+    booster = booster + <span class="c-number">1</span>
+
+<span class="c-comment"># final score</span>
+<span class="c-var">finalScore</span> = subtotal * booster
+print(<span class="c-string">"Score"</span>, finalScore)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier to understand:</strong><br>
+          • No <code>for</code> loop — each roll is written out one by one so you can see exactly what happens.<br>
+          • Same logic as the model answer, just repeated 3 times instead of looped.<br>
+          • Perfect for understanding the steps before learning loops.<br>
+          • <strong>In the exam</strong>, the loop version (model answer) is expected — but understanding this first helps a lot.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 2022 June ==================== -->
+<div class="year-section">
+  <div class="year-label">📅 2022 June — Q03</div>
+
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">Q03</div>
+      <div class="q-title">Manjit's Textbook Order Price Calculator</div>
+      <div class="marks">6 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Manjit sells copies of a science textbook to schools. She needs a program to process textbook orders. It must:</p>
+      <ul class="req-list">
+        <li>Accept the input of the number of textbooks required.</li>
+        <li>Generate the price per textbook (based on quantity ordered).</li>
+        <li>Generate the total cost of the order.</li>
+        <li>Display the price per textbook and the total cost of the order.</li>
+      </ul>
+      <p style="margin-top:12px; color:var(--muted);">Price per textbook depends on quantity:</p>
+      <table class="price-table">
+        <thead><tr><th>Quantity</th><th>Price per textbook</th></tr></thead>
+        <tbody>
+          <tr><td>1 – 5</td><td>£20.00</td></tr>
+          <tr><td>6 – 9</td><td>£15.00</td></tr>
+          <tr><td>10 or more</td><td>£12.00</td></tr>
+        </tbody>
+      </table>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-2022-q3')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-2022-q3')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-2022-q3">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Q03 — Textbook Order Program</span>
+
+<span class="c-var">quantity</span> = int(input(<span class="c-string">"Enter number of textbooks: "</span>))
+
+<span class="c-keyword">if</span> quantity &lt;= <span class="c-number">5</span>:
+    price = <span class="c-number">20.00</span>
+<span class="c-keyword">elif</span> quantity &lt;= <span class="c-number">9</span>:
+    price = <span class="c-number">15.00</span>
+<span class="c-keyword">else</span>:
+    price = <span class="c-number">12.00</span>
+
+<span class="c-var">total</span> = quantity * price
+
+print(<span class="c-string">"Price per textbook: £"</span>, price)
+print(<span class="c-string">"Total cost of order: £"</span>, total)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT (quantity = 7)</div>
+        <div class="output-box">Enter number of textbooks: 7
+Price per textbook: £ 15.0
+Total cost of order: £ 105.0</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • <code>int(input(...))</code> converts the user's text input into a whole number.<br>
+          • <code>elif</code> is only checked if the first <code>if</code> is False — so <code>elif quantity &lt;= 9</code> already knows quantity is more than 5.<br>
+          • Multiply quantity × price to get total cost.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-2022-q3">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — Beginner Friendly</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — using AND to check both boundaries clearly</span>
+
+<span class="c-var">quantity</span> = int(input(<span class="c-string">"Enter number of textbooks: "</span>))
+
+<span class="c-comment"># set a starting price of 0</span>
+<span class="c-var">price</span> = <span class="c-number">0</span>
+
+<span class="c-comment"># check which price band the quantity falls into</span>
+<span class="c-keyword">if</span> quantity &gt;= <span class="c-number">1</span> <span class="c-keyword">and</span> quantity &lt;= <span class="c-number">5</span>:
+    price = <span class="c-number">20</span>
+
+<span class="c-keyword">if</span> quantity &gt;= <span class="c-number">6</span> <span class="c-keyword">and</span> quantity &lt;= <span class="c-number">9</span>:
+    price = <span class="c-number">15</span>
+
+<span class="c-keyword">if</span> quantity &gt;= <span class="c-number">10</span>:
+    price = <span class="c-number">12</span>
+
+<span class="c-comment"># calculate total</span>
+<span class="c-var">total</span> = quantity * price
+
+<span class="c-comment"># display results</span>
+print(<span class="c-string">"Price per textbook: £"</span>, price)
+print(<span class="c-string">"Total cost: £"</span>, total)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier to understand:</strong><br>
+          • Uses three separate <code>if</code> statements — one for each price band — so each rule is completely clear.<br>
+          • Both boundaries are shown (e.g. <code>quantity &gt;= 6 and quantity &lt;= 9</code>) so you never have to guess what range applies.<br>
+          • <strong>Tip:</strong> The model answer's <code>elif</code> chain is shorter and preferred in the exam, but this version helps you see the logic first.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 2021 November ==================== -->
+<div class="year-section">
+  <div class="year-label">📅 2021 November — Q01e</div>
+
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">Q01e</div>
+      <div class="q-title">Multiplication Table Program</div>
+      <div class="marks">5 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A program is needed to calculate and print a multiplication table for a number that is input by the user.</p>
+      <p style="margin-top:8px; color:var(--muted);">Example output when the number 2 is input (Figure 2):</p>
+      <div class="menu-box">Enter the number: 2
+1 x 2 is 2
+2 x 2 is 4
+3 x 2 is 6
+4 x 2 is 8
+5 x 2 is 10
+6 x 2 is 12
+7 x 2 is 14
+8 x 2 is 16
+9 x 2 is 18
+10 x 2 is 20
+11 x 2 is 22
+12 x 2 is 24</div>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-2021nov-q1e')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-2021nov-q1e')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-2021nov-q1e">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Q01e — Multiplication Table</span>
+
+<span class="c-var">number</span> = int(input(<span class="c-string">"Enter the number: "</span>))
+
+<span class="c-keyword">for</span> i <span class="c-keyword">in</span> range(<span class="c-number">1</span>, <span class="c-number">13</span>):
+    result = i * number
+    print(i, <span class="c-string">"x"</span>, number, <span class="c-string">"is"</span>, result)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT (number = 2)</div>
+        <div class="output-box">Enter the number: 2
+1 x 2 is 2
+2 x 2 is 4
+...
+12 x 2 is 24</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • <code>range(1, 13)</code> gives numbers 1 through 12 (13 is not included).<br>
+          • Inside the loop, <code>i</code> is the counter (1, 2, 3 … 12).<br>
+          • <code>result = i * number</code> calculates the answer for each row.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-2021nov-q1e">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — Using a while loop</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — using a while loop with a counter</span>
+
+<span class="c-var">number</span> = int(input(<span class="c-string">"Enter the number: "</span>))
+
+<span class="c-comment"># start counter at 1</span>
+<span class="c-var">counter</span> = <span class="c-number">1</span>
+
+<span class="c-comment"># keep going until counter reaches 12</span>
+<span class="c-keyword">while</span> counter &lt;= <span class="c-number">12</span>:
+    <span class="c-var">result</span> = counter * number
+    print(counter, <span class="c-string">"x"</span>, number, <span class="c-string">"is"</span>, result)
+    counter = counter + <span class="c-number">1</span></pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier to understand:</strong><br>
+          • A <code>while</code> loop with a counter is sometimes easier to picture — the counter starts at 1, you do the maths, then add 1 and repeat.<br>
+          • <code>counter = counter + 1</code> is very explicit — you can see the counter growing each step.<br>
+          • Both versions produce identical output. The <code>for</code> loop (model answer) is more compact and preferred in exams.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 2021 June ==================== -->
+<div class="year-section">
+  <div class="year-label">📅 2021 June — Q03c &amp; Q05</div>
+
+  <!-- Leap Year -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">Q03c</div>
+      <div class="q-title">Leap Year Checker</div>
+      <div class="marks">6 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A leap year is a year that has 366 days rather than 365 days. A leap year usually occurs every four years.</p>
+      <p style="margin-top:8px;">A year is a leap year if it:</p>
+      <ul class="req-list">
+        <li>Can be exactly divided by 400, <strong>OR</strong></li>
+        <li>Can be exactly divided by 4, but <strong>NOT</strong> exactly divided by 100.</li>
+      </ul>
+      <p style="margin-top:8px; color:var(--muted);">Leap years: 2000, 2012, 2020 &nbsp;|&nbsp; Not leap years: 1700, 1900, 2021</p>
+      <p style="margin-top:8px;">A program is needed that will accept the input of a year and output whether it is a leap year or not.</p>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-2021jun-q3c')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-2021jun-q3c')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-2021jun-q3c">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Q03c — Leap Year Checker</span>
+
+<span class="c-var">year</span> = int(input(<span class="c-string">"Enter a year: "</span>))
+
+<span class="c-keyword">if</span> year % <span class="c-number">400</span> == <span class="c-number">0</span>:
+    print(year, <span class="c-string">"is a leap year"</span>)
+<span class="c-keyword">elif</span> year % <span class="c-number">4</span> == <span class="c-number">0</span> <span class="c-keyword">and</span> year % <span class="c-number">100</span> != <span class="c-number">0</span>:
+    print(year, <span class="c-string">"is a leap year"</span>)
+<span class="c-keyword">else</span>:
+    print(year, <span class="c-string">"is not a leap year"</span>)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="output-box">Enter a year: 2000
+2000 is a leap year
+
+Enter a year: 1900
+1900 is not a leap year
+
+Enter a year: 2024
+2024 is a leap year</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • <code>%</code> is the modulo operator — it gives the remainder. If remainder is 0, the number divides exactly.<br>
+          • Check divisible by 400 first (covers special centuries like 2000).<br>
+          • Then check divisible by 4 but NOT by 100 (covers normal leap years).<br>
+          • Everything else is not a leap year.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-2021jun-q3c">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — Using a flag variable</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — using a True/False flag to track the result</span>
+
+<span class="c-var">year</span> = int(input(<span class="c-string">"Enter a year: "</span>))
+
+<span class="c-comment"># start by assuming it is NOT a leap year</span>
+<span class="c-var">isLeap</span> = <span class="c-keyword">False</span>
+
+<span class="c-comment"># rule 1: divisible by 400</span>
+<span class="c-keyword">if</span> year % <span class="c-number">400</span> == <span class="c-number">0</span>:
+    isLeap = <span class="c-keyword">True</span>
+
+<span class="c-comment"># rule 2: divisible by 4 but NOT by 100</span>
+<span class="c-keyword">if</span> year % <span class="c-number">4</span> == <span class="c-number">0</span> <span class="c-keyword">and</span> year % <span class="c-number">100</span> != <span class="c-number">0</span>:
+    isLeap = <span class="c-keyword">True</span>
+
+<span class="c-comment"># display result based on the flag</span>
+<span class="c-keyword">if</span> isLeap == <span class="c-keyword">True</span>:
+    print(year, <span class="c-string">"is a leap year"</span>)
+<span class="c-keyword">else</span>:
+    print(year, <span class="c-string">"is not a leap year"</span>)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier to understand:</strong><br>
+          • Uses a <strong>flag variable</strong> <code>isLeap</code> — it starts as <code>False</code> and is only changed to <code>True</code> if a leap year rule is met.<br>
+          • Each rule is a separate <code>if</code> block — clear and easy to check individually.<br>
+          • The final <code>if/else</code> just reads the flag and displays the message.<br>
+          • <strong>Tip:</strong> The <code>%</code> (modulo) operator gives the remainder — if <code>year % 4 == 0</code>, the year divides exactly by 4.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Capital City Quiz -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">Q05</div>
+      <div class="q-title">Country &amp; Capital City Guessing Game</div>
+      <div class="marks">20 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Bianca has started to write a program — a guessing game about countries and their capital cities.</p>
+      <p style="margin-top:10px; color:var(--muted); font-size:0.82rem;">The program displays this menu:</p>
+      <div class="menu-box">Menu
+--------------------------------------
+[1] Add player name
+[2] Play guess the capital city
+[3] End game
+--------------------------------------
+Input your menu choice: </div>
+
+      <p style="margin-top:10px;"><strong style="color:#fff;">Menu choice [1] — Add player name</strong></p>
+      <ul class="req-list">
+        <li>Player must input a player name.</li>
+      </ul>
+      <p style="margin-top:10px;"><strong style="color:#fff;">Menu choice [2] — Play guess the capital city</strong></p>
+      <ul class="req-list">
+        <li>Player must answer five questions.</li>
+        <li>They select a question by choosing a valid question number.</li>
+        <li>Each question can only be selected once (no repeats).</li>
+        <li>The question is displayed and the player inputs the capital city.</li>
+        <li>If correct, score is incremented by 1.</li>
+        <li>If incorrect, the correct answer is displayed.</li>
+      </ul>
+      <p style="margin-top:10px;"><strong style="color:#fff;">Menu choice [3] — End game</strong></p>
+      <ul class="req-list">
+        <li>Display the player name and final score.</li>
+        <li>Program must work even if more countries are added to the data file.</li>
+      </ul>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-2021jun-q5')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-2021jun-q5')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-2021jun-q5">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Q05 — Capital City Guessing Game</span>
+
+<span class="c-var">countries</span> = [
+    [<span class="c-string">"France"</span>,    <span class="c-string">"Paris"</span>],
+    [<span class="c-string">"Germany"</span>,   <span class="c-string">"Berlin"</span>],
+    [<span class="c-string">"Japan"</span>,     <span class="c-string">"Tokyo"</span>],
+    [<span class="c-string">"Brazil"</span>,    <span class="c-string">"Brasilia"</span>],
+    [<span class="c-string">"Australia"</span>, <span class="c-string">"Canberra"</span>],
+    [<span class="c-string">"Egypt"</span>,     <span class="c-string">"Cairo"</span>],
+    [<span class="c-string">"India"</span>,     <span class="c-string">"New Delhi"</span>],
+]
+
+<span class="c-var">playerName</span> = <span class="c-string">""</span>
+<span class="c-var">score</span> = <span class="c-number">0</span>
+
+<span class="c-keyword">def</span> showMenu():
+    print(<span class="c-string">"\nMenu"</span>)
+    print(<span class="c-string">"--------------------------------------"</span>)
+    print(<span class="c-string">"[1] Add player name"</span>)
+    print(<span class="c-string">"[2] Play guess the capital city"</span>)
+    print(<span class="c-string">"[3] End game"</span>)
+    print(<span class="c-string">"--------------------------------------"</span>)
+
+<span class="c-var">choice</span> = <span class="c-string">""</span>
+<span class="c-keyword">while</span> choice != <span class="c-string">"3"</span>:
+    showMenu()
+    choice = input(<span class="c-string">"Input your menu choice: "</span>)
+
+    <span class="c-keyword">if</span> choice == <span class="c-string">"1"</span>:
+        playerName = input(<span class="c-string">"Enter player name: "</span>)
+
+    <span class="c-keyword">elif</span> choice == <span class="c-string">"2"</span>:
+        score = <span class="c-number">0</span>
+        used = []
+        <span class="c-keyword">for</span> q <span class="c-keyword">in</span> range(<span class="c-number">5</span>):
+            print(<span class="c-string">"\nQuestion"</span>, q + <span class="c-number">1</span>, <span class="c-string">"of 5"</span>)
+            print(<span class="c-string">"Available questions:"</span>)
+            <span class="c-keyword">for</span> i <span class="c-keyword">in</span> range(len(countries)):
+                <span class="c-keyword">if</span> i <span class="c-keyword">not in</span> used:
+                    print(<span class="c-string">"  ["</span> + str(i + <span class="c-number">1</span>) + <span class="c-string">"]"</span>, countries[i][<span class="c-number">0</span>])
+            <span class="c-var">valid</span> = <span class="c-keyword">False</span>
+            <span class="c-keyword">while not</span> valid:
+                pick = int(input(<span class="c-string">"Choose a question number: "</span>)) - <span class="c-number">1</span>
+                <span class="c-keyword">if</span> <span class="c-number">0</span> &lt;= pick &lt; len(countries) <span class="c-keyword">and</span> pick <span class="c-keyword">not in</span> used:
+                    valid = <span class="c-keyword">True</span>
+                <span class="c-keyword">else</span>:
+                    print(<span class="c-string">"Invalid or already used. Try again."</span>)
+            used.append(pick)
+            print(<span class="c-string">"What is the capital of"</span>, countries[pick][<span class="c-number">0</span>] + <span class="c-string">"?"</span>)
+            <span class="c-var">answer</span> = input(<span class="c-string">"Your answer: "</span>)
+            <span class="c-keyword">if</span> answer.lower() == countries[pick][<span class="c-number">1</span>].lower():
+                print(<span class="c-string">"Correct!"</span>)
+                score = score + <span class="c-number">1</span>
+            <span class="c-keyword">else</span>:
+                print(<span class="c-string">"Wrong! The answer is"</span>, countries[pick][<span class="c-number">1</span>])
+
+    <span class="c-keyword">elif</span> choice == <span class="c-string">"3"</span>:
+        print(<span class="c-string">"\n--- Game Over ---"</span>)
+        print(<span class="c-string">"Player:"</span>, playerName)
+        print(<span class="c-string">"Score:"</span>, score)</pre>
+        </div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • The <code>countries</code> list holds all data — add more rows and the program still works.<br>
+          • <code>used = []</code> tracks already-chosen questions so they cannot be repeated.<br>
+          • <code>while not valid:</code> keeps asking until the player picks a valid, unused question number.<br>
+          • <code>.lower()</code> makes the answer check case-insensitive.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-2021jun-q5">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — Fixed 5 questions, no inner while loop</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — fixed list of 5 questions, simpler structure</span>
+<span class="c-comment"># No inner while loop — accepts any answer without re-asking</span>
+
+<span class="c-comment"># country data — two separate lists</span>
+<span class="c-var">countryList</span> = [<span class="c-string">"France"</span>, <span class="c-string">"Germany"</span>, <span class="c-string">"Japan"</span>, <span class="c-string">"Brazil"</span>, <span class="c-string">"Egypt"</span>]
+<span class="c-var">capitalList</span> = [<span class="c-string">"Paris"</span>,  <span class="c-string">"Berlin"</span>,  <span class="c-string">"Tokyo"</span>, <span class="c-string">"Brasilia"</span>, <span class="c-string">"Cairo"</span>]
+
+<span class="c-var">playerName</span> = <span class="c-string">""</span>
+<span class="c-var">score</span>      = <span class="c-number">0</span>
+<span class="c-var">choice</span>     = <span class="c-string">"0"</span>
+
+<span class="c-keyword">while</span> choice != <span class="c-string">"3"</span>:
+    print(<span class="c-string">"\nMenu"</span>)
+    print(<span class="c-string">"[1] Add player name"</span>)
+    print(<span class="c-string">"[2] Play game"</span>)
+    print(<span class="c-string">"[3] End game"</span>)
+    choice = input(<span class="c-string">"Input your menu choice: "</span>)
+
+    <span class="c-keyword">if</span> choice == <span class="c-string">"1"</span>:
+        playerName = input(<span class="c-string">"Enter your name: "</span>)
+
+    <span class="c-keyword">elif</span> choice == <span class="c-string">"2"</span>:
+        score = <span class="c-number">0</span>
+        <span class="c-comment"># ask all 5 questions in order</span>
+        <span class="c-keyword">for</span> i <span class="c-keyword">in</span> range(<span class="c-number">5</span>):
+            print(<span class="c-string">"What is the capital of"</span>, countryList[i] + <span class="c-string">"?"</span>)
+            <span class="c-var">answer</span> = input(<span class="c-string">"Your answer: "</span>)
+            <span class="c-keyword">if</span> answer.lower() == capitalList[i].lower():
+                print(<span class="c-string">"Correct!"</span>)
+                score = score + <span class="c-number">1</span>
+            <span class="c-keyword">else</span>:
+                print(<span class="c-string">"Wrong! The answer is"</span>, capitalList[i])
+        print(<span class="c-string">"You scored"</span>, score, <span class="c-string">"out of 5"</span>)
+
+    <span class="c-keyword">elif</span> choice == <span class="c-string">"3"</span>:
+        print(<span class="c-string">"Player:"</span>, playerName)
+        print(<span class="c-string">"Final Score:"</span>, score)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier to understand:</strong><br>
+          • Questions are asked in fixed order (no question-picking) — removes the most complex part of the model answer.<br>
+          • Two separate lists (<code>countryList</code> and <code>capitalList</code>) instead of a 2D list — easier to set up and read.<br>
+          • No inner <code>while not valid</code> loop — keeps the structure simple.<br>
+          • The outer <code>while choice != "3"</code> loop still runs the menu correctly.<br>
+          • <strong>For full marks</strong> in the exam you'd need the question-selection and no-repeat logic from the model answer.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== NEW PRACTICE QUESTIONS ==================== -->
+<div class="new-banner">
+  <div class="new-banner-icon">✦</div>
+  <div>
+    <h2>New Practice Questions</h2>
+    <p>Original questions in the same style as Edexcel IGCSE Paper 2. Each tests the same skills as the past papers above — selection, iteration, variables, and simple data handling in Python.</p>
+  </div>
+</div>
+
+<div class="year-section">
+  <div class="year-label new-section">✦ Practice Set A — New Questions</div>
+
+  <!-- NQ1: Cinema Ticket Pricing -->
+  <div class="question-card new-q">
+    <div class="q-header">
+      <div class="q-num new">NQ1</div>
+      <div class="q-title">Cinema Ticket Price Calculator</div>
+      <div class="marks new">6 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A cinema needs a program to calculate the cost of tickets. The price depends on the age of the customer.</p>
+      <p style="margin-top:12px; color:var(--muted);">Ticket price by age:</p>
+      <table class="price-table">
+        <thead><tr><th>Age</th><th>Ticket Price</th></tr></thead>
+        <tbody>
+          <tr><td>Under 12</td><td>£5.00</td></tr>
+          <tr><td>12 – 17</td><td>£8.00</td></tr>
+          <tr><td>18 – 59</td><td>£12.00</td></tr>
+          <tr><td>60 or over</td><td>£7.00</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;">Write a program that:</p>
+      <ul class="req-list">
+        <li>Asks the user to enter their age.</li>
+        <li>Works out the correct ticket price based on the table above.</li>
+        <li>Displays the ticket price.</li>
+      </ul>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-nq1')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-nq1')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-nq1">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># NQ1 — Cinema Ticket Price Calculator</span>
+
+<span class="c-var">age</span> = int(input(<span class="c-string">"Enter your age: "</span>))
+
+<span class="c-keyword">if</span> age &lt; <span class="c-number">12</span>:
+    price = <span class="c-number">5.00</span>
+<span class="c-keyword">elif</span> age &lt;= <span class="c-number">17</span>:
+    price = <span class="c-number">8.00</span>
+<span class="c-keyword">elif</span> age &lt;= <span class="c-number">59</span>:
+    price = <span class="c-number">12.00</span>
+<span class="c-keyword">else</span>:
+    price = <span class="c-number">7.00</span>
+
+print(<span class="c-string">"Ticket price: £"</span>, price)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="output-box">Enter your age: 15
+Ticket price: £ 8.0</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • Four price bands need four branches: <code>if</code>, <code>elif</code>, <code>elif</code>, <code>else</code>.<br>
+          • Because <code>elif</code> only runs when the previous condition is False, you only need to check the upper boundary each time.<br>
+          • The <code>else</code> catches everyone aged 60 and over with no extra condition needed.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-nq1">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — each age band checked with AND, fully explicit</span>
+
+<span class="c-var">age</span>   = int(input(<span class="c-string">"Enter your age: "</span>))
+<span class="c-var">price</span> = <span class="c-number">0</span>
+
+<span class="c-keyword">if</span> age &lt; <span class="c-number">12</span>:
+    price = <span class="c-number">5</span>
+
+<span class="c-keyword">if</span> age &gt;= <span class="c-number">12</span> <span class="c-keyword">and</span> age &lt;= <span class="c-number">17</span>:
+    price = <span class="c-number">8</span>
+
+<span class="c-keyword">if</span> age &gt;= <span class="c-number">18</span> <span class="c-keyword">and</span> age &lt;= <span class="c-number">59</span>:
+    price = <span class="c-number">12</span>
+
+<span class="c-keyword">if</span> age &gt;= <span class="c-number">60</span>:
+    price = <span class="c-number">7</span>
+
+print(<span class="c-string">"Ticket price: £"</span>, price)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier:</strong> Each band is a completely separate <code>if</code> with both boundaries shown. You can read each rule directly from the table and translate it line by line.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NQ2: Times Table Checker -->
+  <div class="question-card new-q">
+    <div class="q-header">
+      <div class="q-num new">NQ2</div>
+      <div class="q-title">Times Table Quiz</div>
+      <div class="marks new">8 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A teacher wants a program to help students practise their times tables.</p>
+      <p style="margin-top:10px;">Write a program that:</p>
+      <ul class="req-list">
+        <li>Asks the user which times table they want to practise (a number between 2 and 12).</li>
+        <li>Asks the user 5 questions — each question picks a random multiplier between 1 and 12.</li>
+        <li>Displays the question, e.g. <code>What is 7 x 3?</code></li>
+        <li>Checks the user's answer — displays <code>Correct!</code> or <code>Wrong! The answer is X</code>.</li>
+        <li>Keeps track of the score.</li>
+        <li>At the end, displays the final score out of 5.</li>
+      </ul>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-nq2')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-nq2')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-nq2">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># NQ2 — Times Table Quiz</span>
+
+<span class="c-keyword">import</span> random
+
+<span class="c-var">table</span> = int(input(<span class="c-string">"Which times table? (2-12): "</span>))
+<span class="c-var">score</span> = <span class="c-number">0</span>
+
+<span class="c-keyword">for</span> i <span class="c-keyword">in</span> range(<span class="c-number">5</span>):
+    <span class="c-var">multiplier</span> = random.randint(<span class="c-number">1</span>, <span class="c-number">12</span>)
+    <span class="c-var">correct</span>    = table * multiplier
+    print(<span class="c-string">"What is"</span>, table, <span class="c-string">"x"</span>, multiplier, <span class="c-string">"?"</span>)
+    <span class="c-var">answer</span> = int(input(<span class="c-string">"Your answer: "</span>))
+    <span class="c-keyword">if</span> answer == correct:
+        print(<span class="c-string">"Correct!"</span>)
+        score = score + <span class="c-number">1</span>
+    <span class="c-keyword">else</span>:
+        print(<span class="c-string">"Wrong! The answer is"</span>, correct)
+
+print(<span class="c-string">"Final score:"</span>, score, <span class="c-string">"out of 5"</span>)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="output-box">Which times table? (2-12): 7
+What is 7 x 4 ?
+Your answer: 28
+Correct!
+What is 7 x 9 ?
+Your answer: 62
+Wrong! The answer is 63
+Final score: 1 out of 5</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • <code>import random</code> is needed at the top to use <code>random.randint()</code>.<br>
+          • <code>correct = table * multiplier</code> calculates the right answer before asking the user.<br>
+          • <code>score</code> starts at 0 and is only incremented when the answer matches.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-nq2">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — Fixed multipliers, no random</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — fixed 5 multipliers instead of random ones</span>
+
+<span class="c-var">table</span> = int(input(<span class="c-string">"Which times table? (2-12): "</span>))
+<span class="c-var">score</span> = <span class="c-number">0</span>
+
+<span class="c-comment"># fixed list of 5 multipliers to use as questions</span>
+<span class="c-var">multipliers</span> = [<span class="c-number">3</span>, <span class="c-number">7</span>, <span class="c-number">2</span>, <span class="c-number">10</span>, <span class="c-number">5</span>]
+
+<span class="c-keyword">for</span> i <span class="c-keyword">in</span> range(<span class="c-number">5</span>):
+    <span class="c-var">m</span>       = multipliers[i]
+    <span class="c-var">correct</span> = table * m
+    print(<span class="c-string">"What is"</span>, table, <span class="c-string">"x"</span>, m, <span class="c-string">"?"</span>)
+    <span class="c-var">answer</span> = int(input(<span class="c-string">"Your answer: "</span>))
+    <span class="c-keyword">if</span> answer == correct:
+        print(<span class="c-string">"Correct!"</span>)
+        score = score + <span class="c-number">1</span>
+    <span class="c-keyword">else</span>:
+        print(<span class="c-string">"Wrong! The answer is"</span>, correct)
+
+print(<span class="c-string">"Final score:"</span>, score, <span class="c-string">"out of 5"</span>)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier:</strong> Using a fixed list of multipliers removes the need for <code>import random</code> and <code>randint()</code>, letting you focus on the loop, scoring, and if/else logic first.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NQ3: Bus Fare -->
+  <div class="question-card new-q">
+    <div class="q-header">
+      <div class="q-num new">NQ3</div>
+      <div class="q-title">Bus Fare Calculator with Daily Total</div>
+      <div class="marks new">8 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A bus company wants a program to record daily journeys and calculate earnings.</p>
+      <p style="margin-top:10px; color:var(--muted);">Fare per journey depends on distance:</p>
+      <table class="price-table">
+        <thead><tr><th>Distance (km)</th><th>Fare</th></tr></thead>
+        <tbody>
+          <tr><td>Up to 5 km</td><td>£1.50</td></tr>
+          <tr><td>6 – 15 km</td><td>£2.80</td></tr>
+          <tr><td>More than 15 km</td><td>£4.50</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;">Write a program that:</p>
+      <ul class="req-list">
+        <li>Uses a loop to record exactly 5 journeys.</li>
+        <li>For each journey, asks for the distance in km.</li>
+        <li>Works out the fare for that journey using the table above.</li>
+        <li>Displays the fare for each journey.</li>
+        <li>Adds each fare to a running total.</li>
+        <li>After all 5 journeys, displays the total earnings for the day.</li>
+      </ul>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-nq3')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-nq3')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-nq3">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># NQ3 — Bus Fare Calculator</span>
+
+<span class="c-var">total</span> = <span class="c-number">0</span>
+
+<span class="c-keyword">for</span> i <span class="c-keyword">in</span> range(<span class="c-number">5</span>):
+    <span class="c-var">distance</span> = float(input(<span class="c-string">"Enter distance in km: "</span>))
+
+    <span class="c-keyword">if</span> distance &lt;= <span class="c-number">5</span>:
+        fare = <span class="c-number">1.50</span>
+    <span class="c-keyword">elif</span> distance &lt;= <span class="c-number">15</span>:
+        fare = <span class="c-number">2.80</span>
+    <span class="c-keyword">else</span>:
+        fare = <span class="c-number">4.50</span>
+
+    print(<span class="c-string">"Fare: £"</span>, fare)
+    total = total + fare
+
+print(<span class="c-string">"Total earnings for the day: £"</span>, total)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="output-box">Enter distance in km: 3
+Fare: £ 1.5
+Enter distance in km: 12
+Fare: £ 2.8
+...
+Total earnings for the day: £ 17.1</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • <code>total = 0</code> is set before the loop — it accumulates inside the loop.<br>
+          • The <code>if/elif/else</code> for fare is inside the loop so it runs once per journey.<br>
+          • <code>total = total + fare</code> adds each journey's fare to the running total.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-nq3">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — while loop with counter</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — while loop makes the counter very visible</span>
+
+<span class="c-var">total</span>   = <span class="c-number">0</span>
+<span class="c-var">journey</span> = <span class="c-number">1</span>
+
+<span class="c-keyword">while</span> journey &lt;= <span class="c-number">5</span>:
+    print(<span class="c-string">"Journey"</span>, journey)
+    <span class="c-var">distance</span> = float(input(<span class="c-string">"Enter distance in km: "</span>))
+    <span class="c-var">fare</span>     = <span class="c-number">0</span>
+
+    <span class="c-keyword">if</span> distance &lt;= <span class="c-number">5</span>:
+        fare = <span class="c-number">1.50</span>
+
+    <span class="c-keyword">if</span> distance &gt; <span class="c-number">5</span> <span class="c-keyword">and</span> distance &lt;= <span class="c-number">15</span>:
+        fare = <span class="c-number">2.80</span>
+
+    <span class="c-keyword">if</span> distance &gt; <span class="c-number">15</span>:
+        fare = <span class="c-number">4.50</span>
+
+    print(<span class="c-string">"Fare: £"</span>, fare)
+    total   = total + fare
+    journey = journey + <span class="c-number">1</span>
+
+print(<span class="c-string">"Total earnings: £"</span>, total)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier:</strong> The journey counter is explicit and visible at the top. Separate <code>if</code> statements with clear boundaries make the fare rules easy to read and check.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NQ4: Password Validator -->
+  <div class="question-card new-q">
+    <div class="q-header">
+      <div class="q-num new">NQ4</div>
+      <div class="q-title">Password Strength Checker</div>
+      <div class="marks new">6 marks</div>
+    </div>
+    <div class="q-body">
+      <p>A website asks users to create a password. The system must check how strong the password is.</p>
+      <p style="margin-top:10px;">The strength rules are:</p>
+      <ul class="req-list">
+        <li>If the password is <strong>8 or more characters</strong>, it gets 1 strength point.</li>
+        <li>If the password contains <strong>at least one digit</strong> (0–9), it gets 1 strength point.</li>
+        <li>If the password contains <strong>at least one uppercase letter</strong>, it gets 1 strength point.</li>
+      </ul>
+      <p style="margin-top:10px;">Write a program that:</p>
+      <ul class="req-list">
+        <li>Asks the user to enter a password.</li>
+        <li>Checks the three rules above and adds up the strength points.</li>
+        <li>Displays the strength score out of 3.</li>
+        <li>If the score is 3, display <code>Strong password</code>. Otherwise display <code>Weak password</code>.</li>
+      </ul>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-nq4')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-nq4')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-nq4">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># NQ4 — Password Strength Checker</span>
+
+<span class="c-var">password</span> = input(<span class="c-string">"Enter a password: "</span>)
+<span class="c-var">strength</span> = <span class="c-number">0</span>
+
+<span class="c-comment"># rule 1: length check</span>
+<span class="c-keyword">if</span> len(password) &gt;= <span class="c-number">8</span>:
+    strength = strength + <span class="c-number">1</span>
+
+<span class="c-comment"># rule 2: contains a digit</span>
+<span class="c-keyword">for</span> char <span class="c-keyword">in</span> password:
+    <span class="c-keyword">if</span> char &gt;= <span class="c-string">"0"</span> <span class="c-keyword">and</span> char &lt;= <span class="c-string">"9"</span>:
+        strength = strength + <span class="c-number">1</span>
+        <span class="c-keyword">break</span>
+
+<span class="c-comment"># rule 3: contains an uppercase letter</span>
+<span class="c-keyword">for</span> char <span class="c-keyword">in</span> password:
+    <span class="c-keyword">if</span> char &gt;= <span class="c-string">"A"</span> <span class="c-keyword">and</span> char &lt;= <span class="c-string">"Z"</span>:
+        strength = strength + <span class="c-number">1</span>
+        <span class="c-keyword">break</span>
+
+print(<span class="c-string">"Strength score:"</span>, strength, <span class="c-string">"out of 3"</span>)
+
+<span class="c-keyword">if</span> strength == <span class="c-number">3</span>:
+    print(<span class="c-string">"Strong password"</span>)
+<span class="c-keyword">else</span>:
+    print(<span class="c-string">"Weak password"</span>)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="output-box">Enter a password: Hello123
+Strength score: 3 out of 3
+Strong password</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • <code>len(password)</code> returns the number of characters in the string.<br>
+          • Looping through characters and comparing with <code>"0"</code> to <code>"9"</code> checks for digits without needing <code>.isdigit()</code>.<br>
+          • <code>break</code> stops the loop as soon as one matching character is found — so strength only increases by 1 per rule.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-nq4">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — Using hasDigit and hasUpper flags</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — flag variables, no break needed</span>
+
+<span class="c-var">password</span> = input(<span class="c-string">"Enter a password: "</span>)
+<span class="c-var">strength</span> = <span class="c-number">0</span>
+
+<span class="c-comment"># rule 1: length</span>
+<span class="c-keyword">if</span> len(password) &gt;= <span class="c-number">8</span>:
+    strength = strength + <span class="c-number">1</span>
+
+<span class="c-comment"># rule 2: look for a digit using a flag</span>
+<span class="c-var">hasDigit</span> = <span class="c-keyword">False</span>
+<span class="c-keyword">for</span> char <span class="c-keyword">in</span> password:
+    <span class="c-keyword">if</span> char &gt;= <span class="c-string">"0"</span> <span class="c-keyword">and</span> char &lt;= <span class="c-string">"9"</span>:
+        hasDigit = <span class="c-keyword">True</span>
+<span class="c-keyword">if</span> hasDigit == <span class="c-keyword">True</span>:
+    strength = strength + <span class="c-number">1</span>
+
+<span class="c-comment"># rule 3: look for an uppercase letter using a flag</span>
+<span class="c-var">hasUpper</span> = <span class="c-keyword">False</span>
+<span class="c-keyword">for</span> char <span class="c-keyword">in</span> password:
+    <span class="c-keyword">if</span> char &gt;= <span class="c-string">"A"</span> <span class="c-keyword">and</span> char &lt;= <span class="c-string">"Z"</span>:
+        hasUpper = <span class="c-keyword">True</span>
+<span class="c-keyword">if</span> hasUpper == <span class="c-keyword">True</span>:
+    strength = strength + <span class="c-number">1</span>
+
+<span class="c-comment"># display result</span>
+print(<span class="c-string">"Strength score:"</span>, strength, <span class="c-string">"out of 3"</span>)
+<span class="c-keyword">if</span> strength == <span class="c-number">3</span>:
+    print(<span class="c-string">"Strong password"</span>)
+<span class="c-keyword">else</span>:
+    print(<span class="c-string">"Weak password"</span>)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier:</strong> Flag variables (<code>hasDigit</code>, <code>hasUpper</code>) make the logic very clear — the loop just sets the flag to <code>True</code> if found, and strength is updated after the loop. No <code>break</code> needed.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NQ5: Number Guessing Game -->
+  <div class="question-card new-q">
+    <div class="q-header">
+      <div class="q-num new">NQ5</div>
+      <div class="q-title">Number Guessing Game</div>
+      <div class="marks new">10 marks</div>
+    </div>
+    <div class="q-body">
+      <p>Write a number guessing game program. The computer picks a secret number and the player tries to guess it.</p>
+      <p style="margin-top:10px;">The program must:</p>
+      <ul class="req-list">
+        <li>Generate a random whole number between 1 and 50 (the secret number).</li>
+        <li>Give the player a maximum of 6 attempts to guess the number.</li>
+        <li>After each wrong guess, display either <code>Too high!</code> or <code>Too low!</code> to help the player.</li>
+        <li>If the player guesses correctly, display <code>Well done! You guessed it in X attempts.</code></li>
+        <li>If the player uses all 6 attempts without guessing correctly, display <code>Out of guesses! The number was X.</code></li>
+      </ul>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this, 'ans-nq5')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show Answer
+      </button>
+      <button class="toggle-btn easy" onclick="toggleAnswer(this, 'easy-nq5')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ★ Easy Alternative
+      </button>
+
+      <div class="answer-block" id="ans-nq5">
+        <div class="answer-label">MODEL ANSWER — Python</div>
+        <div class="answer-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># NQ5 — Number Guessing Game</span>
+
+<span class="c-keyword">import</span> random
+
+<span class="c-var">secret</span>   = random.randint(<span class="c-number">1</span>, <span class="c-number">50</span>)
+<span class="c-var">attempts</span> = <span class="c-number">0</span>
+<span class="c-var">guessed</span>  = <span class="c-keyword">False</span>
+
+<span class="c-keyword">while</span> attempts &lt; <span class="c-number">6</span> <span class="c-keyword">and</span> guessed == <span class="c-keyword">False</span>:
+    <span class="c-var">guess</span>    = int(input(<span class="c-string">"Enter your guess (1-50): "</span>))
+    attempts = attempts + <span class="c-number">1</span>
+
+    <span class="c-keyword">if</span> guess == secret:
+        print(<span class="c-string">"Well done! You guessed it in"</span>, attempts, <span class="c-string">"attempts."</span>)
+        guessed = <span class="c-keyword">True</span>
+    <span class="c-keyword">elif</span> guess &gt; secret:
+        print(<span class="c-string">"Too high!"</span>)
+    <span class="c-keyword">else</span>:
+        print(<span class="c-string">"Too low!"</span>)
+
+<span class="c-keyword">if</span> guessed == <span class="c-keyword">False</span>:
+    print(<span class="c-string">"Out of guesses! The number was"</span>, secret)</pre>
+        </div>
+        <div class="output-label" style="margin-top:12px;">SAMPLE OUTPUT</div>
+        <div class="output-box">Enter your guess (1-50): 25
+Too low!
+Enter your guess (1-50): 38
+Too high!
+Enter your guess (1-50): 31
+Well done! You guessed it in 3 attempts.</div>
+        <div class="note-box">
+          <strong>Key points:</strong><br>
+          • The <code>while</code> loop runs as long as attempts are less than 6 AND the number hasn't been guessed.<br>
+          • <code>guessed = True</code> inside the correct-answer branch stops the loop on the next iteration.<br>
+          • The <code>if guessed == False</code> check after the loop only runs if all 6 attempts were used without success.
+        </div>
+      </div>
+
+      <div class="answer-block" id="easy-nq5">
+        <div class="answer-label easy-lbl">★ EASY ALTERNATIVE — for loop with early message</div>
+        <div class="answer-code easy-code">
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="c-comment"># Easy version — for loop gives exactly 6 attempts</span>
+
+<span class="c-keyword">import</span> random
+
+<span class="c-var">secret</span>  = random.randint(<span class="c-number">1</span>, <span class="c-number">50</span>)
+<span class="c-var">guessed</span> = <span class="c-keyword">False</span>
+
+<span class="c-keyword">for</span> attempt <span class="c-keyword">in</span> range(<span class="c-number">1</span>, <span class="c-number">7</span>):
+    <span class="c-var">guess</span> = int(input(<span class="c-string">"Attempt "</span> + str(attempt) + <span class="c-string">" — Enter guess (1-50): "</span>))
+
+    <span class="c-keyword">if</span> guess == secret:
+        print(<span class="c-string">"Well done! You guessed it in"</span>, attempt, <span class="c-string">"attempts."</span>)
+        guessed = <span class="c-keyword">True</span>
+        <span class="c-keyword">break</span>
+    <span class="c-keyword">elif</span> guess &gt; secret:
+        print(<span class="c-string">"Too high!"</span>)
+    <span class="c-keyword">else</span>:
+        print(<span class="c-string">"Too low!"</span>)
+
+<span class="c-keyword">if</span> guessed == <span class="c-keyword">False</span>:
+    print(<span class="c-string">"Out of guesses! The number was"</span>, secret)</pre>
+        </div>
+        <div class="note-box easy-note">
+          <strong>Why this is easier:</strong> A <code>for</code> loop with <code>range(1, 7)</code> automatically counts 6 attempts. The <code>attempt</code> variable is available directly as the attempt number. <code>break</code> exits the loop early when the player guesses correctly.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end new practice section -->
+
+<footer>
+  <p>Edexcel IGCSE Computer Science — Paper 2 Python Solutions · Past Papers + New Practice Questions</p>
+</footer>
+
+</div><!-- /container -->
+
+<script>
+  function toggleAnswer(btn, id) {
+    const block  = document.getElementById(id);
+    const isOpen = block.classList.contains('visible');
+    block.classList.toggle('visible', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+    const textNode = btn.childNodes[btn.childNodes.length - 1];
+    if (!isOpen) {
+      textNode.textContent = ' Hide';
+    } else {
+      const isEasy = btn.classList.contains('easy');
+      textNode.textContent = isEasy ? ' ★ Easy Alternative' : ' Show Answer';
+    }
+  }
+
+  function copyCode(btn) {
+    const code = btn.nextElementSibling.textContent;
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Computer Science — File Handling</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: #d8d5cc;
+    --accent: #1a472a;
+    --accent2: #c8102e;
+    --text: #1a1a1a;
+    --muted: #6b6760;
+    --code-bg: #1c1c1e;
+    --code-text: #e8e6e0;
+    --green: #2d6a4f;
+    --green-light: #e8f4ed;
+    --red: #c8102e;
+    --red-light: #fdeaed;
+    --yellow: #f4a800;
+    --yellow-light: #fff8e6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 4px solid var(--yellow);
+  }
+  header .board {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.4rem;
+  }
+  header h1 {
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── YEAR DIVIDER ── */
+  .year-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.2rem;
+  }
+  .year-divider span {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent2);
+    white-space: nowrap;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .year-divider hr {
+    flex: 1;
+    border: none;
+    border-top: 2px solid var(--border);
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .q-header {
+    padding: 1rem 1.4rem;
+    background: #fafaf8;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .q-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .q-meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-marks { background: var(--yellow-light); color: #7a5200; border: 1px solid #f4d06a; }
+  .badge-topic { background: var(--green-light); color: var(--green); border: 1px solid #a8d5be; }
+
+  .q-body { padding: 1.2rem 1.4rem; }
+
+  /* ── SCENARIO TEXT ── */
+  .scenario {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #2a2a2a;
+    margin-bottom: 1rem;
+  }
+  .scenario p { margin-bottom: 0.5rem; }
+  .scenario ul { padding-left: 1.4rem; margin: 0.4rem 0; }
+  .scenario li { margin-bottom: 0.25rem; }
+  .scenario strong { font-weight: 600; }
+
+  /* ── REQUIREMENTS BOX ── */
+  .requirements {
+    background: #f0f4ff;
+    border: 1px solid #c5d0f0;
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .requirements .req-title {
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #3a4fb0;
+    margin-bottom: 0.4rem;
+  }
+  .requirements ul { padding-left: 1.2rem; }
+  .requirements li { margin-bottom: 0.2rem; color: #2a2a2a; }
+
+  /* ── DATA FILE BOX ── */
+  .data-file {
+    margin: 0.8rem 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #bbb;
+  }
+  .data-file-header {
+    background: #3a3a3a;
+    color: #e0e0e0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .data-file-header::before {
+    content: "📄";
+    font-size: 12px;
+  }
+  .data-file-content {
+    background: #2a2a2a;
+    color: #a8e6c0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    padding: 0.8rem 1rem;
+    line-height: 1.7;
+    white-space: pre;
+  }
+
+  /* ── GRADE TABLE ── */
+  .grade-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin: 0.8rem 0;
+  }
+  .grade-table th {
+    background: var(--accent);
+    color: white;
+    padding: 6px 14px;
+    text-align: left;
+    font-weight: 500;
+  }
+  .grade-table td {
+    padding: 6px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .grade-table tr:last-child td { border-bottom: none; }
+  .grade-table tr:nth-child(even) td { background: #f8f8f6; }
+
+  /* ── STARTER CODE ── */
+  .starter-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.9rem 0 0.3rem;
+  }
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: var(--code-text);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  /* syntax colours */
+  .kw  { color: #cf9aff; }
+  .str { color: #7ec989; }
+  .num { color: #ffb347; }
+  .cm  { color: #7a7a8c; font-style: italic; }
+  .fn  { color: #79c6ff; }
+  .var { color: #e8e6e0; }
+
+  /* ── TOGGLE ANSWER BUTTON ── */
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1rem;
+    padding: 7px 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .toggle-btn:hover { background: #0f3018; }
+  .toggle-btn .arrow { transition: transform 0.2s; display: inline-block; }
+  .toggle-btn.open .arrow { transform: rotate(180deg); }
+
+  /* ── ANSWER PANEL ── */
+  .answer-panel {
+    display: none;
+    margin-top: 1rem;
+    border-top: 2px dashed var(--border);
+    padding-top: 1rem;
+  }
+  .answer-panel.visible { display: block; }
+
+  .answer-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.35rem;
+  }
+
+  .tip-box {
+    background: var(--yellow-light);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 5px 5px 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.83rem;
+    margin-top: 0.7rem;
+    line-height: 1.6;
+    color: #5a3e00;
+  }
+  .tip-box strong { font-weight: 600; }
+
+  /* ── ALTERNATIVE METHOD BOX ── */
+  .alt-method {
+    margin-top: 1rem;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #b0cfe8;
+  }
+  .alt-method-header {
+    background: #1a3a5c;
+    color: #a8d8f8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .alt-method-header::before { content: "⚡"; }
+  .alt-method .code-block {
+    border-radius: 0;
+    background: #152232;
+  }
+  .alt-note {
+    background: #e8f4fd;
+    border-left: 3px solid #3a8fc8;
+    border-radius: 0 5px 5px 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.83rem;
+    margin-top: 0;
+    line-height: 1.6;
+    color: #0a3050;
+  }
+  .alt-note strong { font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:rgba(5,10,15,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #1a2a3a;padding:12px 28px;display:flex;align-items:center;gap:16px;font-family:'Space Mono',monospace;"><a href="index.html" style="font-size:11px;letter-spacing:2px;color:#00d4ff;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;">&#8592; IGCSE CS Hub</a><span style="color:#1a2a3a;">|</span><span style="font-size:11px;color:#5a7a99;letter-spacing:1px;">EDEXCEL PAST PAPERS</span></div>
+
+<header>
+  <div class="board">Pearson Edexcel · IGCSE Computer Science (1CP2)</div>
+  <h1>File Handling — Past Paper Questions</h1>
+  <p>2019 · 2021 · 2022 · 2023 · 2024 · 2025 &nbsp;|&nbsp; Python answers · Toggle to reveal</p>
+</header>
+
+<main>
+
+<!-- ═══════════════════ 2025 ═══════════════════ -->
+<div class="year-divider"><span>2025</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 5(b) — Grade Calculator</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">8 marks</span>
+      <span class="badge badge-topic">Writing to file · 2D array</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Martha is writing a program to calculate grades. Each student takes <strong>three tests</strong>. Each test has a maximum score of 50.</p>
+      <p>Scores are stored in a two-dimensional array called <strong>tbl_scores</strong>.</p>
+      <p>The <strong>lowest of the three scores is ignored</strong> and the other two are added to get a total out of 100.</p>
+      <p>Grades are based on this table:</p>
+    </div>
+
+    <table class="grade-table">
+      <tr><th>Total</th><th>Grade</th></tr>
+      <tr><td>80 or more</td><td>Distinction</td></tr>
+      <tr><td>65 to 79</td><td>Merit</td></tr>
+      <tr><td>50 to 64</td><td>Pass</td></tr>
+      <tr><td>49 or less</td><td>Fail</td></tr>
+    </table>
+
+    <div class="scenario">
+      <p>For example, the first student scores 45, 42 and 43. The lowest score 42 is ignored. The total is 88 and the grade is Distinction.</p>
+      <p>Each student's total and grade are saved to a text file. Figure 9 shows part of the text file:</p>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">grades.txt &nbsp;— expected output</div>
+      <div class="data-file-content">88  Distinction
+77  Merit
+96  Distinction
+67  Merit
+48  Fail
+76  Merit</div>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Calculate the total and grade for each student</li>
+        <li>Write total and grade to a new line in the file <strong>grades.txt</strong></li>
+        <li>Display a message to say the grades file has been created</li>
+      </ul>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q05b</div>
+    <div class="code-block"><span class="cm"># Q05b</span>
+
+<span class="var">Tbl_scores</span> = [[<span class="num">45</span>,<span class="num">42</span>,<span class="num">43</span>],[<span class="num">19</span>,<span class="num">36</span>,<span class="num">41</span>],[<span class="num">48</span>,<span class="num">48</span>,<span class="num">48</span>],[<span class="num">35</span>,<span class="num">32</span>,<span class="num">31</span>],
+              [<span class="num">18</span>,<span class="num">22</span>,<span class="num">26</span>],[<span class="num">41</span>,<span class="num">35</span>,<span class="num">31</span>],[<span class="num">15</span>,<span class="num">19</span>,<span class="num">12</span>],[<span class="num">41</span>,<span class="num">39</span>,<span class="num">40</span>],
+              [<span class="num">27</span>,<span class="num">25</span>,<span class="num">22</span>],[<span class="num">32</span>,<span class="num">36</span>,<span class="num">35</span>],[<span class="num">37</span>,<span class="num">36</span>,<span class="num">37</span>],[<span class="num">40</span>,<span class="num">35</span>,<span class="num">41</span>]]
+
+<span class="cm"># ----------------------------------------------</span>
+<span class="cm"># Write your code below this line</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">
+      Show Answer <span class="arrow">▼</span>
+    </button>
+
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="var">gradesFile</span> = <span class="fn">open</span>(<span class="str">"grades.txt"</span>, <span class="str">"w"</span>)
+
+<span class="kw">for</span> <span class="var">student</span> <span class="kw">in</span> <span class="var">Tbl_scores</span>:
+    <span class="var">lowest</span> = <span class="var">student</span>[<span class="num">0</span>]
+    <span class="kw">if</span> <span class="var">student</span>[<span class="num">1</span>] < <span class="var">lowest</span>:
+        <span class="var">lowest</span> = <span class="var">student</span>[<span class="num">1</span>]
+    <span class="kw">if</span> <span class="var">student</span>[<span class="num">2</span>] < <span class="var">lowest</span>:
+        <span class="var">lowest</span> = <span class="var">student</span>[<span class="num">2</span>]
+
+    <span class="var">total</span> = <span class="var">student</span>[<span class="num">0</span>] + <span class="var">student</span>[<span class="num">1</span>] + <span class="var">student</span>[<span class="num">2</span>] - <span class="var">lowest</span>
+
+    <span class="kw">if</span> <span class="var">total</span> >= <span class="num">80</span>:
+        <span class="var">grade</span> = <span class="str">"Distinction"</span>
+    <span class="kw">elif</span> <span class="var">total</span> >= <span class="num">65</span>:
+        <span class="var">grade</span> = <span class="str">"Merit"</span>
+    <span class="kw">elif</span> <span class="var">total</span> >= <span class="num">50</span>:
+        <span class="var">grade</span> = <span class="str">"Pass"</span>
+    <span class="kw">else</span>:
+        <span class="var">grade</span> = <span class="str">"Fail"</span>
+
+    <span class="var">gradesFile</span>.<span class="fn">write</span>(<span class="fn">str</span>(<span class="var">total</span>) + <span class="str">"  "</span> + <span class="var">grade</span> + <span class="str">"\n"</span>)
+
+<span class="var">gradesFile</span>.<span class="fn">close</span>()
+<span class="fn">print</span>(<span class="str">"Grades file has been created."</span>)</div>
+      <div class="tip-box"><strong>Key points:</strong> Find the lowest score using if statements, then total = sum of all three − lowest. Open file with <code>"w"</code> to write. Use <code>\n</code> at the end of each line. Always close the file.</div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using min() and f-strings</div>
+        <div class="code-block"><span class="var">gradesFile</span> = <span class="fn">open</span>(<span class="str">"grades.txt"</span>, <span class="str">"w"</span>)
+
+<span class="kw">for</span> <span class="var">student</span> <span class="kw">in</span> <span class="var">Tbl_scores</span>:
+    <span class="var">total</span> = <span class="fn">sum</span>(<span class="var">student</span>) - <span class="fn">min</span>(<span class="var">student</span>)
+
+    <span class="kw">if</span> <span class="var">total</span> >= <span class="num">80</span>:
+        <span class="var">grade</span> = <span class="str">"Distinction"</span>
+    <span class="kw">elif</span> <span class="var">total</span> >= <span class="num">65</span>:
+        <span class="var">grade</span> = <span class="str">"Merit"</span>
+    <span class="kw">elif</span> <span class="var">total</span> >= <span class="num">50</span>:
+        <span class="var">grade</span> = <span class="str">"Pass"</span>
+    <span class="kw">else</span>:
+        <span class="var">grade</span> = <span class="str">"Fail"</span>
+
+    <span class="var">gradesFile</span>.<span class="fn">write</span>(<span class="fn">f</span><span class="str">"{total}  {grade}\n"</span>)
+
+<span class="var">gradesFile</span>.<span class="fn">close</span>()
+<span class="fn">print</span>(<span class="str">"Grades file has been created."</span>)</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>min(student)</code> finds the lowest of the three scores automatically — no need for manual if-comparisons. <code>sum(student)</code> adds all three at once. f-strings (<code>f"{total}  {grade}\n"</code>) let you put variables directly inside a string — cleaner than joining with <code>+</code> and <code>str()</code>. ⚠️ <em>Use the IGCSE answer in the exam — min/sum/f-strings may not always be accepted.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2024 June ═══════════════════ -->
+<div class="year-divider"><span>2024 June</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 5(c) — Sales Subtotals &amp; Grand Total</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">8 marks</span>
+      <span class="badge badge-topic">Reading file · Split · Running total</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Figure 7 shows the <strong>Sales.txt</strong> file. It stores sales information. Each line has 5 sales values separated by commas.</p>
+      <p>A program is required to calculate and display a <strong>subtotal for each line</strong> and a <strong>grand total</strong> for all sales in the file.</p>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Sales.txt — provided data file</div>
+      <div class="data-file-content">264,140,120,284,192
+420,377,435,376,392
+619,589,606,586,600
+799,811,788,814,788
+982,1007,1013,989,1009</div>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Expected output — Figure 8</div>
+      <div class="data-file-content">1000
+2000
+3000
+4000
+5000
+Grand total: 15000</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q05c</div>
+    <div class="code-block"><span class="cm"># Q05c</span>
+<span class="var">INPUT_FILE</span> = <span class="str">"Sales.txt"</span>    <span class="cm"># Output file name</span>
+<span class="var">COMMA</span> = <span class="str">","</span>                <span class="cm"># Use as a constant</span>
+
+<span class="var">subTotal</span> = <span class="num">0</span>               <span class="cm"># Subtotal for each line</span>
+<span class="var">grandTotal</span> = <span class="num">0</span>             <span class="cm"># Running total</span>
+
+<span class="cm"># Complete the code to open the file for reading</span>
+<span class="var">theFile</span> =
+
+<span class="cm"># Complete the code to read each line of the input file</span>
+<span class="kw">for</span>
+
+    <span class="cm"># Complete the code to split the line into a set of five strings</span>
+    <span class="var">stringSales</span> = <span class="var">line</span>.
+
+    <span class="var">subTotal</span> = <span class="num">0</span>
+
+    <span class="cm"># Add code to sum up each value in the set of five strings</span>
+
+    <span class="cm"># Add code to display the subtotal for the line</span>
+
+    <span class="cm"># Add code to calculate the running total</span>
+
+<span class="cm"># Add code to display the total of all lines in the file</span>
+
+<span class="cm"># Complete the code to close the opened file</span>
+<span class="var">theFile</span>.</div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">
+      Show Answer <span class="arrow">▼</span>
+    </button>
+
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="cm"># Q05c</span>
+<span class="var">INPUT_FILE</span> = <span class="str">"Sales.txt"</span>
+<span class="var">COMMA</span> = <span class="str">","</span>
+
+<span class="var">subTotal</span> = <span class="num">0</span>
+<span class="var">grandTotal</span> = <span class="num">0</span>
+
+<span class="var">theFile</span> = <span class="fn">open</span>(<span class="var">INPUT_FILE</span>, <span class="str">"r"</span>)
+
+<span class="kw">for</span> <span class="var">line</span> <span class="kw">in</span> <span class="var">theFile</span>:
+    <span class="var">stringSales</span> = <span class="var">line</span>.<span class="fn">split</span>(<span class="var">COMMA</span>)
+    <span class="var">subTotal</span> = <span class="num">0</span>
+
+    <span class="var">count</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">count</span> < <span class="num">5</span>:
+        <span class="var">subTotal</span> = <span class="var">subTotal</span> + <span class="fn">int</span>(<span class="var">stringSales</span>[<span class="var">count</span>])
+        <span class="var">count</span> = <span class="var">count</span> + <span class="num">1</span>
+
+    <span class="fn">print</span>(<span class="var">subTotal</span>)
+    <span class="var">grandTotal</span> = <span class="var">grandTotal</span> + <span class="var">subTotal</span>
+
+<span class="fn">print</span>(<span class="str">"Grand total:"</span>, <span class="var">grandTotal</span>)
+<span class="var">theFile</span>.<span class="fn">close</span>()</div>
+      <div class="tip-box"><strong>Key points:</strong> <code>open(INPUT_FILE, "r")</code> opens the file for reading. <code>line.split(COMMA)</code> breaks one line into a list of 5 strings. Convert each to <code>int()</code> before adding. Reset <code>subTotal = 0</code> at the start of each line. Always close the file.</div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using sum() and list comprehension</div>
+        <div class="code-block"><span class="var">grandTotal</span> = <span class="num">0</span>
+
+<span class="var">theFile</span> = <span class="fn">open</span>(<span class="str">"Sales.txt"</span>, <span class="str">"r"</span>)
+
+<span class="kw">for</span> <span class="var">line</span> <span class="kw">in</span> <span class="var">theFile</span>:
+    <span class="var">values</span> = [<span class="fn">int</span>(<span class="var">x</span>) <span class="kw">for</span> <span class="var">x</span> <span class="kw">in</span> <span class="var">line</span>.<span class="fn">split</span>(<span class="str">","</span>)]
+    <span class="var">subTotal</span> = <span class="fn">sum</span>(<span class="var">values</span>)
+    <span class="fn">print</span>(<span class="var">subTotal</span>)
+    <span class="var">grandTotal</span> = <span class="var">grandTotal</span> + <span class="var">subTotal</span>
+
+<span class="fn">print</span>(<span class="str">"Grand total:"</span>, <span class="var">grandTotal</span>)
+<span class="var">theFile</span>.<span class="fn">close</span>()</div>
+        <div class="alt-note"><strong>Why easier:</strong> The list comprehension <code>[int(x) for x in line.split(",")]</code> splits AND converts to integers in one step. Then <code>sum(values)</code> adds them all — no while loop needed. ⚠️ <em>Use the IGCSE answer in the exam — list comprehensions are not required by the syllabus.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2023 June ═══════════════════ -->
+<div class="year-divider"><span>2023 June</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 5(c) — Tuna Data File</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">6 marks</span>
+      <span class="badge badge-topic">Writing to file · Code numbers · Array</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>A scientist is collecting and storing data about tuna. The data collected is: species, length in centimetres, weight in kilograms, age in years.</p>
+      <p>The data is stored in an array. The collected data needs to be written to a file named <strong>TunaData.txt</strong>.</p>
+      <p>Each record stored in the file must have a <strong>code number in the first field</strong>. Code numbers must start at <strong>101</strong>. Each field in a record should be separated by a comma.</p>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">TunaData.txt — expected output (Figure 7)</div>
+      <div class="data-file-content">101,Yellowfin,105,15,3
+102,Albacore,90,15,5
+103,Skipjack,50,3,4
+104,Bigeye,105,25,4
+105,Atlantic Bonito,50,4,2
+106,Northern Bluefin,190,120,11
+107,Southern Bluefin,190,120,11
+108,Tongol,90,20,4</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q05c</div>
+    <div class="code-block"><span class="cm"># Q05c</span>
+<span class="var">tbl_tuna</span> = [[<span class="str">"Yellowfin"</span>,<span class="num">105</span>,<span class="num">15</span>,<span class="num">3</span>],
+             [<span class="str">"Albacore"</span>,<span class="num">90</span>,<span class="num">15</span>,<span class="num">5</span>],
+             [<span class="str">"Skipjack"</span>,<span class="num">50</span>,<span class="num">3</span>,<span class="num">4</span>],
+             [<span class="str">"Bigeye"</span>,<span class="num">105</span>,<span class="num">25</span>,<span class="num">4</span>],
+             [<span class="str">"Atlantic Bonito"</span>,<span class="num">50</span>,<span class="num">4</span>,<span class="num">2</span>],
+             [<span class="str">"Northern Bluefin"</span>,<span class="num">190</span>,<span class="num">120</span>,<span class="num">11</span>],
+             [<span class="str">"Southern Bluefin"</span>,<span class="num">190</span>,<span class="num">120</span>,<span class="num">11</span>],
+             [<span class="str">"Tongol"</span>,<span class="num">90</span>,<span class="num">20</span>,<span class="num">4</span>]]
+
+<span class="cm"># ----------------------------------------------</span>
+<span class="cm"># Write your code below this line</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">
+      Show Answer <span class="arrow">▼</span>
+    </button>
+
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="var">tunaFile</span> = <span class="fn">open</span>(<span class="str">"TunaData.txt"</span>, <span class="str">"w"</span>)
+<span class="var">code</span> = <span class="num">101</span>
+
+<span class="var">count</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">count</span> < <span class="fn">len</span>(<span class="var">tbl_tuna</span>):
+    <span class="var">record</span> = <span class="var">tbl_tuna</span>[<span class="var">count</span>]
+    <span class="var">line</span> = (<span class="fn">str</span>(<span class="var">code</span>) + <span class="str">","</span> +
+            <span class="fn">str</span>(<span class="var">record</span>[<span class="num">0</span>]) + <span class="str">","</span> +
+            <span class="fn">str</span>(<span class="var">record</span>[<span class="num">1</span>]) + <span class="str">","</span> +
+            <span class="fn">str</span>(<span class="var">record</span>[<span class="num">2</span>]) + <span class="str">","</span> +
+            <span class="fn">str</span>(<span class="var">record</span>[<span class="num">3</span>]))
+    <span class="var">tunaFile</span>.<span class="fn">write</span>(<span class="var">line</span> + <span class="str">"\n"</span>)
+    <span class="var">code</span> = <span class="var">code</span> + <span class="num">1</span>
+    <span class="var">count</span> = <span class="var">count</span> + <span class="num">1</span>
+
+<span class="var">tunaFile</span>.<span class="fn">close</span>()</div>
+      <div class="tip-box"><strong>Key points:</strong> Start <code>code = 101</code> and add 1 each loop. All values (including numbers) must be converted with <code>str()</code> before joining with commas. Add <code>\n</code> at the end of each written line.</div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using join() and f-strings</div>
+        <div class="code-block"><span class="var">tunaFile</span> = <span class="fn">open</span>(<span class="str">"TunaData.txt"</span>, <span class="str">"w"</span>)
+<span class="var">code</span> = <span class="num">101</span>
+
+<span class="kw">for</span> <span class="var">record</span> <span class="kw">in</span> <span class="var">tbl_tuna</span>:
+    <span class="var">fields</span> = [<span class="fn">str</span>(<span class="var">code</span>)] + [<span class="fn">str</span>(<span class="var">x</span>) <span class="kw">for</span> <span class="var">x</span> <span class="kw">in</span> <span class="var">record</span>]
+    <span class="var">tunaFile</span>.<span class="fn">write</span>(<span class="str">","</span>.<span class="fn">join</span>(<span class="var">fields</span>) + <span class="str">"\n"</span>)
+    <span class="var">code</span> = <span class="var">code</span> + <span class="num">1</span>
+
+<span class="var">tunaFile</span>.<span class="fn">close</span>()</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>",".join(fields)</code> automatically joins a list with commas — no need to manually add <code>","</code> between each field. The list comprehension converts all record values to strings at once. ⚠️ <em>In the exam, use the IGCSE-style answer with explicit string concatenation.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2022 June ═══════════════════ -->
+<div class="year-divider"><span>2022 June</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 5(a) — Password Checker</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">9 marks</span>
+      <span class="badge badge-topic">Reading file · String check · Counter</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Julia runs a computer gaming club. She wants a program to check passwords stored in a file.</p>
+      <p>The file <strong>passwords.txt</strong> contains the list of passwords.</p>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">passwords.txt — example data file (Pearson)</div>
+      <div class="data-file-content">Apple1
+banana
+Cherry
+Dog9
+elephant3
+Fig7
+grape
+Hedge5</div>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must check each password to ensure:</div>
+      <ul>
+        <li>The first character is an uppercase letter</li>
+        <li>If it is, that it also includes at least one digit (0–9)</li>
+        <li>If a password does NOT meet these requirements: display the password AND increment the incorrect count</li>
+        <li>Display the total number of incorrect passwords after all have been checked</li>
+      </ul>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q05a</div>
+    <div class="code-block"><span class="cm"># Q05(a)</span>
+<span class="var">alphabet</span> = <span class="str">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>  <span class="cm"># Valid uppercase letters</span>
+<span class="var">digit</span> = <span class="str">"0123456789"</span>                  <span class="cm"># Valid digits</span>
+
+<span class="var">passwordFile</span> = <span class="fn">open</span>(<span class="str">"passwords.txt"</span>, <span class="str">"r"</span>)  <span class="cm"># Open file to read</span>
+
+<span class="cm"># Add your code here</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">
+      Show Answer <span class="arrow">▼</span>
+    </button>
+
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="var">incorrectCount</span> = <span class="num">0</span>
+
+<span class="kw">for</span> <span class="var">line</span> <span class="kw">in</span> <span class="var">passwordFile</span>:
+    <span class="var">password</span> = <span class="var">line</span>.<span class="fn">strip</span>()
+    <span class="var">valid</span> = <span class="kw">True</span>
+
+    <span class="kw">if</span> <span class="var">password</span>[<span class="num">0</span>] <span class="kw">not in</span> <span class="var">alphabet</span>:
+        <span class="var">valid</span> = <span class="kw">False</span>
+    <span class="kw">else</span>:
+        <span class="var">hasDigit</span> = <span class="kw">False</span>
+        <span class="var">charCount</span> = <span class="num">0</span>
+        <span class="kw">while</span> <span class="var">charCount</span> < <span class="fn">len</span>(<span class="var">password</span>):
+            <span class="kw">if</span> <span class="var">password</span>[<span class="var">charCount</span>] <span class="kw">in</span> <span class="var">digit</span>:
+                <span class="var">hasDigit</span> = <span class="kw">True</span>
+            <span class="var">charCount</span> = <span class="var">charCount</span> + <span class="num">1</span>
+        <span class="kw">if</span> <span class="var">hasDigit</span> == <span class="kw">False</span>:
+            <span class="var">valid</span> = <span class="kw">False</span>
+
+    <span class="kw">if</span> <span class="var">valid</span> == <span class="kw">False</span>:
+        <span class="fn">print</span>(<span class="var">password</span>)
+        <span class="var">incorrectCount</span> = <span class="var">incorrectCount</span> + <span class="num">1</span>
+
+<span class="fn">print</span>(<span class="str">"Total incorrect passwords:"</span>, <span class="var">incorrectCount</span>)
+<span class="var">passwordFile</span>.<span class="fn">close</span>()</div>
+      <div class="tip-box"><strong>Key points:</strong> Use <code>.strip()</code> to remove the newline from each line. Check <code>password[0]</code> against <code>alphabet</code>. Only check for a digit if the first character IS uppercase. Use a while loop to go through each character checking for digits.</div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using .isupper(), .isdigit() and any()</div>
+        <div class="code-block"><span class="var">incorrectCount</span> = <span class="num">0</span>
+
+<span class="kw">for</span> <span class="var">line</span> <span class="kw">in</span> <span class="var">passwordFile</span>:
+    <span class="var">password</span> = <span class="var">line</span>.<span class="fn">strip</span>()
+    <span class="var">valid</span> = <span class="kw">True</span>
+
+    <span class="kw">if not</span> <span class="var">password</span>[<span class="num">0</span>].<span class="fn">isupper</span>():
+        <span class="var">valid</span> = <span class="kw">False</span>
+    <span class="kw">elif not</span> <span class="fn">any</span>(<span class="var">c</span>.<span class="fn">isdigit</span>() <span class="kw">for</span> <span class="var">c</span> <span class="kw">in</span> <span class="var">password</span>):
+        <span class="var">valid</span> = <span class="kw">False</span>
+
+    <span class="kw">if not</span> <span class="var">valid</span>:
+        <span class="fn">print</span>(<span class="var">password</span>)
+        <span class="var">incorrectCount</span> = <span class="var">incorrectCount</span> + <span class="num">1</span>
+
+<span class="fn">print</span>(<span class="str">"Total incorrect passwords:"</span>, <span class="var">incorrectCount</span>)
+<span class="var">passwordFile</span>.<span class="fn">close</span>()</div>
+        <div class="alt-note"><strong>Why easier:</strong> <code>.isupper()</code> checks if a character is uppercase — no need for an <code>alphabet</code> string. <code>.isdigit()</code> checks if a character is a digit — no need for a <code>digit</code> string. <code>any(...)</code> stops as soon as it finds one digit, so no manual while loop is needed. ⚠️ <em>The exam expects the IGCSE answer with the provided alphabet/digit strings and while loops.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2021 June ═══════════════════ -->
+<div class="year-divider"><span>2021 June</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 3(a) — Caesar Cipher to File</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">8 marks</span>
+      <span class="badge badge-topic">Writing to file · Input validation · Caesar cipher</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p>Ahmed is extending a Caesar cipher program. Caesar cipher works by shifting each letter by a key value.</p>
+      <p>For example, with key = +2, the plaintext <strong>encrypt</strong> becomes ciphertext <strong>gpetarv</strong>.</p>
+      <p>The program already converts plaintext to ciphertext. He needs to extend it to:</p>
+    </div>
+
+    <div class="requirements">
+      <div class="req-title">The program must:</div>
+      <ul>
+        <li>Accept input of a plaintext message (convert to lowercase)</li>
+        <li>Accept input of the key — must be a positive integer between 1 and 25</li>
+        <li>Write the generated ciphertext to a text file named <strong>Cipher.txt</strong></li>
+        <li>Display the ciphertext</li>
+      </ul>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q03a (complete structure given)</div>
+    <div class="code-block"><span class="cm"># Q03(a)</span>
+<span class="var">alphabet</span> = [<span class="str">"a"</span>,<span class="str">"b"</span>,<span class="str">"c"</span>,<span class="str">"d"</span>,<span class="str">"e"</span>,<span class="str">"f"</span>,<span class="str">"g"</span>,<span class="str">"h"</span>,<span class="str">"i"</span>,<span class="str">"j"</span>,
+             <span class="str">"k"</span>,<span class="str">"l"</span>,<span class="str">"m"</span>,<span class="str">"n"</span>,<span class="str">"o"</span>,<span class="str">"p"</span>,<span class="str">"q"</span>,<span class="str">"r"</span>,<span class="str">"s"</span>,<span class="str">"t"</span>,
+             <span class="str">"u"</span>,<span class="str">"v"</span>,<span class="str">"w"</span>,<span class="str">"x"</span>,<span class="str">"y"</span>,<span class="str">"z"</span>]
+<span class="var">plaintext</span> = <span class="str">""</span>
+<span class="var">ciphertext</span> = <span class="str">""</span>
+<span class="var">key</span> = <span class="num">0</span>
+<span class="var">plaintextLength</span> = <span class="num">0</span>
+<span class="var">count</span> = <span class="num">0</span>
+
+<span class="cm"># Add your code to get the plaintext and convert it to lowercase</span>
+
+<span class="cm"># Add your code to get the key and make sure the key is between 1 and 25</span>
+
+<span class="cm"># Ciphertext is generated (already provided — do not change)</span>
+<span class="var">plaintextLength</span> = <span class="fn">len</span>(<span class="var">plaintext</span>)
+<span class="kw">while</span> <span class="var">count</span> < <span class="var">plaintextLength</span>:
+    <span class="var">found</span> = <span class="kw">False</span>
+    <span class="var">alphabetCount</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">alphabetCount</span> < <span class="num">26</span> <span class="kw">and</span> <span class="var">found</span> == <span class="kw">False</span>:
+        <span class="kw">if</span> <span class="var">alphabet</span>[<span class="var">alphabetCount</span>] == <span class="var">plaintext</span>[<span class="var">count</span>]:
+            <span class="var">found</span> = <span class="kw">True</span>
+            <span class="kw">if</span> <span class="var">alphabetCount</span> + <span class="var">key</span> - <span class="num">26</span> < <span class="num">0</span>:
+                <span class="var">ciphertext</span> = <span class="var">ciphertext</span> + <span class="var">alphabet</span>[<span class="var">alphabetCount</span> + <span class="var">key</span>]
+            <span class="kw">else</span>:
+                <span class="var">ciphertext</span> = <span class="var">ciphertext</span> + <span class="var">alphabet</span>[<span class="var">alphabetCount</span> + <span class="var">key</span> - <span class="num">26</span>]
+        <span class="var">alphabetCount</span> = <span class="var">alphabetCount</span> + <span class="num">1</span>
+    <span class="var">count</span> = <span class="var">count</span> + <span class="num">1</span>
+
+<span class="cm"># Add your code to write the ciphertext to a text file</span>
+
+<span class="cm"># Add your code to display the ciphertext</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">
+      Show Answer <span class="arrow">▼</span>
+    </button>
+
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer — the three sections you need to add</div>
+      <div class="code-block"><span class="cm"># Section 1: Get plaintext and convert to lowercase</span>
+<span class="var">plaintext</span> = <span class="fn">input</span>(<span class="str">"Enter plaintext message: "</span>)
+<span class="var">plaintext</span> = <span class="var">plaintext</span>.<span class="fn">lower</span>()
+
+<span class="cm"># Section 2: Get key and validate between 1 and 25</span>
+<span class="var">key</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter key (1 to 25): "</span>))
+<span class="kw">while</span> <span class="var">key</span> < <span class="num">1</span> <span class="kw">or</span> <span class="var">key</span> > <span class="num">25</span>:
+    <span class="fn">print</span>(<span class="str">"Key must be between 1 and 25. Try again."</span>)
+    <span class="var">key</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter key (1 to 25): "</span>))
+
+<span class="cm"># ... (cipher algorithm runs here — already provided) ...</span>
+
+<span class="cm"># Section 3: Write ciphertext to Cipher.txt and display it</span>
+<span class="var">cipherFile</span> = <span class="fn">open</span>(<span class="str">"Cipher.txt"</span>, <span class="str">"w"</span>)
+<span class="var">cipherFile</span>.<span class="fn">write</span>(<span class="var">ciphertext</span>)
+<span class="var">cipherFile</span>.<span class="fn">close</span>()
+<span class="fn">print</span>(<span class="var">ciphertext</span>)</div>
+      <div class="tip-box"><strong>Key points:</strong> Use <code>.lower()</code> to convert input to lowercase. Validation loop uses <code>while key &lt; 1 or key &gt; 25</code> to keep asking until valid. Write ciphertext to file then close, then print it.</div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — simpler key validation with try/except</div>
+        <div class="code-block"><span class="cm"># Section 1: Get plaintext and convert to lowercase</span>
+<span class="var">plaintext</span> = <span class="fn">input</span>(<span class="str">"Enter plaintext message: "</span>).<span class="fn">lower</span>()
+
+<span class="cm"># Section 2: Validate key with try/except to handle non-integers too</span>
+<span class="var">key</span> = <span class="num">0</span>
+<span class="kw">while</span> <span class="var">key</span> < <span class="num">1</span> <span class="kw">or</span> <span class="var">key</span> > <span class="num">25</span>:
+    <span class="kw">try</span>:
+        <span class="var">key</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter key (1 to 25): "</span>))
+    <span class="kw">except</span>:
+        <span class="var">key</span> = <span class="num">0</span>
+    <span class="kw">if</span> <span class="var">key</span> < <span class="num">1</span> <span class="kw">or</span> <span class="var">key</span> > <span class="num">25</span>:
+        <span class="fn">print</span>(<span class="str">"Key must be between 1 and 25. Try again."</span>)
+
+<span class="cm"># ... (cipher algorithm runs here — already provided) ...</span>
+
+<span class="cm"># Section 3: Write to file and display — using 'with' for auto-close</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"Cipher.txt"</span>, <span class="str">"w"</span>) <span class="kw">as</span> <span class="var">cipherFile</span>:
+    <span class="var">cipherFile</span>.<span class="fn">write</span>(<span class="var">ciphertext</span>)
+<span class="fn">print</span>(<span class="var">ciphertext</span>)</div>
+        <div class="alt-note"><strong>Why easier:</strong> Chaining <code>.lower()</code> directly onto <code>input()</code> saves a line. The <code>try/except</code> block prevents a crash if the user types a non-number. The <code>with open(...) as f:</code> pattern closes the file automatically — no need to call <code>.close()</code>. ⚠️ <em>Stick to the basic IGCSE answer in the exam; try/except and with-blocks are not required.</em></div>
+      </div>
+
+      <div style="margin-top:1rem; border-top: 1px solid var(--border); padding-top:0.8rem;">
+        <div class="answer-label">3(b) — Why is Caesar cipher weak? (2 marks)</div>
+        <div class="scenario" style="margin-top:0.4rem;">
+          <p>There are only <strong>25 possible keys</strong>, so an attacker can try every key very quickly (brute force) until the message is readable. No computing power is needed to crack it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ 2019 ═══════════════════ -->
+<div class="year-divider"><span>2019</span><hr></div>
+
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-title">Question 3(a) — Email Address Validator</div>
+    <div class="q-meta">
+      <span class="badge badge-marks">6 marks</span>
+      <span class="badge badge-topic">Read file · Write file · String check</span>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="scenario">
+      <p><strong>Email.txt</strong> contains a list of email addresses. The program must check each address to ensure it contains the <strong>@ symbol</strong>.</p>
+      <p>Email addresses that do NOT contain @ must be written to <strong>Error.txt</strong>.</p>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Email.txt — example data file (Pearson)</div>
+      <div class="data-file-content">alice@example.com
+bobexample.com
+carol@school.ac.uk
+david.test.com
+emma@igcse.org</div>
+    </div>
+
+    <div class="data-file">
+      <div class="data-file-header">Error.txt — expected output</div>
+      <div class="data-file-content">bobexample.com
+david.test.com</div>
+    </div>
+
+    <div class="starter-label">Provided starter code — Q03a</div>
+    <div class="code-block"><span class="cm"># Q03a</span>
+<span class="cm"># Open Q03a in the code editor and write a program to:</span>
+<span class="cm"># - Check each email for the @ symbol</span>
+<span class="cm"># - Write addresses without @ to Error.txt</span>
+<span class="cm"># You must use the structure given in Q03a</span>
+
+<span class="cm"># Add your code here</span></div>
+
+    <button class="toggle-btn" onclick="toggleAnswer(this)">
+      Show Answer <span class="arrow">▼</span>
+    </button>
+
+    <div class="answer-panel">
+      <div class="answer-label">✓ Answer</div>
+      <div class="code-block"><span class="var">emailFile</span> = <span class="fn">open</span>(<span class="str">"Email.txt"</span>, <span class="str">"r"</span>)
+<span class="var">errorFile</span> = <span class="fn">open</span>(<span class="str">"Error.txt"</span>, <span class="str">"w"</span>)
+
+<span class="kw">for</span> <span class="var">line</span> <span class="kw">in</span> <span class="var">emailFile</span>:
+    <span class="var">email</span> = <span class="var">line</span>.<span class="fn">strip</span>()
+    <span class="var">found</span> = <span class="kw">False</span>
+    <span class="var">charCount</span> = <span class="num">0</span>
+    <span class="kw">while</span> <span class="var">charCount</span> < <span class="fn">len</span>(<span class="var">email</span>):
+        <span class="kw">if</span> <span class="var">email</span>[<span class="var">charCount</span>] == <span class="str">"@"</span>:
+            <span class="var">found</span> = <span class="kw">True</span>
+        <span class="var">charCount</span> = <span class="var">charCount</span> + <span class="num">1</span>
+    <span class="kw">if</span> <span class="var">found</span> == <span class="kw">False</span>:
+        <span class="var">errorFile</span>.<span class="fn">write</span>(<span class="var">email</span> + <span class="str">"\n"</span>)
+
+<span class="var">emailFile</span>.<span class="fn">close</span>()
+<span class="var">errorFile</span>.<span class="fn">close</span>()</div>
+      <div class="tip-box"><strong>Key points:</strong> Open two files — one to read, one to write. Use <code>.strip()</code> to remove newline characters. Loop through each character with a while loop to find <code>"@"</code>. If not found (<code>found == False</code>), write the email to the error file. Close both files.</div>
+
+      <div class="alt-method">
+        <div class="alt-method-header">Easy Alternative — using 'in' operator</div>
+        <div class="code-block"><span class="var">emailFile</span> = <span class="fn">open</span>(<span class="str">"Email.txt"</span>, <span class="str">"r"</span>)
+<span class="var">errorFile</span> = <span class="fn">open</span>(<span class="str">"Error.txt"</span>, <span class="str">"w"</span>)
+
+<span class="kw">for</span> <span class="var">line</span> <span class="kw">in</span> <span class="var">emailFile</span>:
+    <span class="var">email</span> = <span class="var">line</span>.<span class="fn">strip</span>()
+    <span class="kw">if</span> <span class="str">"@"</span> <span class="kw">not in</span> <span class="var">email</span>:
+        <span class="var">errorFile</span>.<span class="fn">write</span>(<span class="var">email</span> + <span class="str">"\n"</span>)
+
+<span class="var">emailFile</span>.<span class="fn">close</span>()
+<span class="var">errorFile</span>.<span class="fn">close</span>()</div>
+        <div class="alt-note"><strong>Why easier:</strong> The <code>in</code> operator checks if <code>"@"</code> exists anywhere in the string in one step — no while loop, no <code>found</code> flag, no character-by-character check needed. <code>"@" not in email</code> reads almost like plain English. ⚠️ <em>The exam expects the while-loop character search shown in the IGCSE answer above.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Pearson Edexcel IGCSE Computer Science (1CP2) · File Handling Topic · Python answers use simple constructs only
+</footer>
+
+<script>
+  function toggleAnswer(btn) {
+    var panel = btn.nextElementSibling;
+    var isOpen = panel.classList.contains('visible');
+    if (isOpen) {
+      panel.classList.remove('visible');
+      btn.classList.remove('open');
+      btn.innerHTML = 'Show Answer <span class="arrow">▼</span>';
+    } else {
+      panel.classList.add('visible');
+      btn.classList.add('open');
+      btn.innerHTML = 'Hide Answer <span class="arrow">▼</span>';
+    }
+  }
+</script>
+
+</body>
+</html>
